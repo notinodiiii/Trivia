@@ -7,6 +7,7 @@
 
   <!-- iOS PWA 設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="冷知識抽卡" />
   <meta name="theme-color" content="#FAF7F2" />
@@ -26,7 +27,7 @@
       --text-main: #2C2522;
       --text-muted: #78716A;
       --border-soft: rgba(158, 71, 59, 0.22);
-      --shadow-card: 0 4px 12px rgba(44, 37, 34, 0.08);
+      --shadow-card: 0 4px 12px rgba(44, 37, 34, 0.16);
       --shadow-elevated: 0 18px 42px rgba(44, 37, 34, 0.28);
       --font-serif: 'Noto Serif TC', 'Songti TC', serif;
       --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
@@ -64,6 +65,7 @@
       padding-top: var(--safe-top);
       padding-bottom: calc(68px + var(--safe-bottom));
       position: relative;
+      overflow-x: hidden;
     }
 
     /* 頂部標題與額度列 */
@@ -132,6 +134,7 @@
       flex-shrink: 0;
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.2s ease;
     }
 
@@ -239,39 +242,46 @@
       background: var(--surface-alt);
     }
 
-    /* 2x5 牌陣網格 */
+    /* 2x5 牌陣網格（直向塔羅牌比例 2:3） */
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 12px;
-      padding: 4px 2px 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+      padding: 6px 8px 18px;
       align-content: start;
+      width: 100%;
     }
 
     .grid-card {
       position: relative;
-      height: 86px;
+      width: 100%;
+      aspect-ratio: 2 / 3;
       border-radius: 10px;
       background: var(--bg);
-      border: 1.5px solid var(--primary);
       box-shadow: var(--shadow-card);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 5px;
+      overflow: hidden;
       transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.2s ease;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       transform: rotate(var(--tilt, 0deg));
     }
 
-    .grid-card::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(158, 71, 59, 0.55);
-      border-radius: 6px;
+    .grid-card-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 10px;
       pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
 
     .grid-card:active:not(.drawn):not(.shuffling) {
@@ -279,31 +289,24 @@
     }
 
     .grid-card.drawn {
-      opacity: 0.28;
-      border-style: dashed;
-      background: transparent;
+      opacity: 0.34;
+      border: 1.5px dashed rgba(158, 71, 59, 0.45);
+      background: rgba(243, 230, 227, 0.35);
       box-shadow: none;
       cursor: default;
       pointer-events: none;
     }
 
-    .grid-card.drawn::before,
-    .grid-card.drawn .card-back-emblem {
+    .grid-card.drawn .grid-card-img {
       display: none;
     }
 
     .grid-card.drawn::after {
       content: "已翻開";
       font-family: var(--font-serif);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
-      letter-spacing: 0.1em;
-    }
-
-    .card-back-emblem {
-      width: 40px;
-      height: 40px;
-      opacity: 0.88;
+      letter-spacing: 0.12em;
     }
 
     .grid-card.shuffling {
@@ -340,8 +343,9 @@
     }
 
     .flip-scene {
-      width: min(320px, 88vw);
-      height: 416px;
+      width: min(300px, 82vw);
+      aspect-ratio: 2 / 3;
+      max-height: 70dvh;
       perspective: 1200px;
     }
 
@@ -360,30 +364,36 @@
     .flip-face {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 16px;
+      border-radius: 12px;
       box-shadow: var(--shadow-elevated);
       overflow: hidden;
     }
 
     .flip-back {
       background: var(--bg);
-      border: 2.5px solid var(--primary);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    .flip-back::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1.2px solid rgba(158, 71, 59, 0.55);
-      border-radius: 10px;
+    .flip-back-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
       pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
 
     .flip-front {
@@ -400,7 +410,7 @@
       position: absolute;
       inset: 7px;
       border: 1px solid rgba(158, 71, 59, 0.25);
-      border-radius: 11px;
+      border-radius: 8px;
       pointer-events: none;
     }
 
@@ -433,7 +443,7 @@
 
     .card-title {
       font-family: var(--font-serif);
-      font-size: 19.5px;
+      font-size: 19px;
       font-weight: 700;
       line-height: 1.38;
       color: var(--text-main);
@@ -525,7 +535,7 @@
       background: var(--bg);
       border-radius: 14px;
       padding: 14px 16px;
-      width: min(320px, 88vw);
+      width: min(300px, 82vw);
       text-align: center;
       box-shadow: var(--shadow-elevated);
       border: 1px solid var(--border-soft);
@@ -970,7 +980,6 @@
     <main id="viewCounter" class="view-section active">
       <section class="boss-counter">
         <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
-          <!-- ===== [替換區] 若之後要換成自製圖片，可直接用 <img src="./sloth-boss.png" style="width:100%;height:100%;object-fit:contain;" /> 取代下方 SVG ===== -->
           <svg viewBox="0 0 120 102" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="60" cy="86" rx="34" ry="22" fill="#8D7B6D" />
             <path d="M40 76 Q60 88 80 76 L82 102 L38 102 Z" fill="#9E473B" />
@@ -988,7 +997,6 @@
             <circle cx="35" cy="57" r="6" fill="#6C5C50" />
             <ellipse cx="86" cy="95" rx="9" ry="5" fill="#6C5C50" />
           </svg>
-          <!-- ===== [替換區結束] ===== -->
         </div>
 
         <div class="speech-bubble" id="bossBubble">
@@ -1066,14 +1074,7 @@
     <div class="flip-scene" id="flipScene">
       <div class="flip-card" id="flipCard">
         <div class="flip-face flip-back">
-          <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="24" stroke="#9E473B" stroke-width="1.6" stroke-dasharray="3 3" />
-            <ellipse cx="32" cy="33" rx="14" ry="11" fill="#EAE0D5" stroke="#9E473B" stroke-width="1.5" />
-            <ellipse cx="26" cy="32" rx="4" ry="2.5" fill="#9E473B" opacity="0.8" />
-            <ellipse cx="38" cy="32" rx="4" ry="2.5" fill="#9E473B" opacity="0.8" />
-            <path d="M29 37 Q32 39 35 37" stroke="#9E473B" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
-          <span style="font-family:var(--font-serif);font-size:12px;color:var(--primary);letter-spacing:0.16em;">SLOW STUDIO</span>
+          <img class="flip-back-img" src="card-back.jpg" alt="慢半拍卡背" draggable="false" />
         </div>
         <div class="flip-face flip-front">
           <div class="card-tag-row">
@@ -1319,15 +1320,7 @@
         el.style.setProperty('--sy', `${sy}px`);
         el.style.setProperty('--sr', `${sr}deg`);
 
-        el.innerHTML = `
-          <svg class="card-back-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="22" stroke="#9E473B" stroke-width="1.4" stroke-dasharray="3 3" />
-            <ellipse cx="32" cy="33" rx="13" ry="10" fill="#EAE0D5" stroke="#9E473B" stroke-width="1.4" />
-            <ellipse cx="26.5" cy="32" rx="3.5" ry="2.2" fill="#9E473B" opacity="0.78" />
-            <ellipse cx="37.5" cy="32" rx="3.5" ry="2.2" fill="#9E473B" opacity="0.78" />
-            <path d="M29 37 Q32 39 35 37" stroke="#9E473B" stroke-width="1.4" stroke-linecap="round" />
-          </svg>
-        `;
+        el.innerHTML = `<img class="grid-card-img" src="card-back.jpg" alt="冷知識卡背" draggable="false" />`;
 
         el.addEventListener('click', () => openDrawCard(idx));
         cardGrid.appendChild(el);
@@ -1694,6 +1687,7 @@
         renderCounterState();
       } else {
         viewCounter.classList.remove('active');
+        viewCollection.classList.remove('active');
         viewCollection.classList.add('active');
         navCounter.classList.remove('active');
         navCollection.classList.add('active');
