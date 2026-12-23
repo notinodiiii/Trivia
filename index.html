@@ -34,16 +34,16 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-      /* 牌疊起點：對齊暗金預留牌框，避免蓋住 2x5 牌陣 */
+      /* 牌疊起點：再往下調，穩穩對齊暗金預留牌框 */
       --deck-center-x: 50%;
-      --deck-center-y: 52.2%;
+      --deck-center-y: 54.8%;
       --deck-width: clamp(54px, 12vw, 76px);
     }
 
     @media (max-width: 420px) {
       :root {
         --deck-center-x: 50%;
-        --deck-center-y: 52.6%;
+        --deck-center-y: 55.4%;
         --deck-width: clamp(50px, 13.5vw, 68px);
       }
     }
@@ -163,9 +163,52 @@
     }
 
     .signboard-quota-wrap {
-      padding-top: 6px;
-      padding-left: 2px;
+      --sign-top: 6px;
+      --sign-left: 2px;
+      --sign-width: 118px;
+      position: relative;
+      top: var(--sign-top);
+      left: var(--sign-left);
+      width: var(--sign-width);
       flex-shrink: 0;
+      z-index: 5;
+    }
+
+    .quota-sign-btn {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+    }
+
+    .quota-sign-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 5px 12px rgba(24, 12, 8, 0.32));
+    }
+
+    .quota-sign-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16% 10% 6%;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: #FAF3E8;
+      text-shadow: 0 1px 3px rgba(28, 14, 9, 0.78);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     .boss-counter {
@@ -179,22 +222,82 @@
       z-index: 4;
     }
 
+    /* 樹懶老闆疊層容器：放在書櫃前方，底邊貼住木枱面 */
     .boss-avatar-wrap {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      border: 2px solid rgba(246, 232, 214, 0.85);
-      background: rgba(250, 247, 242, 0.92);
-      box-shadow: 0 6px 16px rgba(24, 12, 8, 0.34);
+      --boss-top: 26px;
+      --boss-left: 0px;
+      --boss-width: 152px;
+      --boss-rotate: 0deg;
+
+      position: relative;
+      top: var(--boss-top);
+      left: var(--boss-left);
+      width: var(--boss-width);
+      aspect-ratio: 1 / 1;
+      transform: rotate(var(--boss-rotate));
       flex-shrink: 0;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: visible;
       transition: transform 0.2s ease;
+    }
+
+    .boss-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .boss-layer--body {
+      z-index: 1;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transform: rotate(0deg);
+    }
+
+    .boss-layer--scarf {
+      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transform: rotate(0deg);
+    }
+
+    .boss-layer--glasses {
+      z-index: 3;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transform: rotate(0deg);
+    }
+
+    @media (max-width: 768px) {
+      .signboard-quota-wrap {
+        --sign-top: 4px;
+        --sign-left: 0px;
+        --sign-width: clamp(92px, 24vw, 114px);
+      }
+
+      .quota-sign-text {
+        font-size: clamp(10px, 2.7vw, 12px);
+      }
+
+      .boss-counter {
+        max-width: 44vw;
+      }
+
+      .boss-avatar-wrap {
+        --boss-top: 22px;
+        --boss-left: 0px;
+        --boss-width: clamp(114px, 31vw, 144px);
+      }
     }
 
     .boss-avatar-wrap:active {
@@ -1216,28 +1319,17 @@
     <main id="viewCounter" class="view-section active">
       <section class="counter-top-row">
         <div class="signboard-quota-wrap">
-          <div class="quota-badge" id="quotaBadge">今日額度：0 / 5</div>
+          <button class="quota-sign-btn" id="quotaSignBtn" type="button" aria-label="今日抽卡額度">
+            <img class="quota-sign-img" src="quota-sign.png" alt="今日額度掛牌" draggable="false" />
+            <span class="quota-sign-text" id="quotaBadge">今日額度：0 / 5</span>
+          </button>
         </div>
 
         <div class="boss-counter">
           <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
-            <svg viewBox="0 0 120 102" width="88%" height="88%" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="60" cy="86" rx="34" ry="22" fill="#8D7B6D" />
-              <path d="M40 76 Q60 88 80 76 L82 102 L38 102 Z" fill="#9E473B" />
-              <path d="M48 76 Q60 83 72 76" fill="none" stroke="#FAF7F2" stroke-width="1.5" stroke-dasharray="3,2" />
-              <ellipse cx="60" cy="50" rx="28" ry="24" fill="#A69586" />
-              <ellipse cx="60" cy="53" rx="22" ry="17" fill="#EAE0D5" />
-              <ellipse cx="47" cy="50" rx="8" ry="5.5" transform="rotate(-12 47 50)" fill="#6C5C50" />
-              <ellipse cx="73" cy="50" rx="8" ry="5.5" transform="rotate(12 73 50)" fill="#6C5C50" />
-              <path d="M43 50 Q47 52.5 51 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
-              <path d="M69 50 Q73 52.5 77 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
-              <ellipse cx="60" cy="56" rx="3.8" ry="2.6" fill="#2C2522" />
-              <path d="M54 62 Q60 65.5 66 62" fill="none" stroke="#2C2522" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M56 27 Q54 20 61 23 Q64 17 66 27" fill="#8D7B6D" />
-              <path d="M30 88 Q22 72 34 58" fill="none" stroke="#8D7B6D" stroke-width="11" stroke-linecap="round" />
-              <circle cx="35" cy="57" r="6" fill="#6C5C50" />
-              <ellipse cx="86" cy="95" rx="9" ry="5" fill="#6C5C50" />
-            </svg>
+            <img class="boss-layer boss-layer--body" src="sloth-boss.png" alt="老闆樹懶本體" draggable="false" />
+            <img class="boss-layer boss-layer--scarf" src="sloth-scarf.png" alt="磚紅針織頸巾" draggable="false" />
+            <img class="boss-layer boss-layer--glasses" src="sloth-glasses.png" alt="金絲圓框眼鏡" draggable="false" />
           </div>
           <div class="speech-bubble" id="bossBubble">
             今日又嚟聽冷知識呀？
@@ -2052,6 +2144,16 @@
     }
 
     bossAvatar.addEventListener('click', () => setBossLine(randomLine()));
+    const quotaSignBtn = document.getElementById('quotaSignBtn');
+    if (quotaSignBtn) {
+      quotaSignBtn.addEventListener('click', () => {
+        setBossLine(
+          state.drawnTodayCount >= DAILY_LIMIT
+            ? BOSS_LINES.doneToday
+            : `今日仲可以抽 ${DAILY_LIMIT - state.drawnTodayCount} 張，慢慢揀。`
+        );
+      });
+    }
     btnStartShuffle.addEventListener('click', startShuffle);
     btnReshuffle.addEventListener('click', startShuffle);
     btnSaveCard.addEventListener('click', handleSave);
