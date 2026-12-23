@@ -1,0 +1,26 @@
+{
+  "name": "慢半拍冷知識抽卡",
+  "short_name": "冷知識抽卡",
+  "description": "每日五張，跟樹懶老闆慢慢抽一張反常識冷知識。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23FAF7F2'/><rect x='14' y='14' width='164' height='164' rx='30' fill='none' stroke='%239E473B' stroke-width='8'/><ellipse cx='96' cy='98' rx='46' ry='36' fill='%23EAE0D5' stroke='%239E473B' stroke-width='6'/><ellipse cx='76' cy='94' rx='12' ry='8' fill='%239E473B'/><ellipse cx='116' cy='94' rx='12' ry='8' fill='%239E473B'/><path d='M84 112 Q96 120 108 112' fill='none' stroke='%232C2522' stroke-width='6' stroke-linecap='round'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='106' fill='%23FAF7F2'/><rect x='36' y='36' width='440' height='440' rx='80' fill='none' stroke='%239E473B' stroke-width='20'/><ellipse cx='256' cy='260' rx='122' ry='96' fill='%23EAE0D5' stroke='%239E473B' stroke-width='16'/><ellipse cx='204' cy='250' rx='32' ry='22' fill='%239E473B'/><ellipse cx='308' cy='250' rx='32' ry='22' fill='%239E473B'/><path d='M224 298 Q256 320 288 298' fill='none' stroke='%232C2522' stroke-width='16' stroke-linecap='round'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
