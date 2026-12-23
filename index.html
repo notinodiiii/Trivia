@@ -49,11 +49,6 @@
       background-color: var(--bg);
       color: var(--text-main);
       font-family: var(--font-sans);
-      background-image:
-        radial-gradient(rgba(158, 71, 59, 0.04) 1px, transparent 0),
-        radial-gradient(rgba(44, 37, 34, 0.03) 1px, transparent 0);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
     }
 
     .app-shell {
@@ -62,18 +57,24 @@
       min-height: 100dvh;
       max-width: 560px;
       margin: 0 auto;
-      padding-top: var(--safe-top);
-      padding-bottom: calc(68px + var(--safe-bottom));
+      padding-bottom: calc(60px + var(--safe-bottom));
       position: relative;
       overflow-x: hidden;
     }
 
-    /* 頂部標題與額度列 */
+    /* 頂部標題列（僅在非抽卡櫃檯或疊加時顯示） */
     .top-bar {
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px 4px;
+      padding: calc(10px + var(--safe-top)) 16px 8px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-soft);
+      z-index: 20;
+    }
+
+    .app-shell.collection-mode .top-bar {
+      display: flex;
     }
 
     .brand-title {
@@ -97,13 +98,18 @@
 
     .quota-badge {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--primary);
-      background: var(--surface-alt);
-      border: 1px solid var(--border-soft);
-      padding: 4px 10px;
+      font-weight: 700;
+      color: #F7ECE2;
+      background: rgba(74, 42, 31, 0.72);
+      border: 1px solid rgba(235, 202, 168, 0.45);
+      padding: 5px 12px;
       border-radius: 999px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
+      font-family: var(--font-serif);
+      text-shadow: 0 1px 2px rgba(24, 12, 8, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(24, 12, 8, 0.25);
     }
 
     /* 頁面容器 */
@@ -111,31 +117,62 @@
       display: none;
       flex: 1;
       flex-direction: column;
-      padding: 4px 14px 12px;
+      position: relative;
     }
 
     .view-section.active {
       display: flex;
     }
 
-    /* 樹懶老闆櫃檯區（置中圓框 + 下方氣泡） */
+    /* 抽卡櫃檯：整幅插畫背景 */
+    #viewCounter {
+      min-height: calc(100dvh - 60px - var(--safe-bottom));
+      padding: calc(14px + var(--safe-top)) 14px 18px;
+      background-color: #3A221C;
+      background-image:
+        linear-gradient(180deg, rgba(28, 16, 12, 0.14) 0%, rgba(28, 16, 12, 0.08) 45%, rgba(28, 16, 12, 0.28) 100%),
+        url('table-bg.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      justify-content: space-between;
+    }
+
+    /* 櫃檯頂列：左上方木掛牌額度 + 右側樹懶攤檔區 */
+    .counter-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .signboard-quota-wrap {
+      padding-top: 6px;
+      padding-left: 2px;
+      flex-shrink: 0;
+    }
+
     .boss-counter {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 4px 10px;
+      align-items: flex-end;
+      gap: 6px;
+      margin-left: auto;
+      max-width: 220px;
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
 
     .boss-avatar-wrap {
-      width: 108px;
-      height: 108px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
-      border: 2px solid var(--primary);
-      background: #FFFDF9;
-      box-shadow: 0 4px 14px rgba(44, 37, 34, 0.12);
+      border: 2px solid rgba(246, 232, 214, 0.85);
+      background: rgba(250, 247, 242, 0.92);
+      box-shadow: 0 6px 16px rgba(24, 12, 8, 0.34);
       flex-shrink: 0;
       cursor: pointer;
       user-select: none;
@@ -152,22 +189,23 @@
     }
 
     .speech-bubble {
-      max-width: 340px;
       width: 100%;
-      background: #FFFFFF;
-      border: 1.5px solid var(--primary);
-      border-radius: 14px;
-      padding: 8px 14px;
+      background: rgba(255, 251, 245, 0.92);
+      border: 1.25px solid rgba(158, 71, 59, 0.75);
+      border-radius: 14px 14px 4px 14px;
+      padding: 7px 11px;
       font-family: var(--font-serif);
-      font-size: 13.5px;
-      line-height: 1.45;
+      font-size: 12.5px;
+      line-height: 1.42;
       color: var(--text-main);
-      box-shadow: 0 3px 10px rgba(158, 71, 59, 0.08);
-      min-height: 40px;
+      box-shadow: 0 4px 12px rgba(24, 12, 8, 0.24);
+      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
@@ -181,20 +219,16 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .counter-ledge {
-      height: 2px;
-      background: var(--text-main);
-      opacity: 0.85;
-      margin-bottom: 14px;
-    }
-
-    /* 控制列 / 狀態提示 */
+    /* 桌布下半部主舞台 */
     .stage-area {
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-end;
+      padding-top: 28px;
+      padding-bottom: 10px;
       position: relative;
+      z-index: 2;
     }
 
     .deck-toolbar {
@@ -202,7 +236,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 0 2px 8px;
+      padding: 0 4px 10px;
     }
 
     .deck-toolbar.show {
@@ -211,26 +245,38 @@
 
     .deck-hint {
       font-size: 12px;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: #F6ECE2;
       font-family: var(--font-serif);
+      background: rgba(58, 30, 22, 0.62);
+      border: 1px solid rgba(235, 202, 168, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      text-shadow: 0 1px 2px rgba(20, 10, 6, 0.55);
     }
 
     .btn-reshuffle {
       appearance: none;
-      border: 1.5px solid var(--primary);
-      background: #FFFDF9;
-      color: var(--primary);
+      border: 1px solid rgba(242, 214, 184, 0.65);
+      background: rgba(94, 42, 33, 0.78);
+      color: #FAF2E8;
       font-family: var(--font-serif);
       font-size: 12.5px;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(20, 10, 6, 0.28);
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
     }
 
     .btn-reshuffle:active:not(:disabled) {
-      background: var(--surface-alt);
+      background: rgba(126, 56, 44, 0.9);
+      transform: scale(0.97);
     }
 
     .btn-reshuffle:disabled {
@@ -240,11 +286,14 @@
 
     .idle-panel, .done-panel {
       text-align: center;
-      padding: 28px 18px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px dashed var(--border-soft);
+      padding: 24px 18px;
+      background: rgba(250, 247, 242, 0.9);
+      border: 1px solid rgba(235, 202, 168, 0.55);
       border-radius: 16px;
-      margin-top: 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 26px rgba(24, 12, 8, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .idle-panel p, .done-panel p {
@@ -293,13 +342,13 @@
       background: var(--surface-alt);
     }
 
-    /* 5x2 牌陣網格（直向塔羅牌比例 2:3） */
+    /* 桌布 2x5 牌陣（直向塔羅牌比例 2:3，無外框） */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px 8px;
-      padding: 6px 2px 10px;
-      align-content: center;
+      gap: 10px 7px;
+      padding: 4px 2px 6px;
+      align-content: end;
       width: 100%;
     }
 
@@ -310,7 +359,14 @@
     @media (max-width: 420px) {
       .card-grid {
         gap: 8px 5px;
-        padding: 4px 0 8px;
+        padding: 2px 0 6px;
+      }
+      .boss-avatar-wrap {
+        width: 82px;
+        height: 82px;
+      }
+      .boss-counter {
+        max-width: 196px;
       }
     }
 
@@ -319,8 +375,8 @@
       width: 100%;
       aspect-ratio: 2 / 3;
       border-radius: 10px;
-      background: var(--bg);
-      box-shadow: var(--shadow-card);
+      background: transparent;
+      box-shadow: 0 6px 14px rgba(24, 10, 6, 0.36);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -352,9 +408,9 @@
     }
 
     .grid-card.drawn {
-      opacity: 0.34;
-      border: 1.5px dashed rgba(158, 71, 59, 0.45);
-      background: rgba(243, 230, 227, 0.35);
+      opacity: 0.42;
+      border: 1.5px dashed rgba(246, 224, 198, 0.65);
+      background: rgba(54, 24, 18, 0.42);
       box-shadow: none;
       cursor: default;
       pointer-events: none;
@@ -368,7 +424,7 @@
       content: "已翻開";
       font-family: var(--font-serif);
       font-size: 10px;
-      color: var(--text-muted);
+      color: #F6ECE2;
       letter-spacing: 0.04em;
     }
 
@@ -400,7 +456,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(44, 37, 34, 0.58);
+      background: rgba(44, 37, 34, 0.62);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
       z-index: 100;
@@ -642,6 +698,11 @@
     }
 
     /* 我的圖鑑頁 */
+    #viewCollection {
+      padding: 10px 14px 16px;
+      background: var(--bg);
+    }
+
     .collection-header-meta {
       display: flex;
       align-items: center;
@@ -651,7 +712,6 @@
       padding: 2px 2px 6px;
     }
 
-    /* 可收合：我的口味統計 */
     .taste-stats-box {
       background: #FFFDF9;
       border: 1px solid var(--border-soft);
@@ -730,7 +790,6 @@
       height: 100%;
     }
 
-    /* 橫向滑動分類篩選列 */
     .filter-scroll {
       display: flex;
       gap: 7px;
@@ -791,7 +850,6 @@
       box-shadow: 0 2px 6px rgba(44, 37, 34, 0.08);
     }
 
-    /* 集卡冊網格（NO.001 ~ NO.200） */
     .album-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -911,7 +969,6 @@
       border-radius: 999px;
     }
 
-    /* 無興趣清單 */
     .collection-list {
       display: flex;
       flex-direction: column;
@@ -1050,44 +1107,48 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- 頂部狀態列 -->
+  <div class="app-shell" id="appShell">
+    <!-- 頂部狀態列（我的圖鑑頁顯示） -->
     <header class="top-bar">
       <div class="brand-title">
         <span class="brand-dot"></span>
         <span>慢半拍冷知識</span>
       </div>
-      <div class="quota-badge" id="quotaBadge">今日額度：0 / 5</div>
+      <div class="quota-badge" id="topQuotaBadge">今日額度：0 / 5</div>
     </header>
 
     <!-- 分頁 1：抽卡櫃檯 -->
     <main id="viewCounter" class="view-section active">
-      <section class="boss-counter">
-        <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
-          <svg viewBox="0 0 120 102" width="88%" height="88%" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="60" cy="86" rx="34" ry="22" fill="#8D7B6D" />
-            <path d="M40 76 Q60 88 80 76 L82 102 L38 102 Z" fill="#9E473B" />
-            <path d="M48 76 Q60 83 72 76" fill="none" stroke="#FAF7F2" stroke-width="1.5" stroke-dasharray="3,2" />
-            <ellipse cx="60" cy="50" rx="28" ry="24" fill="#A69586" />
-            <ellipse cx="60" cy="53" rx="22" ry="17" fill="#EAE0D5" />
-            <ellipse cx="47" cy="50" rx="8" ry="5.5" transform="rotate(-12 47 50)" fill="#6C5C50" />
-            <ellipse cx="73" cy="50" rx="8" ry="5.5" transform="rotate(12 73 50)" fill="#6C5C50" />
-            <path d="M43 50 Q47 52.5 51 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
-            <path d="M69 50 Q73 52.5 77 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
-            <ellipse cx="60" cy="56" rx="3.8" ry="2.6" fill="#2C2522" />
-            <path d="M54 62 Q60 65.5 66 62" fill="none" stroke="#2C2522" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M56 27 Q54 20 61 23 Q64 17 66 27" fill="#8D7B6D" />
-            <path d="M30 88 Q22 72 34 58" fill="none" stroke="#8D7B6D" stroke-width="11" stroke-linecap="round" />
-            <circle cx="35" cy="57" r="6" fill="#6C5C50" />
-            <ellipse cx="86" cy="95" rx="9" ry="5" fill="#6C5C50" />
-          </svg>
+      <section class="counter-top-row">
+        <div class="signboard-quota-wrap">
+          <div class="quota-badge" id="quotaBadge">今日額度：0 / 5</div>
         </div>
 
-        <div class="speech-bubble" id="bossBubble">
-          今日又嚟聽冷知識呀？
+        <div class="boss-counter">
+          <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
+            <svg viewBox="0 0 120 102" width="88%" height="88%" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="86" rx="34" ry="22" fill="#8D7B6D" />
+              <path d="M40 76 Q60 88 80 76 L82 102 L38 102 Z" fill="#9E473B" />
+              <path d="M48 76 Q60 83 72 76" fill="none" stroke="#FAF7F2" stroke-width="1.5" stroke-dasharray="3,2" />
+              <ellipse cx="60" cy="50" rx="28" ry="24" fill="#A69586" />
+              <ellipse cx="60" cy="53" rx="22" ry="17" fill="#EAE0D5" />
+              <ellipse cx="47" cy="50" rx="8" ry="5.5" transform="rotate(-12 47 50)" fill="#6C5C50" />
+              <ellipse cx="73" cy="50" rx="8" ry="5.5" transform="rotate(12 73 50)" fill="#6C5C50" />
+              <path d="M43 50 Q47 52.5 51 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
+              <path d="M69 50 Q73 52.5 77 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
+              <ellipse cx="60" cy="56" rx="3.8" ry="2.6" fill="#2C2522" />
+              <path d="M54 62 Q60 65.5 66 62" fill="none" stroke="#2C2522" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M56 27 Q54 20 61 23 Q64 17 66 27" fill="#8D7B6D" />
+              <path d="M30 88 Q22 72 34 58" fill="none" stroke="#8D7B6D" stroke-width="11" stroke-linecap="round" />
+              <circle cx="35" cy="57" r="6" fill="#6C5C50" />
+              <ellipse cx="86" cy="95" rx="9" ry="5" fill="#6C5C50" />
+            </svg>
+          </div>
+          <div class="speech-bubble" id="bossBubble">
+            今日又嚟聽冷知識呀？
+          </div>
         </div>
       </section>
-      <div class="counter-ledge"></div>
 
       <section class="stage-area">
         <div class="deck-toolbar" id="deckToolbar">
@@ -1118,7 +1179,6 @@
         <span id="tradeCountText">交換籌碼：0</span>
       </div>
 
-      <!-- 可收合：我的口味統計 -->
       <section class="taste-stats-box" id="tasteStatsBox">
         <button class="taste-stats-toggle" id="tasteStatsToggle" type="button">
           <span>我的口味統計</span>
@@ -1127,10 +1187,8 @@
         <div class="taste-stats-body" id="tasteStatsBody"></div>
       </section>
 
-      <!-- 橫向滑動分類篩選列 -->
       <div class="filter-scroll" id="categoryFilterBar"></div>
 
-      <!-- 子分頁：已收藏 / 無興趣 -->
       <div class="sub-tabs">
         <button class="sub-tab-btn active" id="tabSavedBtn">已收藏</button>
         <button class="sub-tab-btn" id="tabTradeBtn">無興趣</button>
@@ -1283,7 +1341,9 @@
     let isShufflingDeck = false;
     let shuffleTimers = [];
 
+    const appShell = document.getElementById('appShell');
     const quotaBadge = document.getElementById('quotaBadge');
+    const topQuotaBadge = document.getElementById('topQuotaBadge');
     const bossBubble = document.getElementById('bossBubble');
     const bossAvatar = document.getElementById('bossAvatar');
     const deckToolbar = document.getElementById('deckToolbar');
@@ -1360,7 +1420,9 @@
     }
 
     function updateQuotaUI() {
-      quotaBadge.textContent = `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}`;
+      const label = `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}`;
+      quotaBadge.textContent = label;
+      topQuotaBadge.textContent = label;
     }
 
     function getAvailablePool() {
@@ -1860,6 +1922,7 @@
 
     function switchTab(tab) {
       if (tab === 'counter') {
+        appShell.classList.remove('collection-mode');
         viewCounter.classList.add('active');
         viewCollection.classList.remove('active');
         navCounter.classList.add('active');
@@ -1869,6 +1932,7 @@
           startShuffle();
         }
       } else {
+        appShell.classList.add('collection-mode');
         viewCounter.classList.remove('active');
         viewCollection.classList.add('active');
         navCounter.classList.remove('active');
