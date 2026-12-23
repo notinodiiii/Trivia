@@ -34,16 +34,16 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-      /* 牌疊起點：縮細並往上移，避免蓋住 2x5 牌陣 */
+      /* 牌疊起點：對齊暗金預留牌框，避免蓋住 2x5 牌陣 */
       --deck-center-x: 50%;
-      --deck-center-y: 49.5%;
+      --deck-center-y: 52.2%;
       --deck-width: clamp(54px, 12vw, 76px);
     }
 
     @media (max-width: 420px) {
       :root {
         --deck-center-x: 50%;
-        --deck-center-y: 49.8%;
+        --deck-center-y: 52.6%;
         --deck-width: clamp(50px, 13.5vw, 68px);
       }
     }
@@ -278,11 +278,11 @@
     .deck-layer:nth-child(4) { --lx: 2.5px; --ly: -1.8px; --lr: 3deg; }
 
     .deck-anchor.is-riffing .deck-layer:nth-child(odd) {
-      animation: riffleLeft 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      animation: riffleLeft 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 3 both;
     }
 
     .deck-anchor.is-riffing .deck-layer:nth-child(even) {
-      animation: riffleRight 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      animation: riffleRight 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 3 both;
     }
 
     @keyframes riffleLeft {
@@ -1361,7 +1361,7 @@
     const DAILY_LIMIT = 5;
     const STORAGE_KEY = 'slow_sloth_trivia_v2';
 
-    const RIFFLE_MS = 480;
+    const RIFFLE_MS = 1140;
     const DEAL_DURATION_MS = 380;
     const DEAL_STAGGER_MS = 48;
     const IDLE_FADEOUT_MS = 180;
