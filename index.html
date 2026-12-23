@@ -11,8 +11,6 @@
   <meta name="apple-mobile-web-app-title" content="冷知識抽卡" />
   <meta name="theme-color" content="#FAF7F2" />
   <link rel="manifest" href="./manifest.json" />
-  <!-- 若之後有自訂 icon，可解除註解替換 -->
-  <!-- <link rel="apple-touch-icon" href="./icon-192.png" /> -->
 
   <!-- Google Fonts: Noto Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,7 +48,6 @@
       background-color: var(--bg);
       color: var(--text-main);
       font-family: var(--font-sans);
-      /* 細微紙感紋理 */
       background-image:
         radial-gradient(rgba(158, 71, 59, 0.04) 1px, transparent 0),
         radial-gradient(rgba(44, 37, 34, 0.03) 1px, transparent 0);
@@ -154,7 +151,6 @@
       color: var(--text-main);
       box-shadow: 0 3px 10px rgba(158, 71, 59, 0.08);
       margin-bottom: 10px;
-      position: relative;
       min-height: 46px;
       display: flex;
       align-items: center;
@@ -325,7 +321,7 @@
       100% { transform: translate(0, 0) scale(1) rotate(var(--tilt, 0deg)); opacity: 1; }
     }
 
-    /* 3D 翻牌浮層 */
+    /* 3D 翻牌 / 詳情浮層 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -349,7 +345,7 @@
 
     .flip-scene {
       width: min(320px, 88vw);
-      height: 400px;
+      height: 408px;
       perspective: 1200px;
     }
 
@@ -434,7 +430,9 @@
     .card-no {
       font-family: var(--font-serif);
       font-size: 12px;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.06em;
     }
 
     .card-title {
@@ -518,6 +516,13 @@
       transform: scale(0.98);
     }
 
+    .btn-close-modal {
+      width: 100%;
+      background: var(--primary);
+      color: #FAF7F2;
+      border: none;
+    }
+
     /* 選擇後過渡按鈕列 */
     .post-action-bar {
       display: none;
@@ -556,12 +561,21 @@
     }
 
     /* 我的圖鑑頁 */
+    .collection-header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 2px 2px 0;
+    }
+
     .sub-tabs {
       display: flex;
       background: var(--surface-alt);
       border-radius: 10px;
       padding: 3px;
-      margin: 6px 0 14px;
+      margin: 6px 0 12px;
     }
 
     .sub-tab-btn {
@@ -584,10 +598,127 @@
       box-shadow: 0 2px 6px rgba(44, 37, 34, 0.08);
     }
 
+    /* 已收藏：集卡冊網格（手機直向 2 欄） */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-bottom: 16px;
+    }
+
+    .album-slot {
+      background: #FFFDF9;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 11px 10px;
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(44, 37, 34, 0.04);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .album-slot:active {
+      transform: scale(0.97);
+    }
+
+    .album-slot.locked {
+      background: rgba(243, 230, 227, 0.45);
+      border-style: dashed;
+      border-color: rgba(120, 113, 106, 0.35);
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .album-slot.locked:active {
+      transform: none;
+    }
+
+    .album-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .album-no {
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .album-slot.locked .album-no {
+      color: var(--text-muted);
+    }
+
+    .album-cat {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .album-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin: 0 0 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .album-locked-label {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: auto 0;
+      letter-spacing: 0.06em;
+    }
+
+    .album-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .col-count-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--bg);
+      background: var(--primary);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .col-trade-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+
+    /* 無興趣清單 */
     .collection-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       padding-bottom: 16px;
     }
 
@@ -595,8 +726,9 @@
       background: #FFFDF9;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 14px 14px 12px;
+      padding: 13px 14px 11px;
       box-shadow: 0 2px 8px rgba(44, 37, 34, 0.04);
+      cursor: pointer;
     }
 
     .col-card-head {
@@ -611,51 +743,42 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .col-count-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--bg);
-      background: var(--primary);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .col-trade-badge {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: #ECE7E2;
-      padding: 2px 8px;
-      border-radius: 999px;
+      flex-wrap: wrap;
     }
 
     .col-card-title {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       color: var(--text-main);
     }
 
     .col-card-body {
-      font-size: 13.5px;
-      line-height: 1.6;
+      font-size: 13px;
+      line-height: 1.58;
       color: #4F4742;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .col-card-foot {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
-    .btn-text-danger {
+    .btn-text-action {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--primary);
       font-size: 12px;
+      font-weight: 600;
       text-decoration: underline;
       cursor: pointer;
       padding: 2px 4px;
@@ -713,7 +836,6 @@
       height: 22px;
     }
 
-    /* 無障礙減少動態 */
     @media (prefers-reduced-motion: reduce) {
       .flip-card, .grid-card, .speech-bubble {
         transition: none !important;
@@ -735,36 +857,24 @@
 
     <!-- 分頁 1：抽卡櫃檯 -->
     <main id="viewCounter" class="view-section active">
-      <!-- 樹懶老闆區 -->
       <section class="boss-counter">
         <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
           <!-- ===== [替換區] 若之後要換成自製圖片，可直接用 <img src="./sloth-boss.png" style="width:100%;height:100%;object-fit:contain;" /> 取代下方 SVG ===== -->
           <svg viewBox="0 0 120 102" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <!-- 身體 -->
             <ellipse cx="60" cy="86" rx="34" ry="22" fill="#8D7B6D" />
-            <!-- 圍裙/領巾 -->
             <path d="M40 76 Q60 88 80 76 L82 102 L38 102 Z" fill="#9E473B" />
             <path d="M48 76 Q60 83 72 76" fill="none" stroke="#FAF7F2" stroke-width="1.5" stroke-dasharray="3,2" />
-            <!-- 頭部 -->
             <ellipse cx="60" cy="50" rx="28" ry="24" fill="#A69586" />
-            <!-- 臉盤淺色毛 -->
             <ellipse cx="60" cy="53" rx="22" ry="17" fill="#EAE0D5" />
-            <!-- 招牌樹懶眼罩 -->
             <ellipse cx="47" cy="50" rx="8" ry="5.5" transform="rotate(-12 47 50)" fill="#6C5C50" />
             <ellipse cx="73" cy="50" rx="8" ry="5.5" transform="rotate(12 73 50)" fill="#6C5C50" />
-            <!-- 半瞇懶散眼睛 -->
             <path d="M43 50 Q47 52.5 51 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
             <path d="M69 50 Q73 52.5 77 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
-            <!-- 小鼻子 -->
             <ellipse cx="60" cy="56" rx="3.8" ry="2.6" fill="#2C2522" />
-            <!-- 淡定微笑 -->
             <path d="M54 62 Q60 65.5 66 62" fill="none" stroke="#2C2522" stroke-width="1.8" stroke-linecap="round" />
-            <!-- 頭頂一撮呆毛 -->
             <path d="M56 27 Q54 20 61 23 Q64 17 66 27" fill="#8D7B6D" />
-            <!-- 左手懶洋洋撐頭 -->
             <path d="M30 88 Q22 72 34 58" fill="none" stroke="#8D7B6D" stroke-width="11" stroke-linecap="round" />
             <circle cx="35" cy="57" r="6" fill="#6C5C50" />
-            <!-- 右手放在櫃檯上 -->
             <ellipse cx="86" cy="95" rx="9" ry="5" fill="#6C5C50" />
           </svg>
           <!-- ===== [替換區結束] ===== -->
@@ -778,17 +888,14 @@
 
       <!-- 牌桌舞台 -->
       <section class="stage-area">
-        <!-- 待機畫面 -->
         <div class="idle-panel" id="idlePanel">
           <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text-main);">慢半拍 · 每日五張</div>
-          <p>洗好十張，慢慢揀。<br>睇完覺得啱口味就收藏，唔啱就丟去交換區。</p>
+          <p>洗好十張，慢慢揀。<br>睇完覺得啱口味就收藏，唔啱就丟去無興趣交換區。</p>
           <button class="btn-primary" id="btnStartShuffle">開始洗牌</button>
         </div>
 
-        <!-- 2x5 牌陣 -->
         <div class="card-grid" id="cardGrid" style="display:none;"></div>
 
-        <!-- 收舖 / 抽完畫面 -->
         <div class="done-panel" id="donePanel" style="display:none;">
           <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--primary);" id="doneTitle">今日收舖</div>
           <p id="doneDesc">五張額度已經用晒，聽日再嚟摸魚啦。</p>
@@ -799,11 +906,15 @@
 
     <!-- 分頁 2：我的圖鑑 -->
     <main id="viewCollection" class="view-section">
+      <div class="collection-header-meta">
+        <span id="albumProgressText">集卡進度：0 / 15</span>
+        <span id="tradeCountText">交換籌碼：0</span>
+      </div>
       <div class="sub-tabs">
         <button class="sub-tab-btn active" id="tabSavedBtn">已收藏</button>
-        <button class="sub-tab-btn" id="tabTradeBtn">可交換區</button>
+        <button class="sub-tab-btn" id="tabTradeBtn">無興趣</button>
       </div>
-      <div class="collection-list" id="collectionList"></div>
+      <div id="collectionContainer"></div>
     </main>
 
     <!-- 底部雙 Tab 導覽列 -->
@@ -825,11 +936,10 @@
     </nav>
   </div>
 
-  <!-- 3D 翻牌浮層 -->
+  <!-- 3D 翻牌 / 圖鑑詳情浮層 -->
   <div class="modal-backdrop" id="cardModal">
     <div class="flip-scene" id="flipScene">
       <div class="flip-card" id="flipCard">
-        <!-- 卡背 -->
         <div class="flip-face flip-back">
           <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="32" cy="32" r="24" stroke="#9E473B" stroke-width="1.6" stroke-dasharray="3 3" />
@@ -840,11 +950,10 @@
           </svg>
           <span style="font-family:var(--font-serif);font-size:12px;color:var(--primary);letter-spacing:0.16em;">SLOW STUDIO</span>
         </div>
-        <!-- 卡面正面 -->
         <div class="flip-face flip-front">
           <div class="card-tag-row">
             <span class="card-tag" id="modalTag">冷門科學</span>
-            <span class="card-no" id="modalNo">#01</span>
+            <span class="card-no" id="modalNo">NO.001</span>
           </div>
           <h2 class="card-title" id="modalTitle">標題</h2>
           <p class="card-body" id="modalBody">內容</p>
@@ -853,11 +962,13 @@
             <button class="btn-save" id="btnSaveCard">收藏</button>
             <button class="btn-skip" id="btnSkipCard">無興趣</button>
           </div>
+          <div class="card-actions" id="modalInspectActions" style="display:none;">
+            <button class="btn-close-modal" id="btnCloseInspect">關閉卡面</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 選擇後去向按鈕列 -->
     <div class="post-action-bar" id="postActionBar">
       <p class="post-action-msg" id="postActionMsg">已處理！</p>
       <div class="post-action-btns">
@@ -870,117 +981,26 @@
   <script>
     /*************************************************************************
      * 1. 初始示範資料（15 條繁體中文反常識冷知識）
-     * -----------------------------------------------------------------------
-     * 【Supabase 擴充預留接口】
-     * 日後若要從 Supabase 讀取卡片，可將下方 INITIAL_CARDS 改寫為 async 函式：
-     *
-     * async function loadCardsFromSupabase() {
-     *   const res = await fetch('https://YOUR_PROJECT.supabase.co/rest/v1/trivia_cards?select=*', {
-     *     headers: {
-     *       apikey: 'YOUR_SUPABASE_ANON_KEY',
-     *       Authorization: 'Bearer YOUR_SUPABASE_ANON_KEY'
-     *     }
-     *   });
-     *   const data = await res.json();
-     *   return data; // 欄位需包含 { id, category, title, content }
-     * }
+     * 【Supabase 擴充預留接口】欄位需包含 { id, no, category, title, content }
      *************************************************************************/
     const INITIAL_CARDS = [
-      {
-        id: 'c01',
-        category: '冷門科學',
-        title: '香蕉其實帶有一點點天然輻射',
-        content: '香蕉富含鉀，而天然鉀裡面含有極微量的放射性同位素「鉀-40」。物理學界甚至真的有個非正式單位叫「香蕉等效劑量」（BED）。不過別急著丟掉早餐——你要一次過生吞一千萬條香蕉，才可能會達到危險的輻射劑量，在此之前你的胃應該先投降了。'
-      },
-      {
-        id: 'c02',
-        category: '歷史暗面',
-        title: '牛津大學比阿茲特克帝國還老',
-        content: '牛津大學早在 1096 年就已經有教學紀錄，到了 1249 年正式成立了多間學院；而中美洲著名的阿茲特克帝國，直到 1428 年才透過三城同盟真正建立起來。換句話說，當阿茲特克人還在建造神廟時，牛津的學生已經抱怨食堂難吃三百多年了。'
-      },
-      {
-        id: 'c03',
-        category: '自然奇聞',
-        title: '鯊魚在地球上的歷史比樹木更早',
-        content: '地球最早的鯊魚出現在約 4.5 億年前的奧陶紀，而第一批真正意義上的樹木要到約 3.5 億年前才登場。這代表鯊魚在海洋裡漫無目的地游了快一億年，這世上都還沒有一片像樣的森林。牠們甚至比北極星還要古老。'
-      },
-      {
-        id: 'c04',
-        category: '奇人奇事',
-        title: '澳洲曾經真的對「鴯鶓」宣戰，而且打輸了',
-        content: '1932 年，澳洲政府為了幫退伍軍人解決農田被兩萬隻鴯鶓踩毀的問題，派了帶著兩挺路易斯機槍的士兵去清場。結果鴯鶓跑得太快又會分散隊形，軍方打完快一萬發子彈只擊斃幾百隻，最後灰頭土臉撤軍，史稱「鴯鶓戰爭」。'
-      },
-      {
-        id: 'c05',
-        category: '冷門科學',
-        title: '蜂蜜幾乎永遠不會壞',
-        content: '考古學家曾經在古埃及法老的墓穴裡挖出超過三千年的蜂蜜，經檢測後發現依然可以食用。因為蜂蜜含水量極低、酸度高，再加上蜜蜂分泌的葡萄糖氧化酶會產生微量雙氧水，細菌根本無法生存。過期的通常只有你對它結晶的誤解。'
-      },
-      {
-        id: 'c06',
-        category: '文字語言',
-        title: '英文單字裡，字母「E」出現得最多，但「Q」卻很少單獨出現',
-        content: '在英文裡，幾乎所有含有 Q 的常用詞後面都緊跟著 U，像是 queen、quiet、question。有趣的是，英文最長且完全不包含「E」的小說《Gadsby》足足有五萬多個字，作者寫完整本書，大概是跟鍵盤上的 E 鍵有什麼私人恩怨。'
-      },
-      {
-        id: 'c07',
-        category: '自然奇聞',
-        title: '水獺睡覺時會牽手，避免被水流沖散',
-        content: '海獺平時喜歡仰泳睡覺，為了防止睡著後各自漂向不同方向，牠們會互相牽起同伴的小手，有時甚至還會用海藻把自己纏成一團「固定住」。這聽起來很浪漫，但對牠們來說，純粹是一種非常實用的防失聯機制。'
-      },
-      {
-        id: 'c08',
-        category: '歷史暗面',
-        title: '古羅馬人曾經用尿液來漱口美白牙齒',
-        content: '古代羅馬人發現人的尿液在放置一段時間後會分解出氨（阿摩尼亞），具備不錯的去污與漂白效果。當時甚至有人專門進口葡萄牙的尿液，認為品質較佳。下次嫌薄荷牙膏太辣的時候，可以試著感謝一下現代化學工業。'
-      },
-      {
-        id: 'c09',
-        category: '冷門科學',
-        title: '金星的一天，比金星的一年還要長',
-        content: '金星繞太陽公轉一圈只需要 225 個地球日，但它自轉一圈卻要花上 243 個地球日，而且方向還跟大多數行星相反（太陽從西邊升起）。如果在金星上過生日，你還沒等到明天，今年的蛋糕已經可以再切一塊了。'
-      },
-      {
-        id: 'c10',
-        category: '奇人奇事',
-        title: '美國曾經發行過面額「十萬美元」的紙鈔',
-        content: '1934 年美國曾印製過面額高達 100,000 美元的紙鈔，上面印的是威爾遜總統。但一般市民一輩子都不可能拿到，因為它只被用來在聯邦儲備銀行之間進行大額帳務結算，私下持有反而屬於違法行為。'
-      },
-      {
-        id: 'c11',
-        category: '自然奇聞',
-        title: '章魚有三顆心臟，而且血液是藍色的',
-        content: '章魚有兩顆心臟負責把血液送到鰓，另一顆負責供應全身。更奇妙的是，當牠們高速游泳時，負責全身的那顆心臟會暫時停止跳動，所以章魚其實不太喜歡長距離游泳，寧願用爬的。這點跟週末不想出門的人類挺像的。'
-      },
-      {
-        id: 'c12',
-        category: '生活冷知識',
-        title: '條碼掃描器其實是在掃描「白色」的部分',
-        content: '大多數人以為條碼掃描器讀的是那些粗細不一的黑線，但事實剛好相反：掃描器發出紅光後，黑色線條吸收光線，白色間隙則把光線反射回感應器。真正把資料傳給電腦的，反而是你平常忽略的空白處。'
-      },
-      {
-        id: 'c13',
-        category: '歷史暗面',
-        title: '法國最後一次執行斷頭台死刑，是在《星際大戰》上映那年',
-        content: '1977 年 9 月，法國在馬賽執行了最後一次斷頭台死刑。而就在同一年，《星際大戰》第四部曲已經在美國戲院大賣。很多我們以為屬於中世紀或遠古的東西，其實距離現代比想像中近得多。'
-      },
-      {
-        id: 'c14',
-        category: '冷門科學',
-        title: '人體裡有大約一半的「細胞」，其實不是人類的',
-        content: '早年常說細菌細胞是人體細胞的十倍，近年的精確研究修正為約 1：1 到 1.3：1。也就是說，你身體裡有超過一半的微觀居民其實是細菌、真菌和病毒，而且大部份都在幫忙消化與維持免疫。嚴格來說，你只算是一座走路的公寓大樓。'
-      },
-      {
-        id: 'c15',
-        category: '生活冷知識',
-        title: '在太空裡，太空人沒辦法正常「流淚」',
-        content: '在微重力環境下，眼淚不會因為地心引力順著臉頰滑落，而是會越聚越大顆，變成一團水球直接黏在眼球周圍。直到你用力甩頭或拿毛巾擦掉為止，視覺效果相當模糊，所以連哭都得講究技巧。'
-      }
+      { id: 'c01', no: 'NO.001', category: '冷門科學', title: '香蕉其實帶有一點點天然輻射', content: '香蕉富含鉀，而天然鉀裡面含有極微量的放射性同位素「鉀-40」。物理學界甚至真的有個非正式單位叫「香蕉等效劑量」（BED）。不過別急著丟掉早餐——你要一次過生吞一千萬條香蕉，才可能會達到危險的輻射劑量，在此之前你的胃應該先投降了。' },
+      { id: 'c02', no: 'NO.002', category: '歷史暗面', title: '牛津大學比阿茲特克帝國還老', content: '牛津大學早在 1096 年就已經有教學紀錄，到了 1249 年正式成立了多間學院；而中美洲著名的阿茲特克帝國，直到 1428 年才透過三城同盟真正建立起來。換句話說，當阿茲特克人還在建造神廟時，牛津的學生已經抱怨食堂難吃三百多年了。' },
+      { id: 'c03', no: 'NO.003', category: '自然奇聞', title: '鯊魚在地球上的歷史比樹木更早', content: '地球最早的鯊魚出現在約 4.5 億年前的奧陶紀，而第一批真正意義上的樹木要到約 3.5 億年前才登場。這代表鯊魚在海洋裡漫無目的地游了快一億年，這世上都還沒有一片像樣的森林。牠們甚至比北極星還要古老。' },
+      { id: 'c04', no: 'NO.004', category: '奇人奇事', title: '澳洲曾經真的對「鴯鶓」宣戰，而且打輸了', content: '1932 年，澳洲政府為了幫退伍軍人解決農田被兩萬隻鴯鶓踩毀的問題，派了帶著兩挺路易斯機槍的士兵去清場。結果鴯鶓跑得太快又會分散隊形，軍方打完快一萬發子彈只擊斃幾百隻，最後灰頭土臉撤軍，史稱「鴯鶓戰爭」。' },
+      { id: 'c05', no: 'NO.005', category: '冷門科學', title: '蜂蜜幾乎永遠不會壞', content: '考古學家曾經在古埃及法老的墓穴裡挖出超過三千年的蜂蜜，經檢測後發現依然可以食用。因為蜂蜜含水量極低、酸度高，再加上蜜蜂分泌的葡萄糖氧化酶會產生微量雙氧水，細菌根本無法生存。過期的通常只有你對它結晶的誤解。' },
+      { id: 'c06', no: 'NO.006', category: '文字語言', title: '英文單字裡，字母「E」出現得最多，但「Q」卻很少單獨出現', content: '在英文裡，幾乎所有含有 Q 的常用詞後面都緊跟著 U，像是 queen、quiet、question。有趣的是，英文最長且完全不包含「E」的小說《Gadsby》足足有五萬多個字，作者寫完整本書，大概是跟鍵盤上的 E 鍵有什麼私人恩怨。' },
+      { id: 'c07', no: 'NO.007', category: '自然奇聞', title: '水獺睡覺時會牽手，避免被水流沖散', content: '海獺平時喜歡仰泳睡覺，為了防止睡著後各自漂向不同方向，牠們會互相牽起同伴的小手，有時甚至還會用海藻把自己纏成一團「固定住」。這聽起來很浪漫，但對牠們來說，純粹是一種非常實用的防失聯機制。' },
+      { id: 'c08', no: 'NO.008', category: '歷史暗面', title: '古羅馬人曾經用尿液來漱口美白牙齒', content: '古代羅馬人發現人的尿液在放置一段時間後會分解出氨（阿摩尼亞），具備不錯的去污與漂白效果。當時甚至有人專門進口葡萄牙的尿液，認為品質較佳。下次嫌薄荷牙膏太辣的時候，可以試著感謝一下現代化學工業。' },
+      { id: 'c09', no: 'NO.009', category: '冷門科學', title: '金星的一天，比金星的一年還要長', content: '金星繞太陽公轉一圈只需要 225 個地球日，但它自轉一圈卻要花上 243 個地球日，而且方向還跟大多數行星相反（太陽從西邊升起）。如果在金星上過生日，你還沒等到明天，今年的蛋糕已經可以再切一塊了。' },
+      { id: 'c10', no: 'NO.010', category: '奇人奇事', title: '美國曾經發行過面額「十萬美元」的紙鈔', content: '1934 年美國曾印製過面額高達 100,000 美元的紙鈔，上面印的是威爾遜總統。但一般市民一輩子都不可能拿到，因為它只被用來在聯邦儲備銀行之間進行大額帳務結算，私下持有反而屬於違法行為。' },
+      { id: 'c11', no: 'NO.011', category: '自然奇聞', title: '章魚有三顆心臟，而且血液是藍色的', content: '章魚有兩顆心臟負責把血液送到鰓，另一顆負責供應全身。更奇妙的是，當牠們高速游泳時，負責全身的那顆心臟會暫時停止跳動，所以章魚其實不太喜歡長距離游泳，寧願用爬的。這點跟週末不想出門的人類挺像的。' },
+      { id: 'c12', no: 'NO.012', category: '生活冷知識', title: '條碼掃描器其實是在掃描「白色」的部分', content: '大多數人以為條碼掃描器讀的是那些粗細不一的黑線，但事實剛好相反：掃描器發出紅光後，黑色線條吸收光線，白色間隙則把光線反射回感應器。真正把資料傳給電腦的，反而是你平常忽略的空白處。' },
+      { id: 'c13', no: 'NO.013', category: '歷史暗面', title: '法國最後一次執行斷頭台死刑，是在《星際大戰》上映那年', content: '1977 年 9 月，法國在馬賽執行了最後一次斷頭台死刑。而就在同一年，《星際大戰》第四部曲已經在美國戲院大賣。很多我們以為屬於中世紀或遠古的東西，其實距離現代比想像中近得多。' },
+      { id: 'c14', no: 'NO.014', category: '冷門科學', title: '人體裡有大約一半的「細胞」，其實不是人類的', content: '早年常說細菌細胞是人體細胞的十倍，近年的精確研究修正為約 1：1 到 1.3：1。也就是說，你身體裡有超過一半的微觀居民其實是細菌、真菌和病毒，而且大部份都在幫忙消化與維持免疫。嚴格來說，你只算是一座走路的公寓大樓。' },
+      { id: 'c15', no: 'NO.015', category: '生活冷知識', title: '在太空裡，太空人沒辦法正常「流淚」', content: '在微重力環境下，眼淚不會因為地心引力順著臉頰滑落，而是會越聚越大顆，變成一團水球直接黏在眼球周圍。直到你用力甩頭或拿毛巾擦掉為止，視覺效果相當模糊，所以連哭都得講究技巧。' }
     ];
 
-    /*************************************************************************
-     * 2. 樹懶老闆彩蛋台詞庫
-     *************************************************************************/
     const BOSS_LINES = {
       enter: '今日又嚟聽冷知識呀？',
       dealt: '嚟啦，揀返張。',
@@ -999,15 +1019,15 @@
     const DAILY_LIMIT = 5;
     const STORAGE_KEY = 'slow_sloth_trivia_v1';
 
-    /*************************************************************************
-     * 3. 狀態管理與 localStorage 存取
-     *************************************************************************/
+    function formatCardNo(card) {
+      if (card.no) return card.no;
+      const num = parseInt(String(card.id).replace(/\D/g, ''), 10) || 0;
+      return `NO.${String(num).padStart(3, '0')}`;
+    }
+
     function getTodayStr() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function loadState() {
@@ -1016,8 +1036,8 @@
         drawnTodayCount: 0,
         savedCards: [],   // [{ id, count }] (count 最大 2)
         tradePile: [],    // [{ id, reason: 'duplicate' | 'dislike' }]
-        excludedIds: [],  // 永久移出個人抽卡池（無興趣 或 已集滿 2 張）
-        dislikedIds: []   // 向下相容記錄
+        excludedIds: [],  // 永久移出個人抽卡池
+        dislikedIds: []
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1040,21 +1060,18 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // 忽略無痕模式寫入限制
-      }
+      } catch (e) {}
     }
 
     let state = loadState();
-    let currentDeck = [];       // 本局 2x5 桌面上的卡片陣列（最多 10 張）
+    let currentDeck = [];
     let drawnSlotIndexes = new Set();
     let activeCard = null;
     let activeSlotIndex = null;
-    let currentColSubTab = 'saved'; // 'saved' | 'trade'
+    let modalMode = 'draw'; // 'draw' | 'inspect'
+    let currentColSubTab = 'saved'; // 'saved' | 'dislike'
 
-    /*************************************************************************
-     * 4. DOM 參考
-     *************************************************************************/
+    // DOM 參考
     const quotaBadge = document.getElementById('quotaBadge');
     const bossBubble = document.getElementById('bossBubble');
     const bossAvatar = document.getElementById('bossAvatar');
@@ -1075,8 +1092,10 @@
     const modalBody = document.getElementById('modalBody');
     const modalNotice = document.getElementById('modalNotice');
     const modalActions = document.getElementById('modalActions');
+    const modalInspectActions = document.getElementById('modalInspectActions');
     const btnSaveCard = document.getElementById('btnSaveCard');
     const btnSkipCard = document.getElementById('btnSkipCard');
+    const btnCloseInspect = document.getElementById('btnCloseInspect');
 
     const postActionBar = document.getElementById('postActionBar');
     const postActionMsg = document.getElementById('postActionMsg');
@@ -1089,11 +1108,10 @@
     const navCollection = document.getElementById('navCollection');
     const tabSavedBtn = document.getElementById('tabSavedBtn');
     const tabTradeBtn = document.getElementById('tabTradeBtn');
-    const collectionList = document.getElementById('collectionList');
+    const collectionContainer = document.getElementById('collectionContainer');
+    const albumProgressText = document.getElementById('albumProgressText');
+    const tradeCountText = document.getElementById('tradeCountText');
 
-    /*************************************************************************
-     * 5. 核心輔助函式
-     *************************************************************************/
     function setBossLine(text) {
       bossBubble.textContent = text;
       bossBubble.classList.remove('pop');
@@ -1127,9 +1145,6 @@
       return INITIAL_CARDS.find(c => c.id === id);
     }
 
-    /*************************************************************************
-     * 6. 牌陣與洗牌流程
-     *************************************************************************/
     function renderCounterState() {
       updateQuotaUI();
       const pool = getAvailablePool();
@@ -1149,7 +1164,7 @@
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
         doneTitle.textContent = '櫃檯清倉完畢';
-        doneDesc.textContent = '所有卡片都已集滿上限或移入可交換區，去睇吓你嘅圖鑑啦！';
+        doneDesc.textContent = '所有卡片都已集滿上限或移入無興趣交換區，去睇吓你嘅圖鑑啦！';
         setBossLine(BOSS_LINES.soldOut);
         return;
       }
@@ -1164,7 +1179,6 @@
         return;
       }
 
-      // 最多展開 10 張（2 欄 x 5 列）
       currentDeck = shuffleArray(pool).slice(0, 10);
       drawnSlotIndexes.clear();
 
@@ -1195,7 +1209,7 @@
           </svg>
         `;
 
-        el.addEventListener('click', () => openCard(idx, el));
+        el.addEventListener('click', () => openDrawCard(idx));
         cardGrid.appendChild(el);
       });
 
@@ -1205,23 +1219,24 @@
       }, 650);
     }
 
-    function openCard(slotIdx, slotEl) {
-      if (drawnSlotIndexes.has(slotIdx)) return;
-      if (state.drawnTodayCount >= DAILY_LIMIT) return;
+    function openDrawCard(slotIdx) {
+      if (drawnSlotIndexes.has(slotIdx) || state.drawnTodayCount >= DAILY_LIMIT) return;
 
+      modalMode = 'draw';
       activeSlotIndex = slotIdx;
       activeCard = currentDeck[slotIdx];
 
       setBossLine(randomLine());
 
       modalTag.textContent = activeCard.category;
-      modalNo.textContent = `#${activeCard.id.replace('c', '')}`;
+      modalNo.textContent = formatCardNo(activeCard);
       modalTitle.textContent = activeCard.title;
       modalBody.textContent = activeCard.content;
       modalNotice.classList.remove('show');
       modalNotice.textContent = '';
 
       modalActions.style.display = 'flex';
+      modalInspectActions.style.display = 'none';
       postActionBar.classList.remove('show');
       flipScene.style.display = 'block';
       flipCard.classList.remove('is-flipped');
@@ -1232,12 +1247,36 @@
       }, 120);
     }
 
+    function openInspectCard(card, extraNotice = '') {
+      modalMode = 'inspect';
+      activeCard = card;
+
+      modalTag.textContent = card.category;
+      modalNo.textContent = formatCardNo(card);
+      modalTitle.textContent = card.title;
+      modalBody.textContent = card.content;
+
+      if (extraNotice) {
+        modalNotice.textContent = extraNotice;
+        modalNotice.classList.add('show');
+      } else {
+        modalNotice.classList.remove('show');
+        modalNotice.textContent = '';
+      }
+
+      modalActions.style.display = 'none';
+      modalInspectActions.style.display = 'flex';
+      postActionBar.classList.remove('show');
+      flipScene.style.display = 'block';
+      flipCard.classList.add('is-flipped');
+
+      cardModal.classList.add('open');
+    }
+
     function markSlotDrawn(idx) {
       drawnSlotIndexes.add(idx);
       const cards = cardGrid.querySelectorAll('.grid-card');
-      if (cards[idx]) {
-        cards[idx].classList.add('drawn');
-      }
+      if (cards[idx]) cards[idx].classList.add('drawn');
     }
 
     function handleSave() {
@@ -1245,7 +1284,7 @@
 
       state.drawnTodayCount += 1;
       const existing = state.savedCards.find(item => item.id === activeCard.id);
-      let msg = '已收錄進「我的圖鑑」！';
+      let msg = `已收錄 ${formatCardNo(activeCard)} 進「已收藏」！`;
 
       if (!existing) {
         state.savedCards.push({ id: activeCard.id, count: 1 });
@@ -1285,7 +1324,7 @@
       markSlotDrawn(activeSlotIndex);
       saveState();
       updateQuotaUI();
-      showPostAction('已移入「可交換區」，之後唔會再抽到呢張。');
+      showPostAction(`已移入「無興趣」與交換籌碼，之後唔會再抽到 ${formatCardNo(activeCard)}。`);
     }
 
     function showPostAction(message) {
@@ -1313,66 +1352,120 @@
       flipCard.classList.remove('is-flipped');
       activeCard = null;
       activeSlotIndex = null;
-      renderCounterState();
+      if (modalMode === 'draw') {
+        renderCounterState();
+      }
     }
 
     /*************************************************************************
-     * 7. 圖鑑與可交換區渲染
+     * 7. 圖鑑（集卡冊網格 ＋ 無興趣清單）渲染
      *************************************************************************/
+    function updateCollectionMeta() {
+      const unlockedCount = state.savedCards.length;
+      albumProgressText.textContent = `集卡進度：${unlockedCount} / ${INITIAL_CARDS.length}`;
+      tradeCountText.textContent = `交換籌碼：${state.tradePile.length}`;
+    }
+
+    function removeDislike(cardId) {
+      state.dislikedIds = state.dislikedIds.filter(id => id !== cardId);
+      state.tradePile = state.tradePile.filter(t => !(t.id === cardId && t.reason === 'dislike'));
+      const stillDuplicate = state.tradePile.some(t => t.id === cardId && t.reason === 'duplicate');
+      if (!stillDuplicate) {
+        state.excludedIds = state.excludedIds.filter(id => id !== cardId);
+      }
+      saveState();
+      renderCollection();
+    }
+
     function renderCollection() {
-      collectionList.innerHTML = '';
+      updateCollectionMeta();
+      collectionContainer.innerHTML = '';
 
       if (currentColSubTab === 'saved') {
-        if (state.savedCards.length === 0) {
-          collectionList.innerHTML = `<div class="empty-state">圖鑑仲係空嘅。<br>去「抽卡櫃檯」揀返幾張順眼嘅冷知識吧。</div>`;
+        const grid = document.createElement('div');
+        grid.className = 'album-grid';
+
+        INITIAL_CARDS.forEach(card => {
+          const savedItem = state.savedCards.find(s => s.id === card.id);
+          const cardNoStr = formatCardNo(card);
+          const slot = document.createElement('div');
+
+          if (savedItem) {
+            const hasDupTrade = state.tradePile.some(t => t.id === card.id && t.reason === 'duplicate');
+            slot.className = 'album-slot';
+            slot.innerHTML = `
+              <div>
+                <div class="album-top">
+                  <span class="album-no">${cardNoStr}</span>
+                  <span class="album-cat">${card.category}</span>
+                </div>
+                <h3 class="album-title">${card.title}</h3>
+              </div>
+              <div class="album-foot">
+                <span class="col-count-badge">×${savedItem.count}</span>
+                ${hasDupTrade ? '<span class="col-trade-badge">可交換</span>' : ''}
+              </div>
+            `;
+            slot.addEventListener('click', () => {
+              const note = hasDupTrade ? '持有 ×2（含 1 張重複可交換籌碼）' : `持有 ×${savedItem.count}`;
+              openInspectCard(card, note);
+            });
+          } else {
+            slot.className = 'album-slot locked';
+            slot.innerHTML = `
+              <div class="album-top">
+                <span class="album-no">${cardNoStr}</span>
+              </div>
+              <div class="album-locked-label">${cardNoStr} · 未收錄</div>
+              <div style="height:18px;"></div>
+            `;
+          }
+
+          grid.appendChild(slot);
+        });
+
+        collectionContainer.appendChild(grid);
+      } else {
+        const dislikeCards = INITIAL_CARDS.filter(c => state.dislikedIds.includes(c.id));
+        if (dislikeCards.length === 0) {
+          collectionContainer.innerHTML = `<div class="empty-state">目前沒有標記為「無興趣」的卡片。<br>抽卡時按「無興趣」會顯示喺度，並保留交換籌碼標記。</div>`;
           return;
         }
-        state.savedCards.forEach(item => {
-          const card = findCardById(item.id);
-          if (!card) return;
+
+        const list = document.createElement('div');
+        list.className = 'collection-list';
+
+        dislikeCards.forEach(card => {
+          const cardNoStr = formatCardNo(card);
+          const hasTradeChip = state.tradePile.some(t => t.id === card.id && t.reason === 'dislike');
           const el = document.createElement('article');
           el.className = 'col-card';
           el.innerHTML = `
             <div class="col-card-head">
-              <span class="card-tag">${card.category}</span>
               <div class="col-badges">
-                <span class="col-count-badge">持有 ${item.count} 張</span>
+                <span class="album-no">${cardNoStr}</span>
+                <span class="card-tag">${card.category}</span>
               </div>
+              ${hasTradeChip ? '<span class="col-trade-badge">交換籌碼</span>' : ''}
             </div>
             <h3 class="col-card-title">${card.title}</h3>
             <p class="col-card-body">${card.content}</p>
             <div class="col-card-foot">
-              <button class="btn-text-danger" data-remove-id="${card.id}">取消收藏</button>
+              <span>點擊可檢視全文</span>
+              <button class="btn-text-action" type="button">取消無興趣</button>
             </div>
           `;
-          el.querySelector('[data-remove-id]').addEventListener('click', () => {
-            state.savedCards = state.savedCards.filter(s => s.id !== card.id);
-            saveState();
-            renderCollection();
+          el.addEventListener('click', () => {
+            openInspectCard(card, hasTradeChip ? '已標記無興趣 · 交換籌碼保留中' : '已標記無興趣');
           });
-          collectionList.appendChild(el);
+          el.querySelector('.btn-text-action').addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeDislike(card.id);
+          });
+          list.appendChild(el);
         });
-      } else {
-        if (state.tradePile.length === 0) {
-          collectionList.innerHTML = `<div class="empty-state">可交換區暫時無卡。<br>重複抽到第 2 張，或按「無興趣」嘅卡片都會擺嚟呢度。</div>`;
-          return;
-        }
-        state.tradePile.forEach(item => {
-          const card = findCardById(item.id);
-          if (!card) return;
-          const reasonLabel = item.reason === 'duplicate' ? '重複多出' : '無興趣待換';
-          const el = document.createElement('article');
-          el.className = 'col-card';
-          el.innerHTML = `
-            <div class="col-card-head">
-              <span class="card-tag">${card.category}</span>
-              <span class="col-trade-badge">${reasonLabel}</span>
-            </div>
-            <h3 class="col-card-title">${card.title}</h3>
-            <p class="col-card-body">${card.content}</p>
-          `;
-          collectionList.appendChild(el);
-        });
+
+        collectionContainer.appendChild(list);
       }
     }
 
@@ -1383,10 +1476,10 @@
     btnStartShuffle.addEventListener('click', startShuffle);
     btnSaveCard.addEventListener('click', handleSave);
     btnSkipCard.addEventListener('click', handleSkip);
+    btnCloseInspect.addEventListener('click', closeModal);
 
     btnPickAnother.addEventListener('click', () => {
       closeModal();
-      // 若桌面 10 張全部已翻完且額度未滿，自動重新洗牌補滿
       if (drawnSlotIndexes.size >= currentDeck.length) {
         startShuffle();
       } else {
@@ -1431,14 +1524,14 @@
     });
 
     tabTradeBtn.addEventListener('click', () => {
-      currentColSubTab = 'trade';
+      currentColSubTab = 'dislike';
       tabTradeBtn.classList.add('active');
       tabSavedBtn.classList.remove('active');
       renderCollection();
     });
 
-    // 初始化
     updateQuotaUI();
+    updateCollectionMeta();
     if (state.drawnTodayCount >= DAILY_LIMIT || getAvailablePool().length === 0) {
       renderCounterState();
     } else {
