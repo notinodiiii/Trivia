@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>慢半拍冷知識抽卡</title>
+
+  <!-- iOS PWA 設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="冷知識抽卡" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <link rel="manifest" href="./manifest.json" />
+  <!-- 若之後有自訂 icon，可解除註解替換 -->
+  <!-- <link rel="apple-touch-icon" href="./icon-192.png" /> -->
+
+  <!-- Google Fonts: Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #9E473B;
+      --primary-hover: #85392F;
+      --bg: #FAF7F2;
+      --surface-alt: #F3E6E3;
+      --text-main: #2C2522;
+      --text-muted: #78716A;
+      --border-soft: rgba(158, 71, 59, 0.22);
+      --shadow-card: 0 4px 12px rgba(44, 37, 34, 0.08);
+      --shadow-elevated: 0 18px 42px rgba(44, 37, 34, 0.28);
+      --font-serif: 'Noto Serif TC', 'Songti TC', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      /* 細微紙感紋理 */
+      background-image:
+        radial-gradient(rgba(158, 71, 59, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(44, 37, 34, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(68px + var(--safe-bottom));
+      position: relative;
+    }
+
+    /* 頂部標題與額度列 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 4px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .quota-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    /* 頁面容器 */
+    .view-section {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 4px 14px 12px;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    /* 樹懶老闆櫃檯區 */
+    .boss-counter {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 6px 4px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .boss-avatar-wrap {
+      width: 96px;
+      height: 82px;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .boss-avatar-wrap:active {
+      transform: scale(0.95);
+    }
+
+    .speech-bubble {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      border-radius: 14px 14px 14px 4px;
+      padding: 10px 12px;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-main);
+      box-shadow: 0 3px 10px rgba(158, 71, 59, 0.08);
+      margin-bottom: 10px;
+      position: relative;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .speech-bubble.pop {
+      animation: bubblePop 0.28s ease;
+    }
+
+    @keyframes bubblePop {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      60% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .counter-ledge {
+      height: 8px;
+      background: var(--primary);
+      border-radius: 4px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 0 rgba(44, 37, 34, 0.14);
+    }
+
+    /* 控制列 / 狀態提示 */
+    .stage-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .idle-panel, .done-panel {
+      text-align: center;
+      padding: 28px 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed var(--border-soft);
+      border-radius: 16px;
+      margin-top: 8px;
+    }
+
+    .idle-panel p, .done-panel p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 8px 0 18px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #FAF7F2;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 12px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(158, 71, 59, 0.25);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover, .btn-primary:active {
+      background: var(--primary-hover);
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:active {
+      background: var(--surface-alt);
+    }
+
+    /* 2x5 牌陣網格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 12px;
+      padding: 4px 2px 10px;
+      align-content: start;
+    }
+
+    .grid-card {
+      position: relative;
+      height: 86px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--primary);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.2s ease;
+      user-select: none;
+      transform: rotate(var(--tilt, 0deg));
+    }
+
+    .grid-card::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(158, 71, 59, 0.55);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .grid-card:active:not(.drawn):not(.shuffling) {
+      transform: scale(0.96) rotate(0deg);
+    }
+
+    .grid-card.drawn {
+      opacity: 0.28;
+      border-style: dashed;
+      background: transparent;
+      box-shadow: none;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .grid-card.drawn::before {
+      display: none;
+    }
+
+    .grid-card.drawn .card-back-emblem {
+      display: none;
+    }
+
+    .grid-card.drawn::after {
+      content: "已翻開";
+      font-family: var(--font-serif);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .card-back-emblem {
+      width: 40px;
+      height: 40px;
+      opacity: 0.88;
+    }
+
+    /* 洗牌動畫 */
+    .grid-card.shuffling {
+      animation: shuffleCard 0.65s ease-in-out;
+    }
+
+    @keyframes shuffleCard {
+      0% { transform: translate(0, 0) scale(0.85) rotate(0deg); opacity: 0.6; }
+      30% { transform: translate(var(--sx, 12px), var(--sy, -10px)) scale(0.92) rotate(var(--sr, 8deg)); opacity: 0.95; }
+      65% { transform: translate(calc(var(--sx, 12px) * -0.5), calc(var(--sy, -10px) * -0.4)) scale(0.98) rotate(calc(var(--sr, 8deg) * -0.5)); }
+      100% { transform: translate(0, 0) scale(1) rotate(var(--tilt, 0deg)); opacity: 1; }
+    }
+
+    /* 3D 翻牌浮層 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 37, 34, 0.58);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .flip-scene {
+      width: min(320px, 88vw);
+      height: 400px;
+      perspective: 1200px;
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+    }
+
+    .flip-back {
+      background: var(--bg);
+      border: 2.5px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .flip-back::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.2px solid rgba(158, 71, 59, 0.55);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .flip-front {
+      background: #FFFDF9;
+      border: 2px solid var(--primary);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 18px 16px;
+    }
+
+    .flip-front::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(158, 71, 59, 0.25);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .card-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .card-no {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin: 0 0 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-body {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: #463E39;
+      margin: 0;
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-notice {
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-notice.show {
+      display: block;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-actions button {
+      flex: 1;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-save {
+      background: var(--primary);
+      color: #FAF7F2;
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-save:active {
+      background: var(--primary-hover);
+      transform: scale(0.98);
+    }
+
+    .btn-skip {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid rgba(120, 113, 106, 0.45);
+    }
+
+    .btn-skip:active {
+      background: rgba(120, 113, 106, 0.1);
+      transform: scale(0.98);
+    }
+
+    /* 選擇後過渡按鈕列 */
+    .post-action-bar {
+      display: none;
+      margin-top: 18px;
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 14px 16px;
+      width: min(320px, 88vw);
+      text-align: center;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid var(--border-soft);
+    }
+
+    .post-action-bar.show {
+      display: block;
+    }
+
+    .post-action-msg {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--text-main);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+
+    .post-action-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .post-action-btns button {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    /* 我的圖鑑頁 */
+    .sub-tabs {
+      display: flex;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 3px;
+      margin: 6px 0 14px;
+    }
+
+    .sub-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-tab-btn.active {
+      background: #FFFDF9;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(44, 37, 34, 0.08);
+    }
+
+    .collection-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+    }
+
+    .col-card {
+      background: #FFFDF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 2px 8px rgba(44, 37, 34, 0.04);
+    }
+
+    .col-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .col-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .col-count-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bg);
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .col-trade-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ECE7E2;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .col-card-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text-main);
+    }
+
+    .col-card-body {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #4F4742;
+      margin: 0 0 10px;
+    }
+
+    .col-card-foot {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-text-danger {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    /* 底部雙 Tab 導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: calc(60px + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      z-index: 50;
+    }
+
+    .nav-item {
+      flex: 1;
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* 無障礙減少動態 */
+    @media (prefers-reduced-motion: reduce) {
+      .flip-card, .grid-card, .speech-bubble {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部狀態列 -->
+    <header class="top-bar">
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <span>慢半拍冷知識</span>
+      </div>
+      <div class="quota-badge" id="quotaBadge">今日額度：0 / 5</div>
+    </header>
+
+    <!-- 分頁 1：抽卡櫃檯 -->
+    <main id="viewCounter" class="view-section active">
+      <!-- 樹懶老闆區 -->
+      <section class="boss-counter">
+        <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
+          <!-- ===== [替換區] 若之後要換成自製圖片，可直接用 <img src="./sloth-boss.png" style="width:100%;height:100%;object-fit:contain;" /> 取代下方 SVG ===== -->
+          <svg viewBox="0 0 120 102" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- 身體 -->
+            <ellipse cx="60" cy="86" rx="34" ry="22" fill="#8D7B6D" />
+            <!-- 圍裙/領巾 -->
+            <path d="M40 76 Q60 88 80 76 L82 102 L38 102 Z" fill="#9E473B" />
+            <path d="M48 76 Q60 83 72 76" fill="none" stroke="#FAF7F2" stroke-width="1.5" stroke-dasharray="3,2" />
+            <!-- 頭部 -->
+            <ellipse cx="60" cy="50" rx="28" ry="24" fill="#A69586" />
+            <!-- 臉盤淺色毛 -->
+            <ellipse cx="60" cy="53" rx="22" ry="17" fill="#EAE0D5" />
+            <!-- 招牌樹懶眼罩 -->
+            <ellipse cx="47" cy="50" rx="8" ry="5.5" transform="rotate(-12 47 50)" fill="#6C5C50" />
+            <ellipse cx="73" cy="50" rx="8" ry="5.5" transform="rotate(12 73 50)" fill="#6C5C50" />
+            <!-- 半瞇懶散眼睛 -->
+            <path d="M43 50 Q47 52.5 51 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
+            <path d="M69 50 Q73 52.5 77 50" fill="none" stroke="#2C2522" stroke-width="2" stroke-linecap="round" />
+            <!-- 小鼻子 -->
+            <ellipse cx="60" cy="56" rx="3.8" ry="2.6" fill="#2C2522" />
+            <!-- 淡定微笑 -->
+            <path d="M54 62 Q60 65.5 66 62" fill="none" stroke="#2C2522" stroke-width="1.8" stroke-linecap="round" />
+            <!-- 頭頂一撮呆毛 -->
+            <path d="M56 27 Q54 20 61 23 Q64 17 66 27" fill="#8D7B6D" />
+            <!-- 左手懶洋洋撐頭 -->
+            <path d="M30 88 Q22 72 34 58" fill="none" stroke="#8D7B6D" stroke-width="11" stroke-linecap="round" />
+            <circle cx="35" cy="57" r="6" fill="#6C5C50" />
+            <!-- 右手放在櫃檯上 -->
+            <ellipse cx="86" cy="95" rx="9" ry="5" fill="#6C5C50" />
+          </svg>
+          <!-- ===== [替換區結束] ===== -->
+        </div>
+
+        <div class="speech-bubble" id="bossBubble">
+          今日又嚟聽冷知識呀？
+        </div>
+      </section>
+      <div class="counter-ledge"></div>
+
+      <!-- 牌桌舞台 -->
+      <section class="stage-area">
+        <!-- 待機畫面 -->
+        <div class="idle-panel" id="idlePanel">
+          <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text-main);">慢半拍 · 每日五張</div>
+          <p>洗好十張，慢慢揀。<br>睇完覺得啱口味就收藏，唔啱就丟去交換區。</p>
+          <button class="btn-primary" id="btnStartShuffle">開始洗牌</button>
+        </div>
+
+        <!-- 2x5 牌陣 -->
+        <div class="card-grid" id="cardGrid" style="display:none;"></div>
+
+        <!-- 收舖 / 抽完畫面 -->
+        <div class="done-panel" id="donePanel" style="display:none;">
+          <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--primary);" id="doneTitle">今日收舖</div>
+          <p id="doneDesc">五張額度已經用晒，聽日再嚟摸魚啦。</p>
+          <button class="btn-secondary" id="btnGoCollection">去睇我嘅圖鑑</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 分頁 2：我的圖鑑 -->
+    <main id="viewCollection" class="view-section">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" id="tabSavedBtn">已收藏</button>
+        <button class="sub-tab-btn" id="tabTradeBtn">可交換區</button>
+      </div>
+      <div class="collection-list" id="collectionList"></div>
+    </main>
+
+    <!-- 底部雙 Tab 導覽列 -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="navCounter" aria-label="抽卡櫃檯">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="12" height="16" rx="2" />
+          <path d="M8 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10" />
+        </svg>
+        <span>抽卡櫃檯</span>
+      </button>
+      <button class="nav-item" id="navCollection" aria-label="我的圖鑑">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span>我的圖鑑</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 3D 翻牌浮層 -->
+  <div class="modal-backdrop" id="cardModal">
+    <div class="flip-scene" id="flipScene">
+      <div class="flip-card" id="flipCard">
+        <!-- 卡背 -->
+        <div class="flip-face flip-back">
+          <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="24" stroke="#9E473B" stroke-width="1.6" stroke-dasharray="3 3" />
+            <ellipse cx="32" cy="33" rx="14" ry="11" fill="#EAE0D5" stroke="#9E473B" stroke-width="1.5" />
+            <ellipse cx="26" cy="32" rx="4" ry="2.5" fill="#9E473B" opacity="0.8" />
+            <ellipse cx="38" cy="32" rx="4" ry="2.5" fill="#9E473B" opacity="0.8" />
+            <path d="M29 37 Q32 39 35 37" stroke="#9E473B" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span style="font-family:var(--font-serif);font-size:12px;color:var(--primary);letter-spacing:0.16em;">SLOW STUDIO</span>
+        </div>
+        <!-- 卡面正面 -->
+        <div class="flip-face flip-front">
+          <div class="card-tag-row">
+            <span class="card-tag" id="modalTag">冷門科學</span>
+            <span class="card-no" id="modalNo">#01</span>
+          </div>
+          <h2 class="card-title" id="modalTitle">標題</h2>
+          <p class="card-body" id="modalBody">內容</p>
+          <div class="card-notice" id="modalNotice"></div>
+          <div class="card-actions" id="modalActions">
+            <button class="btn-save" id="btnSaveCard">收藏</button>
+            <button class="btn-skip" id="btnSkipCard">無興趣</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 選擇後去向按鈕列 -->
+    <div class="post-action-bar" id="postActionBar">
+      <p class="post-action-msg" id="postActionMsg">已處理！</p>
+      <div class="post-action-btns">
+        <button class="btn-primary" id="btnPickAnother">再揀一張</button>
+        <button class="btn-secondary" id="btnExitTable">退出</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. 初始示範資料（15 條繁體中文反常識冷知識）
+     * -----------------------------------------------------------------------
+     * 【Supabase 擴充預留接口】
+     * 日後若要從 Supabase 讀取卡片，可將下方 INITIAL_CARDS 改寫為 async 函式：
+     *
+     * async function loadCardsFromSupabase() {
+     *   const res = await fetch('https://YOUR_PROJECT.supabase.co/rest/v1/trivia_cards?select=*', {
+     *     headers: {
+     *       apikey: 'YOUR_SUPABASE_ANON_KEY',
+     *       Authorization: 'Bearer YOUR_SUPABASE_ANON_KEY'
+     *     }
+     *   });
+     *   const data = await res.json();
+     *   return data; // 欄位需包含 { id, category, title, content }
+     * }
+     *************************************************************************/
+    const INITIAL_CARDS = [
+      {
+        id: 'c01',
+        category: '冷門科學',
+        title: '香蕉其實帶有一點點天然輻射',
+        content: '香蕉富含鉀，而天然鉀裡面含有極微量的放射性同位素「鉀-40」。物理學界甚至真的有個非正式單位叫「香蕉等效劑量」（BED）。不過別急著丟掉早餐——你要一次過生吞一千萬條香蕉，才可能會達到危險的輻射劑量，在此之前你的胃應該先投降了。'
+      },
+      {
+        id: 'c02',
+        category: '歷史暗面',
+        title: '牛津大學比阿茲特克帝國還老',
+        content: '牛津大學早在 1096 年就已經有教學紀錄，到了 1249 年正式成立了多間學院；而中美洲著名的阿茲特克帝國，直到 1428 年才透過三城同盟真正建立起來。換句話說，當阿茲特克人還在建造神廟時，牛津的學生已經抱怨食堂難吃三百多年了。'
+      },
+      {
+        id: 'c03',
+        category: '自然奇聞',
+        title: '鯊魚在地球上的歷史比樹木更早',
+        content: '地球最早的鯊魚出現在約 4.5 億年前的奧陶紀，而第一批真正意義上的樹木要到約 3.5 億年前才登場。這代表鯊魚在海洋裡漫無目的地游了快一億年，這世上都還沒有一片像樣的森林。牠們甚至比北極星還要古老。'
+      },
+      {
+        id: 'c04',
+        category: '奇人奇事',
+        title: '澳洲曾經真的對「鴯鶓」宣戰，而且打輸了',
+        content: '1932 年，澳洲政府為了幫退伍軍人解決農田被兩萬隻鴯鶓踩毀的問題，派了帶著兩挺路易斯機槍的士兵去清場。結果鴯鶓跑得太快又會分散隊形，軍方打完快一萬發子彈只擊斃幾百隻，最後灰頭土臉撤軍，史稱「鴯鶓戰爭」。'
+      },
+      {
+        id: 'c05',
+        category: '冷門科學',
+        title: '蜂蜜幾乎永遠不會壞',
+        content: '考古學家曾經在古埃及法老的墓穴裡挖出超過三千年的蜂蜜，經檢測後發現依然可以食用。因為蜂蜜含水量極低、酸度高，再加上蜜蜂分泌的葡萄糖氧化酶會產生微量雙氧水，細菌根本無法生存。過期的通常只有你對它結晶的誤解。'
+      },
+      {
+        id: 'c06',
+        category: '文字語言',
+        title: '英文單字裡，字母「E」出現得最多，但「Q」卻很少單獨出現',
+        content: '在英文裡，幾乎所有含有 Q 的常用詞後面都緊跟著 U，像是 queen、quiet、question。有趣的是，英文最長且完全不包含「E」的小說《Gadsby》足足有五萬多個字，作者寫完整本書，大概是跟鍵盤上的 E 鍵有什麼私人恩怨。'
+      },
+      {
+        id: 'c07',
+        category: '自然奇聞',
+        title: '水獺睡覺時會牽手，避免被水流沖散',
+        content: '海獺平時喜歡仰泳睡覺，為了防止睡著後各自漂向不同方向，牠們會互相牽起同伴的小手，有時甚至還會用海藻把自己纏成一團「固定住」。這聽起來很浪漫，但對牠們來說，純粹是一種非常實用的防失聯機制。'
+      },
+      {
+        id: 'c08',
+        category: '歷史暗面',
+        title: '古羅馬人曾經用尿液來漱口美白牙齒',
+        content: '古代羅馬人發現人的尿液在放置一段時間後會分解出氨（阿摩尼亞），具備不錯的去污與漂白效果。當時甚至有人專門進口葡萄牙的尿液，認為品質較佳。下次嫌薄荷牙膏太辣的時候，可以試著感謝一下現代化學工業。'
+      },
+      {
+        id: 'c09',
+        category: '冷門科學',
+        title: '金星的一天，比金星的一年還要長',
+        content: '金星繞太陽公轉一圈只需要 225 個地球日，但它自轉一圈卻要花上 243 個地球日，而且方向還跟大多數行星相反（太陽從西邊升起）。如果在金星上過生日，你還沒等到明天，今年的蛋糕已經可以再切一塊了。'
+      },
+      {
+        id: 'c10',
+        category: '奇人奇事',
+        title: '美國曾經發行過面額「十萬美元」的紙鈔',
+        content: '1934 年美國曾印製過面額高達 100,000 美元的紙鈔，上面印的是威爾遜總統。但一般市民一輩子都不可能拿到，因為它只被用來在聯邦儲備銀行之間進行大額帳務結算，私下持有反而屬於違法行為。'
+      },
+      {
+        id: 'c11',
+        category: '自然奇聞',
+        title: '章魚有三顆心臟，而且血液是藍色的',
+        content: '章魚有兩顆心臟負責把血液送到鰓，另一顆負責供應全身。更奇妙的是，當牠們高速游泳時，負責全身的那顆心臟會暫時停止跳動，所以章魚其實不太喜歡長距離游泳，寧願用爬的。這點跟週末不想出門的人類挺像的。'
+      },
+      {
+        id: 'c12',
+        category: '生活冷知識',
+        title: '條碼掃描器其實是在掃描「白色」的部分',
+        content: '大多數人以為條碼掃描器讀的是那些粗細不一的黑線，但事實剛好相反：掃描器發出紅光後，黑色線條吸收光線，白色間隙則把光線反射回感應器。真正把資料傳給電腦的，反而是你平常忽略的空白處。'
+      },
+      {
+        id: 'c13',
+        category: '歷史暗面',
+        title: '法國最後一次執行斷頭台死刑，是在《星際大戰》上映那年',
+        content: '1977 年 9 月，法國在馬賽執行了最後一次斷頭台死刑。而就在同一年，《星際大戰》第四部曲已經在美國戲院大賣。很多我們以為屬於中世紀或遠古的東西，其實距離現代比想像中近得多。'
+      },
+      {
+        id: 'c14',
+        category: '冷門科學',
+        title: '人體裡有大約一半的「細胞」，其實不是人類的',
+        content: '早年常說細菌細胞是人體細胞的十倍，近年的精確研究修正為約 1：1 到 1.3：1。也就是說，你身體裡有超過一半的微觀居民其實是細菌、真菌和病毒，而且大部份都在幫忙消化與維持免疫。嚴格來說，你只算是一座走路的公寓大樓。'
+      },
+      {
+        id: 'c15',
+        category: '生活冷知識',
+        title: '在太空裡，太空人沒辦法正常「流淚」',
+        content: '在微重力環境下，眼淚不會因為地心引力順著臉頰滑落，而是會越聚越大顆，變成一團水球直接黏在眼球周圍。直到你用力甩頭或拿毛巾擦掉為止，視覺效果相當模糊，所以連哭都得講究技巧。'
+      }
+    ];
+
+    /*************************************************************************
+     * 2. 樹懶老闆彩蛋台詞庫
+     *************************************************************************/
+    const BOSS_LINES = {
+      enter: '今日又嚟聽冷知識呀？',
+      dealt: '嚟啦，揀返張。',
+      pickRandom: [
+        '揀呢張？算你有眼光。',
+        '慢慢揀，我唔趕時間。',
+        '今日摸魚摸得幾勤力喎。',
+        '揀左唔好後悔啊～',
+        '呢張我啱啱先抹乾淨。',
+        '你個手氣，唔知今日點呢。'
+      ],
+      doneToday: '今日講夠啦，留返聽日先再聽啦～',
+      soldOut: '哇，我呢度啲貨都被你搬空晒啦～留返聽日或者等新貨到啦！'
+    };
+
+    const DAILY_LIMIT = 5;
+    const STORAGE_KEY = 'slow_sloth_trivia_v1';
+
+    /*************************************************************************
+     * 3. 狀態管理與 localStorage 存取
+     *************************************************************************/
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadState() {
+      const fallback = {
+        todayDate: getTodayStr(),
+        drawnTodayCount: 0,
+        savedCards: [],   // [{ id, count }] (count 最大 2)
+        tradePile: [],    // [{ id, reason: 'duplicate' | 'dislike' }]
+        excludedIds: [],  // 永久移出個人抽卡池（無興趣 或 已集滿 2 張）
+        dislikedIds: []   // 向下相容記錄
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (parsed.todayDate !== getTodayStr()) {
+          parsed.todayDate = getTodayStr();
+          parsed.drawnTodayCount = 0;
+        }
+        parsed.savedCards = Array.isArray(parsed.savedCards) ? parsed.savedCards : [];
+        parsed.tradePile = Array.isArray(parsed.tradePile) ? parsed.tradePile : [];
+        parsed.excludedIds = Array.isArray(parsed.excludedIds) ? parsed.excludedIds : [];
+        parsed.dislikedIds = Array.isArray(parsed.dislikedIds) ? parsed.dislikedIds : [];
+        return parsed;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // 忽略無痕模式寫入限制
+      }
+    }
+
+    let state = loadState();
+    let currentDeck = [];       // 本局 2x5 桌面上的卡片陣列（最多 10 張）
+    let drawnSlotIndexes = new Set();
+    let activeCard = null;
+    let activeSlotIndex = null;
+    let currentColSubTab = 'saved'; // 'saved' | 'trade'
+
+    /*************************************************************************
+     * 4. DOM 參考
+     *************************************************************************/
+    const quotaBadge = document.getElementById('quotaBadge');
+    const bossBubble = document.getElementById('bossBubble');
+    const bossAvatar = document.getElementById('bossAvatar');
+    const idlePanel = document.getElementById('idlePanel');
+    const cardGrid = document.getElementById('cardGrid');
+    const donePanel = document.getElementById('donePanel');
+    const doneTitle = document.getElementById('doneTitle');
+    const doneDesc = document.getElementById('doneDesc');
+    const btnStartShuffle = document.getElementById('btnStartShuffle');
+    const btnGoCollection = document.getElementById('btnGoCollection');
+
+    const cardModal = document.getElementById('cardModal');
+    const flipCard = document.getElementById('flipCard');
+    const flipScene = document.getElementById('flipScene');
+    const modalTag = document.getElementById('modalTag');
+    const modalNo = document.getElementById('modalNo');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalNotice = document.getElementById('modalNotice');
+    const modalActions = document.getElementById('modalActions');
+    const btnSaveCard = document.getElementById('btnSaveCard');
+    const btnSkipCard = document.getElementById('btnSkipCard');
+
+    const postActionBar = document.getElementById('postActionBar');
+    const postActionMsg = document.getElementById('postActionMsg');
+    const btnPickAnother = document.getElementById('btnPickAnother');
+    const btnExitTable = document.getElementById('btnExitTable');
+
+    const viewCounter = document.getElementById('viewCounter');
+    const viewCollection = document.getElementById('viewCollection');
+    const navCounter = document.getElementById('navCounter');
+    const navCollection = document.getElementById('navCollection');
+    const tabSavedBtn = document.getElementById('tabSavedBtn');
+    const tabTradeBtn = document.getElementById('tabTradeBtn');
+    const collectionList = document.getElementById('collectionList');
+
+    /*************************************************************************
+     * 5. 核心輔助函式
+     *************************************************************************/
+    function setBossLine(text) {
+      bossBubble.textContent = text;
+      bossBubble.classList.remove('pop');
+      void bossBubble.offsetWidth;
+      bossBubble.classList.add('pop');
+    }
+
+    function randomLine() {
+      const list = BOSS_LINES.pickRandom;
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function updateQuotaUI() {
+      quotaBadge.textContent = `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}`;
+    }
+
+    function getAvailablePool() {
+      return INITIAL_CARDS.filter(card => !state.excludedIds.includes(card.id));
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function findCardById(id) {
+      return INITIAL_CARDS.find(c => c.id === id);
+    }
+
+    /*************************************************************************
+     * 6. 牌陣與洗牌流程
+     *************************************************************************/
+    function renderCounterState() {
+      updateQuotaUI();
+      const pool = getAvailablePool();
+
+      if (state.drawnTodayCount >= DAILY_LIMIT) {
+        idlePanel.style.display = 'none';
+        cardGrid.style.display = 'none';
+        donePanel.style.display = 'block';
+        doneTitle.textContent = '今日收舖';
+        doneDesc.textContent = '今日五張額度已經用晒，聽日再嚟摸魚啦。';
+        setBossLine(BOSS_LINES.doneToday);
+        return;
+      }
+
+      if (pool.length === 0) {
+        idlePanel.style.display = 'none';
+        cardGrid.style.display = 'none';
+        donePanel.style.display = 'block';
+        doneTitle.textContent = '櫃檯清倉完畢';
+        doneDesc.textContent = '所有卡片都已集滿上限或移入可交換區，去睇吓你嘅圖鑑啦！';
+        setBossLine(BOSS_LINES.soldOut);
+        return;
+      }
+
+      donePanel.style.display = 'none';
+    }
+
+    function startShuffle() {
+      const pool = getAvailablePool();
+      if (state.drawnTodayCount >= DAILY_LIMIT || pool.length === 0) {
+        renderCounterState();
+        return;
+      }
+
+      // 最多展開 10 張（2 欄 x 5 列）
+      currentDeck = shuffleArray(pool).slice(0, 10);
+      drawnSlotIndexes.clear();
+
+      idlePanel.style.display = 'none';
+      donePanel.style.display = 'none';
+      cardGrid.style.display = 'grid';
+      cardGrid.innerHTML = '';
+
+      currentDeck.forEach((card, idx) => {
+        const el = document.createElement('div');
+        el.className = 'grid-card shuffling';
+        const tilt = ((Math.random() - 0.5) * 2.4).toFixed(2);
+        const sx = ((Math.random() - 0.5) * 50).toFixed(0);
+        const sy = ((Math.random() - 0.5) * 40).toFixed(0);
+        const sr = ((Math.random() - 0.5) * 20).toFixed(0);
+        el.style.setProperty('--tilt', `${tilt}deg`);
+        el.style.setProperty('--sx', `${sx}px`);
+        el.style.setProperty('--sy', `${sy}px`);
+        el.style.setProperty('--sr', `${sr}deg`);
+
+        el.innerHTML = `
+          <svg class="card-back-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="22" stroke="#9E473B" stroke-width="1.4" stroke-dasharray="3 3" />
+            <ellipse cx="32" cy="33" rx="13" ry="10" fill="#EAE0D5" stroke="#9E473B" stroke-width="1.4" />
+            <ellipse cx="26.5" cy="32" rx="3.5" ry="2.2" fill="#9E473B" opacity="0.78" />
+            <ellipse cx="37.5" cy="32" rx="3.5" ry="2.2" fill="#9E473B" opacity="0.78" />
+            <path d="M29 37 Q32 39 35 37" stroke="#9E473B" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        `;
+
+        el.addEventListener('click', () => openCard(idx, el));
+        cardGrid.appendChild(el);
+      });
+
+      setTimeout(() => {
+        document.querySelectorAll('.grid-card').forEach(c => c.classList.remove('shuffling'));
+        setBossLine(BOSS_LINES.dealt);
+      }, 650);
+    }
+
+    function openCard(slotIdx, slotEl) {
+      if (drawnSlotIndexes.has(slotIdx)) return;
+      if (state.drawnTodayCount >= DAILY_LIMIT) return;
+
+      activeSlotIndex = slotIdx;
+      activeCard = currentDeck[slotIdx];
+
+      setBossLine(randomLine());
+
+      modalTag.textContent = activeCard.category;
+      modalNo.textContent = `#${activeCard.id.replace('c', '')}`;
+      modalTitle.textContent = activeCard.title;
+      modalBody.textContent = activeCard.content;
+      modalNotice.classList.remove('show');
+      modalNotice.textContent = '';
+
+      modalActions.style.display = 'flex';
+      postActionBar.classList.remove('show');
+      flipScene.style.display = 'block';
+      flipCard.classList.remove('is-flipped');
+
+      cardModal.classList.add('open');
+      setTimeout(() => {
+        flipCard.classList.add('is-flipped');
+      }, 120);
+    }
+
+    function markSlotDrawn(idx) {
+      drawnSlotIndexes.add(idx);
+      const cards = cardGrid.querySelectorAll('.grid-card');
+      if (cards[idx]) {
+        cards[idx].classList.add('drawn');
+      }
+    }
+
+    function handleSave() {
+      if (!activeCard) return;
+
+      state.drawnTodayCount += 1;
+      const existing = state.savedCards.find(item => item.id === activeCard.id);
+      let msg = '已收錄進「我的圖鑑」！';
+
+      if (!existing) {
+        state.savedCards.push({ id: activeCard.id, count: 1 });
+      } else {
+        existing.count = 2;
+        if (!state.tradePile.some(t => t.id === activeCard.id && t.reason === 'duplicate')) {
+          state.tradePile.push({ id: activeCard.id, reason: 'duplicate' });
+        }
+        if (!state.excludedIds.includes(activeCard.id)) {
+          state.excludedIds.push(activeCard.id);
+        }
+        msg = '獲得重複卡，已放入可交換區！';
+        modalNotice.textContent = msg;
+        modalNotice.classList.add('show');
+      }
+
+      markSlotDrawn(activeSlotIndex);
+      saveState();
+      updateQuotaUI();
+      showPostAction(msg);
+    }
+
+    function handleSkip() {
+      if (!activeCard) return;
+
+      state.drawnTodayCount += 1;
+      if (!state.dislikedIds.includes(activeCard.id)) {
+        state.dislikedIds.push(activeCard.id);
+      }
+      if (!state.excludedIds.includes(activeCard.id)) {
+        state.excludedIds.push(activeCard.id);
+      }
+      if (!state.tradePile.some(t => t.id === activeCard.id && t.reason === 'dislike')) {
+        state.tradePile.push({ id: activeCard.id, reason: 'dislike' });
+      }
+
+      markSlotDrawn(activeSlotIndex);
+      saveState();
+      updateQuotaUI();
+      showPostAction('已移入「可交換區」，之後唔會再抽到呢張。');
+    }
+
+    function showPostAction(message) {
+      modalActions.style.display = 'none';
+      const remainingPool = getAvailablePool();
+      const reachedLimit = state.drawnTodayCount >= DAILY_LIMIT;
+      const allEmpty = remainingPool.length === 0;
+
+      if (reachedLimit || allEmpty) {
+        postActionMsg.textContent = reachedLimit
+          ? `${message}（今日 5 張額度已滿）`
+          : `${message}（櫃檯所有卡片都已抽晒啦！）`;
+        btnPickAnother.style.display = 'none';
+        btnExitTable.textContent = '返回櫃檯';
+      } else {
+        postActionMsg.textContent = message;
+        btnPickAnother.style.display = 'inline-block';
+        btnExitTable.textContent = '退出';
+      }
+      postActionBar.classList.add('show');
+    }
+
+    function closeModal() {
+      cardModal.classList.remove('open');
+      flipCard.classList.remove('is-flipped');
+      activeCard = null;
+      activeSlotIndex = null;
+      renderCounterState();
+    }
+
+    /*************************************************************************
+     * 7. 圖鑑與可交換區渲染
+     *************************************************************************/
+    function renderCollection() {
+      collectionList.innerHTML = '';
+
+      if (currentColSubTab === 'saved') {
+        if (state.savedCards.length === 0) {
+          collectionList.innerHTML = `<div class="empty-state">圖鑑仲係空嘅。<br>去「抽卡櫃檯」揀返幾張順眼嘅冷知識吧。</div>`;
+          return;
+        }
+        state.savedCards.forEach(item => {
+          const card = findCardById(item.id);
+          if (!card) return;
+          const el = document.createElement('article');
+          el.className = 'col-card';
+          el.innerHTML = `
+            <div class="col-card-head">
+              <span class="card-tag">${card.category}</span>
+              <div class="col-badges">
+                <span class="col-count-badge">持有 ${item.count} 張</span>
+              </div>
+            </div>
+            <h3 class="col-card-title">${card.title}</h3>
+            <p class="col-card-body">${card.content}</p>
+            <div class="col-card-foot">
+              <button class="btn-text-danger" data-remove-id="${card.id}">取消收藏</button>
+            </div>
+          `;
+          el.querySelector('[data-remove-id]').addEventListener('click', () => {
+            state.savedCards = state.savedCards.filter(s => s.id !== card.id);
+            saveState();
+            renderCollection();
+          });
+          collectionList.appendChild(el);
+        });
+      } else {
+        if (state.tradePile.length === 0) {
+          collectionList.innerHTML = `<div class="empty-state">可交換區暫時無卡。<br>重複抽到第 2 張，或按「無興趣」嘅卡片都會擺嚟呢度。</div>`;
+          return;
+        }
+        state.tradePile.forEach(item => {
+          const card = findCardById(item.id);
+          if (!card) return;
+          const reasonLabel = item.reason === 'duplicate' ? '重複多出' : '無興趣待換';
+          const el = document.createElement('article');
+          el.className = 'col-card';
+          el.innerHTML = `
+            <div class="col-card-head">
+              <span class="card-tag">${card.category}</span>
+              <span class="col-trade-badge">${reasonLabel}</span>
+            </div>
+            <h3 class="col-card-title">${card.title}</h3>
+            <p class="col-card-body">${card.content}</p>
+          `;
+          collectionList.appendChild(el);
+        });
+      }
+    }
+
+    /*************************************************************************
+     * 8. 事件綁定與初始化
+     *************************************************************************/
+    bossAvatar.addEventListener('click', () => setBossLine(randomLine()));
+    btnStartShuffle.addEventListener('click', startShuffle);
+    btnSaveCard.addEventListener('click', handleSave);
+    btnSkipCard.addEventListener('click', handleSkip);
+
+    btnPickAnother.addEventListener('click', () => {
+      closeModal();
+      // 若桌面 10 張全部已翻完且額度未滿，自動重新洗牌補滿
+      if (drawnSlotIndexes.size >= currentDeck.length) {
+        startShuffle();
+      } else {
+        setBossLine(BOSS_LINES.dealt);
+      }
+    });
+
+    btnExitTable.addEventListener('click', () => {
+      closeModal();
+      if (state.drawnTodayCount < DAILY_LIMIT && getAvailablePool().length > 0) {
+        cardGrid.style.display = 'none';
+        idlePanel.style.display = 'block';
+        setBossLine(BOSS_LINES.enter);
+      }
+    });
+
+    function switchTab(tab) {
+      if (tab === 'counter') {
+        viewCounter.classList.add('active');
+        viewCollection.classList.remove('active');
+        navCounter.classList.add('active');
+        navCollection.classList.remove('active');
+        renderCounterState();
+      } else {
+        viewCounter.classList.remove('active');
+        viewCollection.classList.add('active');
+        navCounter.classList.remove('active');
+        navCollection.classList.add('active');
+        renderCollection();
+      }
+    }
+
+    navCounter.addEventListener('click', () => switchTab('counter'));
+    navCollection.addEventListener('click', () => switchTab('collection'));
+    btnGoCollection.addEventListener('click', () => switchTab('collection'));
+
+    tabSavedBtn.addEventListener('click', () => {
+      currentColSubTab = 'saved';
+      tabSavedBtn.classList.add('active');
+      tabTradeBtn.classList.remove('active');
+      renderCollection();
+    });
+
+    tabTradeBtn.addEventListener('click', () => {
+      currentColSubTab = 'trade';
+      tabTradeBtn.classList.add('active');
+      tabSavedBtn.classList.remove('active');
+      renderCollection();
+    });
+
+    // 初始化
+    updateQuotaUI();
+    if (state.drawnTodayCount >= DAILY_LIMIT || getAvailablePool().length === 0) {
+      renderCounterState();
+    } else {
+      setBossLine(BOSS_LINES.enter);
+    }
+  </script>
+</body>
+</html>
