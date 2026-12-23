@@ -34,17 +34,17 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-      /* 牌疊起點（左側磚紅桌布暗金預留牌框百分比座標，可依螢幕微調） */
-      --deck-center-x: 15.6%;
-      --deck-center-y: 55.2%;
-      --deck-width: 17.6%;
+      /* 牌疊起點：對齊最新 table-bg.jpg 磚紅桌布上方中央暗金預留牌框 */
+      --deck-center-x: 50%;
+      --deck-center-y: 53.6%;
+      --deck-width: 17.5%;
     }
 
     @media (max-width: 420px) {
       :root {
-        --deck-center-x: 16.4%;
-        --deck-center-y: 55.6%;
-        --deck-width: 19.2%;
+        --deck-center-x: 50%;
+        --deck-center-y: 53.2%;
+        --deck-width: 19.5%;
       }
     }
 
@@ -232,7 +232,7 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* 牌疊起點（Deck Anchor）：對齊左側暗金預留牌框 */
+    /* 牌疊起點（Deck Anchor）：首頁即顯示於暗金預留牌框 */
     .deck-anchor {
       position: absolute;
       left: var(--deck-center-x);
@@ -243,11 +243,15 @@
       z-index: 3;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.26s ease, transform 0.3s ease;
     }
 
     .deck-anchor.visible {
       opacity: 1;
+    }
+
+    .deck-anchor.returning {
+      transform: translate3d(-50%, -50%, 0) scale(1.04);
     }
 
     .deck-layer {
@@ -255,9 +259,10 @@
       inset: 0;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 6px 14px rgba(20, 8, 5, 0.42);
-      border: 1px solid rgba(235, 202, 168, 0.35);
+      box-shadow: 0 6px 14px rgba(20, 8, 5, 0.44);
+      border: 1px solid rgba(235, 202, 168, 0.42);
       transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) rotate(var(--lr, 0deg));
+      transition: transform 0.28s ease;
     }
 
     .deck-layer img {
@@ -272,10 +277,10 @@
       -webkit-user-drag: none;
     }
 
-    .deck-layer:nth-child(1) { --lx: -4px; --ly: 3px; --lr: -3.5deg; }
-    .deck-layer:nth-child(2) { --lx: -2px; --ly: 1.5px; --lr: -1.5deg; }
-    .deck-layer:nth-child(3) { --lx: 1.5px; --ly: -1px; --lr: 2deg; }
-    .deck-layer:nth-child(4) { --lx: 3.5px; --ly: -2.5px; --lr: 3.8deg; }
+    .deck-layer:nth-child(1) { --lx: -3.5px; --ly: 2.5px; --lr: -3deg; }
+    .deck-layer:nth-child(2) { --lx: -1.5px; --ly: 1px; --lr: -1.2deg; }
+    .deck-layer:nth-child(3) { --lx: 1.5px; --ly: -1px; --lr: 1.6deg; }
+    .deck-layer:nth-child(4) { --lx: 3.5px; --ly: -2.2px; --lr: 3.4deg; }
 
     .deck-anchor.is-riffing .deck-layer {
       will-change: transform, opacity;
@@ -291,14 +296,14 @@
 
     @keyframes riffleLeft {
       0% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
-      28% { transform: translate3d(calc(var(--lx) - 24px), calc(var(--ly) - 6px), 0) rotate(-11deg) scale(1.03); }
+      28% { transform: translate3d(calc(var(--lx) - 24px), calc(var(--ly) - 6px), 0) rotate(-11deg) scale(1.04); }
       62% { transform: translate3d(calc(var(--lx) + 14px), calc(var(--ly) + 3px), 0) rotate(6deg) scale(0.98); }
       100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
     }
 
     @keyframes riffleRight {
       0% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
-      28% { transform: translate3d(calc(var(--lx) + 24px), calc(var(--ly) - 5px), 0) rotate(11deg) scale(1.03); }
+      28% { transform: translate3d(calc(var(--lx) + 24px), calc(var(--ly) - 5px), 0) rotate(11deg) scale(1.04); }
       62% { transform: translate3d(calc(var(--lx) - 14px), calc(var(--ly) + 2px), 0) rotate(-6deg) scale(0.98); }
       100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
     }
@@ -370,8 +375,8 @@
 
     .idle-panel, .done-panel {
       text-align: center;
-      padding: 24px 18px;
-      background: rgba(250, 247, 242, 0.9);
+      padding: 22px 18px;
+      background: rgba(250, 247, 242, 0.92);
       border: 1px solid rgba(235, 202, 168, 0.55);
       border-radius: 16px;
       margin-bottom: 12px;
@@ -1249,8 +1254,8 @@
         </div>
       </section>
 
-      <!-- 牌疊起點（Deck Anchor）：4 層卡背疊加於左側暗金預留牌框 -->
-      <div class="deck-anchor" id="deckAnchor" aria-hidden="true">
+      <!-- 牌疊起點（Deck Anchor）：4 層卡背疊加於暗金預留牌框 -->
+      <div class="deck-anchor visible" id="deckAnchor" aria-hidden="true">
         <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
         <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
         <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
@@ -1556,7 +1561,7 @@
       if (state.drawnTodayCount >= DAILY_LIMIT) {
         clearAnimTimers();
         setShuffleLock(false);
-        deckAnchor.classList.remove('visible', 'is-riffing');
+        deckAnchor.classList.remove('visible', 'is-riffing', 'returning');
         deckToolbar.classList.remove('show');
         idlePanel.style.display = 'none';
         idlePanel.classList.remove('fading-out');
@@ -1571,7 +1576,7 @@
       if (pool.length === 0) {
         clearAnimTimers();
         setShuffleLock(false);
-        deckAnchor.classList.remove('visible', 'is-riffing');
+        deckAnchor.classList.remove('visible', 'is-riffing', 'returning');
         deckToolbar.classList.remove('show');
         idlePanel.style.display = 'none';
         idlePanel.classList.remove('fading-out');
@@ -1584,6 +1589,7 @@
       }
 
       donePanel.style.display = 'none';
+      deckAnchor.classList.add('visible');
     }
 
     function getDeckOriginCenter() {
@@ -1596,8 +1602,8 @@
       }
       const counterRect = viewCounter.getBoundingClientRect();
       return {
-        x: counterRect.left + counterRect.width * 0.16,
-        y: counterRect.top + counterRect.height * 0.55
+        x: counterRect.left + counterRect.width * 0.5,
+        y: counterRect.top + counterRect.height * 0.536
       };
     }
 
@@ -1615,9 +1621,18 @@
       });
     }
 
+    function returnExcessDeckToAnchor() {
+      deckAnchor.classList.add('visible', 'returning');
+      const t = setTimeout(() => {
+        deckAnchor.classList.remove('returning');
+      }, 280);
+      animTimers.push(t);
+    }
+
     function dealCardsFromDeck(cards, onComplete) {
       if (prefersReducedMotion()) {
-        deckAnchor.classList.remove('visible', 'is-riffing');
+        deckAnchor.classList.remove('is-riffing', 'returning');
+        deckAnchor.classList.add('visible');
         cards.forEach(el => el.classList.add('deal-fade'));
         const t = setTimeout(() => {
           cards.forEach(el => el.classList.remove('deal-fade'));
@@ -1655,12 +1670,14 @@
       const totalDealMs = DEAL_DURATION_MS + (cards.length - 1) * DEAL_STAGGER_MS + 90;
       const tDone = setTimeout(() => {
         deckAnchor.classList.remove('is-riffing');
+        returnExcessDeckToAnchor();
         cards.forEach(el => {
           el.classList.remove('deal-staged', 'deal-flying', 'deal-fade');
           el.style.removeProperty('--from-x');
           el.style.removeProperty('--from-y');
           el.style.removeProperty('--from-r');
           el.style.removeProperty('--deal-delay');
+          el.style.opacity = '';
           el.style.willChange = '';
         });
         setShuffleLock(false);
@@ -1707,7 +1724,7 @@
 
         // 第一段：牌疊洗牌
         deckAnchor.classList.add('visible');
-        deckAnchor.classList.remove('is-riffing');
+        deckAnchor.classList.remove('is-riffing', 'returning');
         void deckAnchor.offsetWidth;
         deckAnchor.classList.add('is-riffing');
 
@@ -2075,7 +2092,8 @@
       if (state.drawnTodayCount < DAILY_LIMIT && getAvailablePool().length > 0) {
         clearAnimTimers();
         setShuffleLock(false);
-        deckAnchor.classList.remove('visible', 'is-riffing');
+        deckAnchor.classList.remove('is-riffing', 'returning');
+        deckAnchor.classList.add('visible');
         deckToolbar.classList.remove('show');
         cardGrid.style.display = 'none';
         idlePanel.classList.remove('fading-out');
@@ -2092,13 +2110,10 @@
         navCounter.classList.add('active');
         navCollection.classList.remove('active');
         renderCounterState();
-        if (state.drawnTodayCount < DAILY_LIMIT && getAvailablePool().length > 0 && currentDeck.length === 0) {
-          startShuffle();
-        }
       } else {
         clearAnimTimers();
         setShuffleLock(false);
-        deckAnchor.classList.remove('visible', 'is-riffing');
+        deckAnchor.classList.remove('visible', 'is-riffing', 'returning');
         appShell.classList.add('collection-mode');
         viewCounter.classList.remove('active');
         viewCollection.classList.add('active');
@@ -2132,6 +2147,7 @@
     if (state.drawnTodayCount >= DAILY_LIMIT || getAvailablePool().length === 0) {
       renderCounterState();
     } else {
+      deckAnchor.classList.add('visible');
       setBossLine(BOSS_LINES.enter);
     }
   </script>
