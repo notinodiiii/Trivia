@@ -33,6 +33,19 @@
       --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+      /* 牌疊起點（左側磚紅桌布暗金預留牌框百分比座標，可依螢幕微調） */
+      --deck-center-x: 15.6%;
+      --deck-center-y: 55.2%;
+      --deck-width: 17.6%;
+    }
+
+    @media (max-width: 420px) {
+      :root {
+        --deck-center-x: 16.4%;
+        --deck-center-y: 55.6%;
+        --deck-width: 19.2%;
+      }
     }
 
     * {
@@ -62,7 +75,7 @@
       overflow-x: hidden;
     }
 
-    /* 頂部標題列（僅在非抽卡櫃檯或疊加時顯示） */
+    /* 頂部標題列（僅在我的圖鑑頁顯示） */
     .top-bar {
       display: none;
       align-items: center;
@@ -130,7 +143,7 @@
       padding: calc(14px + var(--safe-top)) 14px 18px;
       background-color: #3A221C;
       background-image:
-        linear-gradient(180deg, rgba(28, 16, 12, 0.14) 0%, rgba(28, 16, 12, 0.08) 45%, rgba(28, 16, 12, 0.28) 100%),
+        linear-gradient(180deg, rgba(28, 16, 12, 0.12) 0%, rgba(28, 16, 12, 0.06) 45%, rgba(28, 16, 12, 0.26) 100%),
         url('table-bg.jpg');
       background-size: cover;
       background-position: center top;
@@ -146,7 +159,7 @@
       gap: 10px;
       padding: 4px 2px 0;
       position: relative;
-      z-index: 3;
+      z-index: 4;
     }
 
     .signboard-quota-wrap {
@@ -163,7 +176,7 @@
       margin-left: auto;
       max-width: 220px;
       position: relative;
-      z-index: 3;
+      z-index: 4;
     }
 
     .boss-avatar-wrap {
@@ -217,6 +230,77 @@
       0% { transform: scale(0.95); opacity: 0.7; }
       60% { transform: scale(1.02); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* 牌疊起點（Deck Anchor）：對齊左側暗金預留牌框 */
+    .deck-anchor {
+      position: absolute;
+      left: var(--deck-center-x);
+      top: var(--deck-center-y);
+      width: var(--deck-width);
+      aspect-ratio: 2 / 3;
+      transform: translate3d(-50%, -50%, 0);
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .deck-anchor.visible {
+      opacity: 1;
+    }
+
+    .deck-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(20, 8, 5, 0.42);
+      border: 1px solid rgba(235, 202, 168, 0.35);
+      transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) rotate(var(--lr, 0deg));
+    }
+
+    .deck-layer img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .deck-layer:nth-child(1) { --lx: -4px; --ly: 3px; --lr: -3.5deg; }
+    .deck-layer:nth-child(2) { --lx: -2px; --ly: 1.5px; --lr: -1.5deg; }
+    .deck-layer:nth-child(3) { --lx: 1.5px; --ly: -1px; --lr: 2deg; }
+    .deck-layer:nth-child(4) { --lx: 3.5px; --ly: -2.5px; --lr: 3.8deg; }
+
+    .deck-anchor.is-riffing .deck-layer {
+      will-change: transform, opacity;
+    }
+
+    .deck-anchor.is-riffing .deck-layer:nth-child(odd) {
+      animation: riffleLeft 540ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .deck-anchor.is-riffing .deck-layer:nth-child(even) {
+      animation: riffleRight 540ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes riffleLeft {
+      0% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
+      28% { transform: translate3d(calc(var(--lx) - 24px), calc(var(--ly) - 6px), 0) rotate(-11deg) scale(1.03); }
+      62% { transform: translate3d(calc(var(--lx) + 14px), calc(var(--ly) + 3px), 0) rotate(6deg) scale(0.98); }
+      100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
+    }
+
+    @keyframes riffleRight {
+      0% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
+      28% { transform: translate3d(calc(var(--lx) + 24px), calc(var(--ly) - 5px), 0) rotate(11deg) scale(1.03); }
+      62% { transform: translate3d(calc(var(--lx) - 14px), calc(var(--ly) + 2px), 0) rotate(-6deg) scale(0.98); }
+      100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
     }
 
     /* 桌布下半部主舞台 */
@@ -294,6 +378,15 @@
       box-shadow: 0 10px 26px rgba(24, 12, 8, 0.28);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .idle-panel.fading-out {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      pointer-events: none;
     }
 
     .idle-panel p, .done-panel p {
@@ -382,7 +475,6 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      will-change: transform, opacity;
       transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.2s ease;
       user-select: none;
       -webkit-user-select: none;
@@ -403,7 +495,7 @@
       -webkit-user-drag: none;
     }
 
-    .grid-card:active:not(.drawn):not(.shuffle-gathering):not(.shuffle-dealing) {
+    .grid-card:active:not(.drawn):not(.deal-staged):not(.deal-flying) {
       transform: translate3d(0, 0, 0) scale(0.96) rotate(0deg);
     }
 
@@ -428,27 +520,31 @@
       letter-spacing: 0.04em;
     }
 
-    /* 兩段式洗牌飛牌動畫（GPU 友善） */
-    .grid-card.shuffle-gathering {
-      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.26s ease;
-      transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0) rotate(var(--gr, 0deg)) scale(0.86);
-      opacity: 0.92;
-      z-index: 6;
+    /* 發牌飛出動畫（由牌疊起點逐張落位至 2x5 格子） */
+    .grid-card.deal-staged {
+      will-change: transform, opacity;
+      transition: none;
+      transform: translate3d(var(--from-x, 0px), var(--from-y, 0px), 0) rotate(var(--from-r, -4deg)) scale(0.72);
+      opacity: 0;
+      z-index: 7;
     }
 
-    .grid-card.shuffle-dealing {
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--deal-delay, 0ms), opacity 0.3s ease var(--deal-delay, 0ms);
+    .grid-card.deal-flying {
+      will-change: transform, opacity;
+      transition:
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--deal-delay, 0ms),
+        opacity 220ms ease-out var(--deal-delay, 0ms);
       transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)) scale(1);
       opacity: 1;
-      z-index: 2;
+      z-index: 5;
     }
 
-    .grid-card.shuffle-fade {
-      animation: shuffleFadeIn 0.28s ease both;
+    .grid-card.deal-fade {
+      animation: dealFadeIn 240ms ease both;
     }
 
-    @keyframes shuffleFadeIn {
-      from { opacity: 0.2; }
+    @keyframes dealFadeIn {
+      from { opacity: 0; }
       to { opacity: 1; }
     }
 
@@ -1091,17 +1187,20 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .flip-card, .grid-card, .speech-bubble {
-        transition: opacity 0.18s ease !important;
+      .flip-card, .grid-card, .speech-bubble, .idle-panel, .deck-anchor {
+        transition: opacity 0.2s ease !important;
         animation: none !important;
       }
-      .grid-card.shuffle-gathering,
-      .grid-card.shuffle-dealing {
-        transition: opacity 0.18s ease !important;
+      .deck-anchor.is-riffing .deck-layer {
+        animation: none !important;
+      }
+      .grid-card.deal-staged,
+      .grid-card.deal-flying {
+        transition: opacity 0.2s ease !important;
         transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)) !important;
       }
-      .grid-card.shuffle-fade {
-        animation: shuffleFadeIn 0.2s ease both !important;
+      .grid-card.deal-fade {
+        animation: dealFadeIn 0.2s ease both !important;
       }
     }
   </style>
@@ -1149,6 +1248,14 @@
           </div>
         </div>
       </section>
+
+      <!-- 牌疊起點（Deck Anchor）：4 層卡背疊加於左側暗金預留牌框 -->
+      <div class="deck-anchor" id="deckAnchor" aria-hidden="true">
+        <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+        <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+        <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+        <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+      </div>
 
       <section class="stage-area">
         <div class="deck-toolbar" id="deckToolbar">
@@ -1257,9 +1364,11 @@
     const TOTAL_SLOTS = 200;
     const DAILY_LIMIT = 5;
     const STORAGE_KEY = 'slow_sloth_trivia_v2';
-    const SHUFFLE_STAGGER_MS = 45;
-    const SHUFFLE_GATHER_MS = 260;
-    const SHUFFLE_DEAL_MS = 420;
+
+    const RIFFLE_MS = 540;
+    const DEAL_DURATION_MS = 460;
+    const DEAL_STAGGER_MS = 55;
+    const IDLE_FADEOUT_MS = 220;
 
     const BOSS_LINES = {
       enter: '今日又嚟聽冷知識呀？',
@@ -1339,13 +1448,14 @@
     let currentColSubTab = 'saved';
     let selectedSubCategory = '全部';
     let isShufflingDeck = false;
-    let shuffleTimers = [];
+    let animTimers = [];
 
     const appShell = document.getElementById('appShell');
     const quotaBadge = document.getElementById('quotaBadge');
     const topQuotaBadge = document.getElementById('topQuotaBadge');
     const bossBubble = document.getElementById('bossBubble');
     const bossAvatar = document.getElementById('bossAvatar');
+    const deckAnchor = document.getElementById('deckAnchor');
     const deckToolbar = document.getElementById('deckToolbar');
     const btnReshuffle = document.getElementById('btnReshuffle');
     const idlePanel = document.getElementById('idlePanel');
@@ -1392,9 +1502,9 @@
 
     activeCardTotal.textContent = ACTIVE_CARDS.length;
 
-    function clearShuffleTimers() {
-      shuffleTimers.forEach(id => clearTimeout(id));
-      shuffleTimers = [];
+    function clearAnimTimers() {
+      animTimers.forEach(id => clearTimeout(id));
+      animTimers = [];
     }
 
     function prefersReducedMotion() {
@@ -1404,6 +1514,7 @@
     function setShuffleLock(locked) {
       isShufflingDeck = locked;
       btnReshuffle.disabled = locked;
+      btnStartShuffle.disabled = locked;
       cardGrid.classList.toggle('is-shuffling', locked);
     }
 
@@ -1443,10 +1554,12 @@
       const pool = getAvailablePool();
 
       if (state.drawnTodayCount >= DAILY_LIMIT) {
-        clearShuffleTimers();
+        clearAnimTimers();
         setShuffleLock(false);
+        deckAnchor.classList.remove('visible', 'is-riffing');
         deckToolbar.classList.remove('show');
         idlePanel.style.display = 'none';
+        idlePanel.classList.remove('fading-out');
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
         doneTitle.textContent = '今日收舖';
@@ -1456,10 +1569,12 @@
       }
 
       if (pool.length === 0) {
-        clearShuffleTimers();
+        clearAnimTimers();
         setShuffleLock(false);
+        deckAnchor.classList.remove('visible', 'is-riffing');
         deckToolbar.classList.remove('show');
         idlePanel.style.display = 'none';
+        idlePanel.classList.remove('fading-out');
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
         doneTitle.textContent = '櫃檯清倉完畢';
@@ -1471,69 +1586,88 @@
       donePanel.style.display = 'none';
     }
 
-    function computeGatherOffsets(cards) {
-      const gridRect = cardGrid.getBoundingClientRect();
-      const centerX = gridRect.left + gridRect.width / 2;
-      const centerY = gridRect.top + gridRect.height / 2;
+    function getDeckOriginCenter() {
+      const anchorRect = deckAnchor.getBoundingClientRect();
+      if (anchorRect.width > 0 && anchorRect.height > 0) {
+        return {
+          x: anchorRect.left + anchorRect.width / 2,
+          y: anchorRect.top + anchorRect.height / 2
+        };
+      }
+      const counterRect = viewCounter.getBoundingClientRect();
+      return {
+        x: counterRect.left + counterRect.width * 0.16,
+        y: counterRect.top + counterRect.height * 0.55
+      };
+    }
 
-      return cards.map((el, idx) => {
-        const rect = el.getBoundingClientRect();
-        const cardCenterX = rect.left + rect.width / 2;
-        const cardCenterY = rect.top + rect.height / 2;
-        const dx = Math.round(centerX - cardCenterX);
-        const dy = Math.round(centerY - cardCenterY);
-        const rot = ((idx % 2 === 0 ? 1 : -1) * (5 + (idx % 4) * 2.5)).toFixed(1);
-        return { dx, dy, rot };
+    function buildGridCards() {
+      cardGrid.innerHTML = '';
+      return currentDeck.map((card, idx) => {
+        const el = document.createElement('div');
+        el.className = 'grid-card';
+        const tilt = ((Math.random() - 0.5) * 2.4).toFixed(2);
+        el.style.setProperty('--tilt', `${tilt}deg`);
+        el.innerHTML = `<img class="grid-card-img" src="card-back.jpg" alt="冷知識卡背" draggable="false" />`;
+        el.addEventListener('click', () => openDrawCard(idx));
+        cardGrid.appendChild(el);
+        return el;
       });
     }
 
-    function runDealAnimation(cards, onComplete) {
+    function dealCardsFromDeck(cards, onComplete) {
       if (prefersReducedMotion()) {
-        cards.forEach(el => {
-          el.classList.remove('shuffle-gathering', 'shuffle-dealing');
-          el.classList.add('shuffle-fade');
-        });
+        deckAnchor.classList.remove('visible', 'is-riffing');
+        cards.forEach(el => el.classList.add('deal-fade'));
         const t = setTimeout(() => {
-          cards.forEach(el => el.classList.remove('shuffle-fade'));
+          cards.forEach(el => el.classList.remove('deal-fade'));
           setShuffleLock(false);
           if (onComplete) onComplete();
         }, 220);
-        shuffleTimers.push(t);
+        animTimers.push(t);
         return;
       }
 
-      const offsets = computeGatherOffsets(cards);
+      const origin = getDeckOriginCenter();
       cards.forEach((el, idx) => {
-        const { dx, dy, rot } = offsets[idx];
-        el.style.setProperty('--gx', `${dx}px`);
-        el.style.setProperty('--gy', `${dy}px`);
-        el.style.setProperty('--gr', `${rot}deg`);
-        el.style.setProperty('--deal-delay', `${idx * SHUFFLE_STAGGER_MS}ms`);
-        el.classList.remove('shuffle-dealing', 'shuffle-fade');
-        el.classList.add('shuffle-gathering');
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const fromX = Math.round(origin.x - cx);
+        const fromY = Math.round(origin.y - cy);
+        const fromR = ((idx % 2 === 0 ? -1 : 1) * (4 + (idx % 3) * 2.5)).toFixed(1);
+        el.style.setProperty('--from-x', `${fromX}px`);
+        el.style.setProperty('--from-y', `${fromY}px`);
+        el.style.setProperty('--from-r', `${fromR}deg`);
+        el.style.setProperty('--deal-delay', `${idx * DEAL_STAGGER_MS}ms`);
+        el.classList.add('deal-staged');
       });
 
-      const tGather = setTimeout(() => {
-        cards.forEach(el => {
-          el.classList.remove('shuffle-gathering');
-          el.classList.add('shuffle-dealing');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          cards.forEach(el => {
+            el.classList.remove('deal-staged');
+            el.classList.add('deal-flying');
+          });
         });
-      }, SHUFFLE_GATHER_MS);
+      });
 
-      const totalDealMs = SHUFFLE_GATHER_MS + SHUFFLE_DEAL_MS + (cards.length - 1) * SHUFFLE_STAGGER_MS + 60;
+      const totalDealMs = DEAL_DURATION_MS + (cards.length - 1) * DEAL_STAGGER_MS + 90;
       const tDone = setTimeout(() => {
+        deckAnchor.classList.remove('is-riffing');
         cards.forEach(el => {
-          el.classList.remove('shuffle-gathering', 'shuffle-dealing', 'shuffle-fade');
-          el.style.removeProperty('--gx');
-          el.style.removeProperty('--gy');
-          el.style.removeProperty('--gr');
+          el.classList.remove('deal-staged', 'deal-flying', 'deal-fade');
+          el.style.removeProperty('--from-x');
+          el.style.removeProperty('--from-y');
+          el.style.removeProperty('--from-r');
           el.style.removeProperty('--deal-delay');
+          el.style.willChange = '';
         });
         setShuffleLock(false);
         if (onComplete) onComplete();
       }, totalDealMs);
 
-      shuffleTimers.push(tGather, tDone);
+      animTimers.push(tDone);
     }
 
     function startShuffle() {
@@ -1544,32 +1678,60 @@
         return;
       }
 
-      clearShuffleTimers();
+      clearAnimTimers();
       setShuffleLock(true);
 
-      currentDeck = shuffleArray(pool).slice(0, 10);
-      drawnSlotIndexes.clear();
+      const isIdleVisible = idlePanel.style.display !== 'none';
+      const fadeDelay = isIdleVisible && !prefersReducedMotion() ? IDLE_FADEOUT_MS : 0;
 
-      idlePanel.style.display = 'none';
-      donePanel.style.display = 'none';
-      deckToolbar.classList.add('show');
-      cardGrid.style.display = 'grid';
-      cardGrid.innerHTML = '';
+      if (isIdleVisible) {
+        idlePanel.classList.add('fading-out');
+      }
 
-      const cards = currentDeck.map((card, idx) => {
-        const el = document.createElement('div');
-        el.className = 'grid-card';
-        const tilt = ((Math.random() - 0.5) * 2.4).toFixed(2);
-        el.style.setProperty('--tilt', `${tilt}deg`);
-        el.innerHTML = `<img class="grid-card-img" src="card-back.jpg" alt="冷知識卡背" draggable="false" />`;
-        el.addEventListener('click', () => openDrawCard(idx));
-        cardGrid.appendChild(el);
-        return el;
-      });
+      const tAfterFade = setTimeout(() => {
+        idlePanel.style.display = 'none';
+        idlePanel.classList.remove('fading-out');
+        donePanel.style.display = 'none';
+        deckToolbar.classList.add('show');
 
-      requestAnimationFrame(() => {
-        runDealAnimation(cards, () => setBossLine(BOSS_LINES.dealt));
-      });
+        currentDeck = shuffleArray(pool).slice(0, 10);
+        drawnSlotIndexes.clear();
+
+        cardGrid.style.display = 'grid';
+        const cards = buildGridCards();
+
+        if (prefersReducedMotion()) {
+          dealCardsFromDeck(cards, () => setBossLine(BOSS_LINES.dealt));
+          return;
+        }
+
+        // 第一段：牌疊洗牌
+        deckAnchor.classList.add('visible');
+        deckAnchor.classList.remove('is-riffing');
+        void deckAnchor.offsetWidth;
+        deckAnchor.classList.add('is-riffing');
+
+        // 預先將 10 張牌收攏在牌疊起點，等洗牌段完成後逐張飛出
+        const origin = getDeckOriginCenter();
+        cards.forEach((el, idx) => {
+          const rect = el.getBoundingClientRect();
+          const fromX = Math.round(origin.x - (rect.left + rect.width / 2));
+          const fromY = Math.round(origin.y - (rect.top + rect.height / 2));
+          const fromR = ((idx % 2 === 0 ? -1 : 1) * (4 + (idx % 3) * 2.5)).toFixed(1);
+          el.style.setProperty('--from-x', `${fromX}px`);
+          el.style.setProperty('--from-y', `${fromY}px`);
+          el.style.setProperty('--from-r', `${fromR}deg`);
+          el.style.opacity = '0';
+        });
+
+        const tRiffleEnd = setTimeout(() => {
+          dealCardsFromDeck(cards, () => setBossLine(BOSS_LINES.dealt));
+        }, RIFFLE_MS);
+
+        animTimers.push(tRiffleEnd);
+      }, fadeDelay);
+
+      animTimers.push(tAfterFade);
     }
 
     function openDrawCard(slotIdx) {
@@ -1911,10 +2073,12 @@
     btnExitTable.addEventListener('click', () => {
       closeModal();
       if (state.drawnTodayCount < DAILY_LIMIT && getAvailablePool().length > 0) {
-        clearShuffleTimers();
+        clearAnimTimers();
         setShuffleLock(false);
+        deckAnchor.classList.remove('visible', 'is-riffing');
         deckToolbar.classList.remove('show');
         cardGrid.style.display = 'none';
+        idlePanel.classList.remove('fading-out');
         idlePanel.style.display = 'block';
         setBossLine(BOSS_LINES.enter);
       }
@@ -1932,6 +2096,9 @@
           startShuffle();
         }
       } else {
+        clearAnimTimers();
+        setShuffleLock(false);
+        deckAnchor.classList.remove('visible', 'is-riffing');
         appShell.classList.add('collection-mode');
         viewCounter.classList.remove('active');
         viewCollection.classList.add('active');
