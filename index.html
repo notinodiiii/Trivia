@@ -34,17 +34,17 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-      /* 牌疊起點：對齊最新 table-bg.jpg 磚紅桌布上方中央暗金預留牌框 */
+      /* 牌疊起點：縮細並往上移，避免蓋住 2x5 牌陣 */
       --deck-center-x: 50%;
-      --deck-center-y: 53.6%;
-      --deck-width: 17.5%;
+      --deck-center-y: 49.5%;
+      --deck-width: clamp(54px, 12vw, 76px);
     }
 
     @media (max-width: 420px) {
       :root {
         --deck-center-x: 50%;
-        --deck-center-y: 53.2%;
-        --deck-width: 19.5%;
+        --deck-center-y: 49.8%;
+        --deck-width: clamp(50px, 13.5vw, 68px);
       }
     }
 
@@ -250,19 +250,14 @@
       opacity: 1;
     }
 
-    .deck-anchor.returning {
-      transform: translate3d(-50%, -50%, 0) scale(1.04);
-    }
-
     .deck-layer {
       position: absolute;
       inset: 0;
-      border-radius: 8px;
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 6px 14px rgba(20, 8, 5, 0.44);
-      border: 1px solid rgba(235, 202, 168, 0.42);
+      box-shadow: 0 4px 10px rgba(20, 8, 5, 0.42);
+      border: 1px solid rgba(235, 202, 168, 0.4);
       transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) rotate(var(--lr, 0deg));
-      transition: transform 0.28s ease;
     }
 
     .deck-layer img {
@@ -277,34 +272,30 @@
       -webkit-user-drag: none;
     }
 
-    .deck-layer:nth-child(1) { --lx: -3.5px; --ly: 2.5px; --lr: -3deg; }
+    .deck-layer:nth-child(1) { --lx: -3px; --ly: 2px; --lr: -3deg; }
     .deck-layer:nth-child(2) { --lx: -1.5px; --ly: 1px; --lr: -1.2deg; }
-    .deck-layer:nth-child(3) { --lx: 1.5px; --ly: -1px; --lr: 1.6deg; }
-    .deck-layer:nth-child(4) { --lx: 3.5px; --ly: -2.2px; --lr: 3.4deg; }
-
-    .deck-anchor.is-riffing .deck-layer {
-      will-change: transform, opacity;
-    }
+    .deck-layer:nth-child(3) { --lx: 1px; --ly: -0.8px; --lr: 1.4deg; }
+    .deck-layer:nth-child(4) { --lx: 2.5px; --ly: -1.8px; --lr: 3deg; }
 
     .deck-anchor.is-riffing .deck-layer:nth-child(odd) {
-      animation: riffleLeft 540ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      animation: riffleLeft 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
 
     .deck-anchor.is-riffing .deck-layer:nth-child(even) {
-      animation: riffleRight 540ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      animation: riffleRight 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
 
     @keyframes riffleLeft {
       0% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
-      28% { transform: translate3d(calc(var(--lx) - 24px), calc(var(--ly) - 6px), 0) rotate(-11deg) scale(1.04); }
-      62% { transform: translate3d(calc(var(--lx) + 14px), calc(var(--ly) + 3px), 0) rotate(6deg) scale(0.98); }
+      30% { transform: translate3d(calc(var(--lx) - 18px), calc(var(--ly) - 4px), 0) rotate(-10deg) scale(1.04); }
+      65% { transform: translate3d(calc(var(--lx) + 10px), calc(var(--ly) + 2px), 0) rotate(5deg) scale(0.98); }
       100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
     }
 
     @keyframes riffleRight {
       0% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
-      28% { transform: translate3d(calc(var(--lx) + 24px), calc(var(--ly) - 5px), 0) rotate(11deg) scale(1.04); }
-      62% { transform: translate3d(calc(var(--lx) - 14px), calc(var(--ly) + 2px), 0) rotate(-6deg) scale(0.98); }
+      30% { transform: translate3d(calc(var(--lx) + 18px), calc(var(--ly) - 4px), 0) rotate(10deg) scale(1.04); }
+      65% { transform: translate3d(calc(var(--lx) - 10px), calc(var(--ly) + 2px), 0) rotate(-5deg) scale(0.98); }
       100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
     }
 
@@ -1370,10 +1361,10 @@
     const DAILY_LIMIT = 5;
     const STORAGE_KEY = 'slow_sloth_trivia_v2';
 
-    const RIFFLE_MS = 540;
-    const DEAL_DURATION_MS = 460;
-    const DEAL_STAGGER_MS = 55;
-    const IDLE_FADEOUT_MS = 220;
+    const RIFFLE_MS = 480;
+    const DEAL_DURATION_MS = 380;
+    const DEAL_STAGGER_MS = 48;
+    const IDLE_FADEOUT_MS = 180;
 
     const BOSS_LINES = {
       enter: '今日又嚟聽冷知識呀？',
@@ -1454,6 +1445,7 @@
     let selectedSubCategory = '全部';
     let isShufflingDeck = false;
     let animTimers = [];
+    let activeAnimations = [];
 
     const appShell = document.getElementById('appShell');
     const quotaBadge = document.getElementById('quotaBadge');
@@ -1510,6 +1502,10 @@
     function clearAnimTimers() {
       animTimers.forEach(id => clearTimeout(id));
       animTimers = [];
+      activeAnimations.forEach(anim => {
+        try { anim.cancel(); } catch (e) {}
+      });
+      activeAnimations = [];
     }
 
     function prefersReducedMotion() {
@@ -1621,70 +1617,71 @@
       });
     }
 
-    function returnExcessDeckToAnchor() {
-      deckAnchor.classList.add('visible', 'returning');
-      const t = setTimeout(() => {
-        deckAnchor.classList.remove('returning');
-      }, 280);
-      animTimers.push(t);
-    }
-
     function dealCardsFromDeck(cards, onComplete) {
-      if (prefersReducedMotion()) {
-        deckAnchor.classList.remove('is-riffing', 'returning');
-        deckAnchor.classList.add('visible');
-        cards.forEach(el => el.classList.add('deal-fade'));
+      deckAnchor.classList.add('visible');
+
+      if (prefersReducedMotion() || typeof cards[0]?.animate !== 'function') {
+        deckAnchor.classList.remove('is-riffing');
+        cards.forEach(el => {
+          el.style.opacity = '1';
+          el.classList.add('deal-fade');
+        });
         const t = setTimeout(() => {
           cards.forEach(el => el.classList.remove('deal-fade'));
           setShuffleLock(false);
           if (onComplete) onComplete();
-        }, 220);
+        }, 200);
         animTimers.push(t);
         return;
       }
 
       const origin = getDeckOriginCenter();
-      cards.forEach((el, idx) => {
+      const finishedPromises = cards.map((el, idx) => {
         const rect = el.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        const fromX = Math.round(origin.x - cx);
-        const fromY = Math.round(origin.y - cy);
-        const fromR = ((idx % 2 === 0 ? -1 : 1) * (4 + (idx % 3) * 2.5)).toFixed(1);
-        el.style.setProperty('--from-x', `${fromX}px`);
-        el.style.setProperty('--from-y', `${fromY}px`);
-        el.style.setProperty('--from-r', `${fromR}deg`);
-        el.style.setProperty('--deal-delay', `${idx * DEAL_STAGGER_MS}ms`);
-        el.classList.add('deal-staged');
-      });
+        const dx = origin.x - cx;
+        const dy = origin.y - cy;
+        const tilt = el.style.getPropertyValue('--tilt') || '0deg';
+        const fromRot = `${((idx % 2 === 0 ? -1 : 1) * 8).toFixed(1)}deg`;
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          cards.forEach(el => {
-            el.classList.remove('deal-staged');
-            el.classList.add('deal-flying');
-          });
+        el.style.opacity = '1';
+        el.style.zIndex = String(10 - idx);
+
+        const anim = el.animate(
+          [
+            {
+              transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${fromRot}) scale(0.45)`,
+              opacity: 0.35
+            },
+            {
+              transform: `translate3d(0px, 0px, 0) rotate(${tilt}) scale(1)`,
+              opacity: 1
+            }
+          ],
+          {
+            duration: DEAL_DURATION_MS,
+            delay: idx * DEAL_STAGGER_MS,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'both'
+          }
+        );
+
+        activeAnimations.push(anim);
+        return anim.finished.catch(() => {}).then(() => {
+          el.style.zIndex = '';
+          try { anim.commitStyles(); } catch (e) {}
+          anim.cancel();
+          el.style.transform = `translate3d(0, 0, 0) rotate(${tilt})`;
         });
       });
 
-      const totalDealMs = DEAL_DURATION_MS + (cards.length - 1) * DEAL_STAGGER_MS + 90;
-      const tDone = setTimeout(() => {
+      Promise.all(finishedPromises).then(() => {
+        activeAnimations = [];
         deckAnchor.classList.remove('is-riffing');
-        returnExcessDeckToAnchor();
-        cards.forEach(el => {
-          el.classList.remove('deal-staged', 'deal-flying', 'deal-fade');
-          el.style.removeProperty('--from-x');
-          el.style.removeProperty('--from-y');
-          el.style.removeProperty('--from-r');
-          el.style.removeProperty('--deal-delay');
-          el.style.opacity = '';
-          el.style.willChange = '';
-        });
         setShuffleLock(false);
         if (onComplete) onComplete();
-      }, totalDealMs);
-
-      animTimers.push(tDone);
+      });
     }
 
     function startShuffle() {
@@ -1716,30 +1713,17 @@
 
         cardGrid.style.display = 'grid';
         const cards = buildGridCards();
+        cards.forEach(el => { el.style.opacity = '0'; });
 
         if (prefersReducedMotion()) {
           dealCardsFromDeck(cards, () => setBossLine(BOSS_LINES.dealt));
           return;
         }
 
-        // 第一段：牌疊洗牌
         deckAnchor.classList.add('visible');
-        deckAnchor.classList.remove('is-riffing', 'returning');
+        deckAnchor.classList.remove('is-riffing');
         void deckAnchor.offsetWidth;
         deckAnchor.classList.add('is-riffing');
-
-        // 預先將 10 張牌收攏在牌疊起點，等洗牌段完成後逐張飛出
-        const origin = getDeckOriginCenter();
-        cards.forEach((el, idx) => {
-          const rect = el.getBoundingClientRect();
-          const fromX = Math.round(origin.x - (rect.left + rect.width / 2));
-          const fromY = Math.round(origin.y - (rect.top + rect.height / 2));
-          const fromR = ((idx % 2 === 0 ? -1 : 1) * (4 + (idx % 3) * 2.5)).toFixed(1);
-          el.style.setProperty('--from-x', `${fromX}px`);
-          el.style.setProperty('--from-y', `${fromY}px`);
-          el.style.setProperty('--from-r', `${fromR}deg`);
-          el.style.opacity = '0';
-        });
 
         const tRiffleEnd = setTimeout(() => {
           dealCardsFromDeck(cards, () => setBossLine(BOSS_LINES.dealt));
