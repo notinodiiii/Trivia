@@ -187,7 +187,7 @@
       opacity: 0.85;
       margin-bottom: 14px;
     }
-  
+
     /* 控制列 / 狀態提示 */
     .stage-area {
       flex: 1;
@@ -195,6 +195,47 @@
       flex-direction: column;
       justify-content: center;
       position: relative;
+    }
+
+    .deck-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px 8px;
+    }
+
+    .deck-toolbar.show {
+      display: flex;
+    }
+
+    .deck-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-serif);
+    }
+
+    .btn-reshuffle {
+      appearance: none;
+      border: 1.5px solid var(--primary);
+      background: #FFFDF9;
+      color: var(--primary);
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-reshuffle:active:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn-reshuffle:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .idle-panel, .done-panel {
@@ -262,6 +303,10 @@
       width: 100%;
     }
 
+    .card-grid.is-shuffling {
+      pointer-events: none;
+    }
+
     @media (max-width: 420px) {
       .card-grid {
         gap: 8px 5px;
@@ -281,11 +326,12 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      will-change: transform, opacity;
       transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.2s ease;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-      transform: rotate(var(--tilt, 0deg));
+      transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg));
     }
 
     .grid-card-img {
@@ -301,8 +347,8 @@
       -webkit-user-drag: none;
     }
 
-    .grid-card:active:not(.drawn):not(.shuffling) {
-      transform: scale(0.96) rotate(0deg);
+    .grid-card:active:not(.drawn):not(.shuffle-gathering):not(.shuffle-dealing) {
+      transform: translate3d(0, 0, 0) scale(0.96) rotate(0deg);
     }
 
     .grid-card.drawn {
@@ -326,15 +372,28 @@
       letter-spacing: 0.04em;
     }
 
-    .grid-card.shuffling {
-      animation: shuffleCard 0.65s ease-in-out;
+    /* 兩段式洗牌飛牌動畫（GPU 友善） */
+    .grid-card.shuffle-gathering {
+      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.26s ease;
+      transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0) rotate(var(--gr, 0deg)) scale(0.86);
+      opacity: 0.92;
+      z-index: 6;
     }
 
-    @keyframes shuffleCard {
-      0% { transform: translate(0, 0) scale(0.85) rotate(0deg); opacity: 0.6; }
-      30% { transform: translate(var(--sx, 12px), var(--sy, -10px)) scale(0.92) rotate(var(--sr, 8deg)); opacity: 0.95; }
-      65% { transform: translate(calc(var(--sx, 12px) * -0.5), calc(var(--sy, -10px) * -0.4)) scale(0.98) rotate(calc(var(--sr, 8deg) * -0.5)); }
-      100% { transform: translate(0, 0) scale(1) rotate(var(--tilt, 0deg)); opacity: 1; }
+    .grid-card.shuffle-dealing {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--deal-delay, 0ms), opacity 0.3s ease var(--deal-delay, 0ms);
+      transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)) scale(1);
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .grid-card.shuffle-fade {
+      animation: shuffleFadeIn 0.28s ease both;
+    }
+
+    @keyframes shuffleFadeIn {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
     }
 
     /* 3D 翻牌 / 圖鑑詳情浮層 */
@@ -976,8 +1035,16 @@
 
     @media (prefers-reduced-motion: reduce) {
       .flip-card, .grid-card, .speech-bubble {
-        transition: none !important;
+        transition: opacity 0.18s ease !important;
         animation: none !important;
+      }
+      .grid-card.shuffle-gathering,
+      .grid-card.shuffle-dealing {
+        transition: opacity 0.18s ease !important;
+        transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)) !important;
+      }
+      .grid-card.shuffle-fade {
+        animation: shuffleFadeIn 0.2s ease both !important;
       }
     }
   </style>
@@ -1023,6 +1090,11 @@
       <div class="counter-ledge"></div>
 
       <section class="stage-area">
+        <div class="deck-toolbar" id="deckToolbar">
+          <span class="deck-hint">點選任一張翻牌</span>
+          <button class="btn-reshuffle" id="btnReshuffle" type="button">重新洗牌</button>
+        </div>
+
         <div class="idle-panel" id="idlePanel">
           <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text-main);">慢半拍 · 每日五張</div>
           <p>洗好十張，慢慢揀。<br>已上線 <span id="activeCardTotal">50</span> 張，目標收齊 200 張。</p>
@@ -1127,6 +1199,9 @@
     const TOTAL_SLOTS = 200;
     const DAILY_LIMIT = 5;
     const STORAGE_KEY = 'slow_sloth_trivia_v2';
+    const SHUFFLE_STAGGER_MS = 45;
+    const SHUFFLE_GATHER_MS = 260;
+    const SHUFFLE_DEAL_MS = 420;
 
     const BOSS_LINES = {
       enter: '今日又嚟聽冷知識呀？',
@@ -1205,10 +1280,14 @@
     let modalMode = 'draw';
     let currentColSubTab = 'saved';
     let selectedSubCategory = '全部';
+    let isShufflingDeck = false;
+    let shuffleTimers = [];
 
     const quotaBadge = document.getElementById('quotaBadge');
     const bossBubble = document.getElementById('bossBubble');
     const bossAvatar = document.getElementById('bossAvatar');
+    const deckToolbar = document.getElementById('deckToolbar');
+    const btnReshuffle = document.getElementById('btnReshuffle');
     const idlePanel = document.getElementById('idlePanel');
     const cardGrid = document.getElementById('cardGrid');
     const donePanel = document.getElementById('donePanel');
@@ -1253,6 +1332,21 @@
 
     activeCardTotal.textContent = ACTIVE_CARDS.length;
 
+    function clearShuffleTimers() {
+      shuffleTimers.forEach(id => clearTimeout(id));
+      shuffleTimers = [];
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function setShuffleLock(locked) {
+      isShufflingDeck = locked;
+      btnReshuffle.disabled = locked;
+      cardGrid.classList.toggle('is-shuffling', locked);
+    }
+
     function setBossLine(text) {
       bossBubble.textContent = text;
       bossBubble.classList.remove('pop');
@@ -1287,6 +1381,9 @@
       const pool = getAvailablePool();
 
       if (state.drawnTodayCount >= DAILY_LIMIT) {
+        clearShuffleTimers();
+        setShuffleLock(false);
+        deckToolbar.classList.remove('show');
         idlePanel.style.display = 'none';
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
@@ -1297,6 +1394,9 @@
       }
 
       if (pool.length === 0) {
+        clearShuffleTimers();
+        setShuffleLock(false);
+        deckToolbar.classList.remove('show');
         idlePanel.style.display = 'none';
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
@@ -1309,47 +1409,109 @@
       donePanel.style.display = 'none';
     }
 
+    function computeGatherOffsets(cards) {
+      const gridRect = cardGrid.getBoundingClientRect();
+      const centerX = gridRect.left + gridRect.width / 2;
+      const centerY = gridRect.top + gridRect.height / 2;
+
+      return cards.map((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        const cardCenterX = rect.left + rect.width / 2;
+        const cardCenterY = rect.top + rect.height / 2;
+        const dx = Math.round(centerX - cardCenterX);
+        const dy = Math.round(centerY - cardCenterY);
+        const rot = ((idx % 2 === 0 ? 1 : -1) * (5 + (idx % 4) * 2.5)).toFixed(1);
+        return { dx, dy, rot };
+      });
+    }
+
+    function runDealAnimation(cards, onComplete) {
+      if (prefersReducedMotion()) {
+        cards.forEach(el => {
+          el.classList.remove('shuffle-gathering', 'shuffle-dealing');
+          el.classList.add('shuffle-fade');
+        });
+        const t = setTimeout(() => {
+          cards.forEach(el => el.classList.remove('shuffle-fade'));
+          setShuffleLock(false);
+          if (onComplete) onComplete();
+        }, 220);
+        shuffleTimers.push(t);
+        return;
+      }
+
+      const offsets = computeGatherOffsets(cards);
+      cards.forEach((el, idx) => {
+        const { dx, dy, rot } = offsets[idx];
+        el.style.setProperty('--gx', `${dx}px`);
+        el.style.setProperty('--gy', `${dy}px`);
+        el.style.setProperty('--gr', `${rot}deg`);
+        el.style.setProperty('--deal-delay', `${idx * SHUFFLE_STAGGER_MS}ms`);
+        el.classList.remove('shuffle-dealing', 'shuffle-fade');
+        el.classList.add('shuffle-gathering');
+      });
+
+      const tGather = setTimeout(() => {
+        cards.forEach(el => {
+          el.classList.remove('shuffle-gathering');
+          el.classList.add('shuffle-dealing');
+        });
+      }, SHUFFLE_GATHER_MS);
+
+      const totalDealMs = SHUFFLE_GATHER_MS + SHUFFLE_DEAL_MS + (cards.length - 1) * SHUFFLE_STAGGER_MS + 60;
+      const tDone = setTimeout(() => {
+        cards.forEach(el => {
+          el.classList.remove('shuffle-gathering', 'shuffle-dealing', 'shuffle-fade');
+          el.style.removeProperty('--gx');
+          el.style.removeProperty('--gy');
+          el.style.removeProperty('--gr');
+          el.style.removeProperty('--deal-delay');
+        });
+        setShuffleLock(false);
+        if (onComplete) onComplete();
+      }, totalDealMs);
+
+      shuffleTimers.push(tGather, tDone);
+    }
+
     function startShuffle() {
+      if (isShufflingDeck || cardModal.classList.contains('open')) return;
       const pool = getAvailablePool();
       if (state.drawnTodayCount >= DAILY_LIMIT || pool.length === 0) {
         renderCounterState();
         return;
       }
 
+      clearShuffleTimers();
+      setShuffleLock(true);
+
       currentDeck = shuffleArray(pool).slice(0, 10);
       drawnSlotIndexes.clear();
 
       idlePanel.style.display = 'none';
       donePanel.style.display = 'none';
+      deckToolbar.classList.add('show');
       cardGrid.style.display = 'grid';
       cardGrid.innerHTML = '';
 
-      currentDeck.forEach((card, idx) => {
+      const cards = currentDeck.map((card, idx) => {
         const el = document.createElement('div');
-        el.className = 'grid-card shuffling';
+        el.className = 'grid-card';
         const tilt = ((Math.random() - 0.5) * 2.4).toFixed(2);
-        const sx = ((Math.random() - 0.5) * 50).toFixed(0);
-        const sy = ((Math.random() - 0.5) * 40).toFixed(0);
-        const sr = ((Math.random() - 0.5) * 20).toFixed(0);
         el.style.setProperty('--tilt', `${tilt}deg`);
-        el.style.setProperty('--sx', `${sx}px`);
-        el.style.setProperty('--sy', `${sy}px`);
-        el.style.setProperty('--sr', `${sr}deg`);
-
         el.innerHTML = `<img class="grid-card-img" src="card-back.jpg" alt="冷知識卡背" draggable="false" />`;
-
         el.addEventListener('click', () => openDrawCard(idx));
         cardGrid.appendChild(el);
+        return el;
       });
 
-      setTimeout(() => {
-        document.querySelectorAll('.grid-card').forEach(c => c.classList.remove('shuffling'));
-        setBossLine(BOSS_LINES.dealt);
-      }, 650);
+      requestAnimationFrame(() => {
+        runDealAnimation(cards, () => setBossLine(BOSS_LINES.dealt));
+      });
     }
 
     function openDrawCard(slotIdx) {
-      if (drawnSlotIndexes.has(slotIdx) || state.drawnTodayCount >= DAILY_LIMIT) return;
+      if (isShufflingDeck || drawnSlotIndexes.has(slotIdx) || state.drawnTodayCount >= DAILY_LIMIT) return;
 
       modalMode = 'draw';
       activeSlotIndex = slotIdx;
@@ -1666,6 +1828,7 @@
 
     bossAvatar.addEventListener('click', () => setBossLine(randomLine()));
     btnStartShuffle.addEventListener('click', startShuffle);
+    btnReshuffle.addEventListener('click', startShuffle);
     btnSaveCard.addEventListener('click', handleSave);
     btnSkipCard.addEventListener('click', handleSkip);
     btnCloseInspect.addEventListener('click', closeModal);
@@ -1686,6 +1849,9 @@
     btnExitTable.addEventListener('click', () => {
       closeModal();
       if (state.drawnTodayCount < DAILY_LIMIT && getAvailablePool().length > 0) {
+        clearShuffleTimers();
+        setShuffleLock(false);
+        deckToolbar.classList.remove('show');
         cardGrid.style.display = 'none';
         idlePanel.style.display = 'block';
         setBossLine(BOSS_LINES.enter);
@@ -1699,6 +1865,9 @@
         navCounter.classList.add('active');
         navCollection.classList.remove('active');
         renderCounterState();
+        if (state.drawnTodayCount < DAILY_LIMIT && getAvailablePool().length > 0 && currentDeck.length === 0) {
+          startShuffle();
+        }
       } else {
         viewCounter.classList.remove('active');
         viewCollection.classList.add('active');
