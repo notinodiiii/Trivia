@@ -1657,7 +1657,7 @@ const TRIVIA_CARDS = [
     sourceUrl: "https://en.wikipedia.org/wiki/Palindromic_sequence",
     active: true,
     verified: true
-  }
+  },
 
   /* =====================================================================
    * 14. 文化、語言與飲食 — 神話與禁忌 (NO.131 ~ NO.140)
