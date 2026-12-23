@@ -39,1098 +39,2498 @@ const TRIVIA_CARDS = [
   /* =====================================================================
    * 1. 歷史與社會 — 制度與權力 (NO.001 ~ NO.010)
    * ===================================================================== */
+  [
   {
-    id: 1, cardNo: 'NO.001', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '古雅典有個「合法趕走討厭鬼」的投票制度',
-    content: '古雅典實行「陶片放逐法」，每年公民可以在陶片上寫下一個覺得他太危險、太有野心的人。只要總票數達標，得票最高的人不管有沒有犯罪，都得乖乖流放國外十年。這制度本質上是政治版的「踢出群組」，連著名政治家泰米斯托克利都逃不過。'
+    id: 1,
+    cardNo: "NO.001",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "古雅典的陶片放逐制，被放逐者財產不會被沒收",
+    content: "古雅典公民可在陶片上寫下認為具威脅的人物名字進行投票；被放逐者須在十天內離境，但財產不會被沒收、公民身分亦無喪失，十年後可返國且不帶污名。",
+    sourceHint: "Wikipedia - Ostracism",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ostracism",
+    active: true,
+    verified: true
   },
   {
-    id: 2, cardNo: 'NO.002', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '古羅馬曾真的對「尿液」課稅',
-    content: '古羅馬人拿陳年尿液提取氨氣來洗衣服和漂白牙齒，需求大到變成一門正經生意。皇帝維斯帕先因此向收集公廁尿液的業者課徵「尿稅」。兒子覺得這錢太臭，皇帝直接拿一枚金幣叫他聞：「錢沒有味道（Pecunia non olet）」，這句拉丁俗語流傳至今。'
+    id: 2,
+    cardNo: "NO.002",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "「錢沒有味道」源自羅馬皇帝對尿液稅的回應",
+    content: "拉丁語「Pecunia non olet」相傳出自羅馬皇帝韋斯帕先（Vespasian），當時他對尿液收集課稅，面對提圖斯質疑時回應款項確實來自尿液。",
+    sourceHint: "Wikipedia - Pecunia non olet",
+    sourceUrl: "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+    active: true,
+    verified: true
   },
   {
-    id: 3, cardNo: 'NO.003', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '17 世紀英國曾經照「窗戶數量」收稅',
-    content: '1696 年英格蘭開徵「窗戶稅」，理由是房子窗戶越多代表屋主越有錢。結果人民很務實，直接拿磚頭把多餘的窗戶封死省稅。今天你在英國老建築外牆上看到一堆砌死的「假窗框」，並不是建築師審美奇怪，而是當年避稅的遺產。'
+    id: 3,
+    cardNo: "NO.003",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "英格蘭曾按房屋窗戶數量課徵「窗稅」",
+    content: "窗稅是以住宅窗戶數量為基準的財產稅，在英格蘭曾對社會、文化與建築外觀產生明顯影響，源於 17 世紀末的立法課徵背景。",
+    sourceHint: "Wikipedia - Window tax",
+    sourceUrl: "https://en.wikipedia.org/wiki/Window_tax",
+    active: true,
+    verified: true
   },
   {
-    id: 4, cardNo: 'NO.004', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '中世紀歐洲，動物犯錯也要上法庭受審',
-    content: '中世紀到文藝復興時期的歐洲，豬咬傷小孩、蝗蟲吃光莊稼，都可能被正式起訴。教堂與法庭會指派律師替動物辯護，甚至走完傳喚、舉證到宣判的完整程序。記錄中最著名的案例是法國律師曾替老鼠辯護，理由是路上貓太多導致當事人無法出庭。'
+    id: 4,
+    cardNo: "NO.004",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "歐洲歷史上曾有針對動物的正式法庭審判",
+    content: "動物審判指在世俗或教會法庭對非人類動物進行審訊，被告常見豬、牛、馬等家畜，也有老鼠或昆蟲等害獸紀錄，部分教會法庭案件甚至出現辯護律師。",
+    sourceHint: "Wikipedia - Animal trial",
+    sourceUrl: "https://en.wikipedia.org/wiki/Animal_trial",
+    active: true,
+    verified: true
   },
   {
-    id: 5, cardNo: 'NO.005', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '威尼斯共和國的總督選舉，要抽籤十輪',
-    content: '為了防止豪門聯手操縱選舉，威尼斯把總督選舉設計得像複雜的桌遊：30 人抽成 9 人、9 人選 40 人、40 人再抽成 12 人，前前後後經過五次抽籤與五次投票。雖然麻煩到極點，卻真的讓這座海洋共和國穩定運轉了數百年。'
+    id: 5,
+    cardNo: "NO.005",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "威尼斯總督選舉曾用抽籤破僵局，並採多輪抽籤篩選",
+    content: "1229 年威尼斯總督選舉出現 20 比 20 平手而以抽籤決定；1268 年起更採多輪抽籤與選舉人團機制，藉此降低單一大家族對選舉的掌控。",
+    sourceHint: "Wikipedia - Doge of Venice",
+    sourceUrl: "https://en.wikipedia.org/wiki/Doge_of_Venice",
+    active: true,
+    verified: true
   },
   {
-    id: 6, cardNo: 'NO.006', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '古波斯曾有一條「喝醉才能決定」的規則',
-    content: '據希羅多德記載，波斯人討論國家大事時，往往會在清醒時先討論一次，喝醉後再覆議一次；或者反過來，醉著提議、醒著拍板。他們的邏輯相當冷靜：一個決策如果能在情緒高漲與完全清醒兩種狀態下都成立，才算得上是好主意。'
+    id: 6,
+    cardNo: "NO.006",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "彼得大帝的「鬍子稅」收據是可隨身攜帶的金屬代幣",
+    content: "俄國沙皇彼得大帝自 1698 年起推行鬍子稅，繳稅者需攜帶如 1705 年銅製代幣等憑證以示已納稅；葉卡捷琳娜大帝於 1772 年正式廢除該稅。",
+    sourceHint: "Wikipedia - Beard tax",
+    sourceUrl: "https://en.wikipedia.org/wiki/Beard_tax",
+    active: true,
+    verified: true
   },
   {
-    id: 7, cardNo: 'NO.007', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '彼得大帝曾發行「留鬍子許可證」',
-    content: '俄國沙皇彼得大帝為了強迫貴族西化，1698 年開徵「鬍子稅」。想繼續留大鬍子可以，但必須繳錢領取一枚銅製代幣當作「繳稅收據」，上面還刻著「鬍子是多餘的負擔」。沒帶代幣上街，警察有權當場幫你刮乾淨。'
+    id: 7,
+    cardNo: "NO.007",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "英國下議院禁止「非議會語言」，議員常改用委婉詞鋒",
+    content: "在英國下議院，使用被議長認定為非議會語言的詞彙會被要求撤回，拒不撤回可能受紀律處分；部分議員因此發展出以委婉語諷刺對手的傳統。",
+    sourceHint: "Wikipedia - Unparliamentary language",
+    sourceUrl: "https://en.wikipedia.org/wiki/Unparliamentary_language",
+    active: true,
+    verified: true
   },
   {
-    id: 8, cardNo: 'NO.008', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '英國議會裡，現在仍有一個「永遠不會被問責」的傳統詞彙',
-    content: '在英國下議院辯論時，議員如果被指控犯錯，通常不能直接說對方「說謊」，那違反議會禮儀；但你可以很優雅地說對方「對事實進行了經濟學上的節約使用」。制度從來不阻止你吵架，它只規定你吵架時要穿西裝。'
+    id: 8,
+    cardNo: "NO.008",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "古埃及法老的塞德節，常見於統治約三十年後慶祝",
+    content: "塞德節是古埃及慶祝法老延續統治的儀式，文獻常記載在統治約三十年後舉行，之後若國王仍在世，有時每隔數年再行慶祝。",
+    sourceHint: "Wikipedia - Sed Festival",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sed_Festival",
+    active: true,
+    verified: true
   },
   {
-    id: 9, cardNo: 'NO.009', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '古埃及法老死前，會先考一場「跑步」證明自己還行',
-    content: '古埃及的「塞德節」是法老在位 30 年後舉辦的續任儀式。法老必須穿著特定裝束在神廟廣場內跑一圈，證明體力依然足以統治國家。雖然後來演變成象徵性的儀式，但本質上就是古代版的「高齡高管體能續約考核」。'
+    id: 9,
+    cardNo: "NO.009",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "英國曾有「奇爾特恩百戶區」這個專供議員辭職的虛銜",
+    content: "英國下議院議員依慣例不得直接辭職，但自 1751 年起，若想離任可申請擔任由王室任命的「奇爾特恩百戶區執事」等無實權虛銜。由於該職位形式上屬有俸公職，獲任者會自動喪失議員資格，等同合法下台。",
+    sourceHint: "Wikipedia - Chiltern Hundreds",
+    sourceUrl: "https://en.wikipedia.org/wiki/Chiltern_Hundreds",
+    active: true,
+    verified: true
   },
   {
-    id: 10, cardNo: 'NO.010', mainCategory: '歷史與社會', subCategory: '制度與權力', active: true,
-    title: '日本江戶時代的「鎖國」，其實開了四個後門',
-    content: '課本常把江戶幕府的鎖國形容成完全封閉，但實際上日本同時保留了長崎（荷蘭與中國）、對馬藩（朝鮮）、薩摩藩（琉球）與松前藩（愛努）四個對外窗口。所謂的鎖國，更精確地說，是把對外貿易與情報的獨占權全部收歸幕府手上。'
+    id: 10,
+    cardNo: "NO.010",
+    mainCategory: "歷史與社會",
+    subCategory: "制度與權力",
+    title: "日本江戶時代的「鎖國」，其實仍保留對荷、中、朝、琉的往來",
+    content: "江戶幕府的「鎖國」並非全面斷絕外界接觸，而是嚴格管控貿易與出入境。當時仍透過長崎（荷蘭與清朝）、對馬藩（朝鮮）、薩摩藩（琉球）與松前藩（愛努）維持特定窗口，由幕府掌握對外權力。",
+    sourceHint: "Wikipedia - Sakoku",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sakoku",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 2. 歷史與社會 — 戰爭與諜報 (NO.011 ~ NO.020)
    * ===================================================================== */
   {
-    id: 11, cardNo: 'NO.011', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '歷史上最短的戰爭，只打了 38 分鐘',
-    content: '1896 年英國與東非的桑給巴爾蘇丹國爆發戰爭。英國軍艦對準王宮開砲後，不到 40 分鐘王宮就升起白旗，英軍只有一名水兵受傷。有趣的是，戰後英國政府還寄了一張帳單給桑給巴爾，要求對方支付這場戰爭中英軍打掉的砲彈費用。'
+    id: 11,
+    cardNo: "NO.011",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "歷史上最短的戰爭，只打了 38 分鐘",
+    content: "1896 年英國與東非桑給巴爾蘇丹國爆發衝突，英軍軍艦砲擊王宮後約 38 分鐘便結束戰鬥。這場戰爭成為公認歷時最短的戰爭紀錄，戰後英國還向桑給巴爾追討了部分砲彈與行動費用。",
+    sourceHint: "Wikipedia - Anglo-Zanzibar War",
+    sourceUrl: "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+    active: true,
+    verified: true
   },
   {
-    id: 12, cardNo: 'NO.012', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '二戰期間，美軍曾真的計畫用「蝙蝠」燒毀日本城市',
-    content: '牙醫利特爾亞當斯曾向美國政府提案「X 射線計畫」：把微型燃燒彈綁在大量蝙蝠身上，利用蝙蝠白天躲進木造屋簷睡覺的習性縱火。實驗居然真的成功燒毀了一座美軍模擬基地，最後是因為原子彈進度超前才被取消。'
+    id: 12,
+    cardNo: "NO.012",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "二戰美軍曾測試用「蝙蝠」攜帶微型燃燒彈",
+    content: "「X 射線計畫」構想把小型燃燒裝置綁在蝙蝠身上，利用牠們白天棲息在木造屋簷下的習性引發火災。測試期間確實曾導致部分建築意外起火，但因進度緩慢、可控性低且資源轉向其他武器計畫而中止。",
+    sourceHint: "Wikipedia - Bat bomb",
+    sourceUrl: "https://en.wikipedia.org/wiki/Bat_bomb",
+    active: true,
+    verified: true
   },
   {
-    id: 13, cardNo: 'NO.013', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '英軍在一戰時曾用「假樹」當作狙擊觀察哨',
-    content: '為了監視德軍陣地，英軍工兵會先拍下一戰場上被炸爛的真實枯樹，連夜在後方用鋼鐵和塗裝做一棵一模一樣的空心假樹。到了半夜再偷偷鋸掉真樹、換上假樹，裡面能站進一名觀察員，用望遠鏡整天盯著敵軍卻不會被發現。'
+    id: 13,
+    cardNo: "NO.013",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "一戰英軍曾用「鋼製假樹」作為前線觀察哨",
+    content: "為了在不暴露的情況下監視敵軍，英軍工兵會先拍下戰場上的枯樹，再連夜製作外型極為相似的空心鋼製假樹替換。內部可容納一名觀察員，透過偽裝縫隙整日以望遠鏡記錄敵方砲兵位置。",
+    sourceHint: "Wikipedia - O.P. tree",
+    sourceUrl: "https://en.wikipedia.org/wiki/Observation_post_tree",
+    active: true,
+    verified: true
   },
   {
-    id: 14, cardNo: 'NO.014', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: 'CIA 曾花重金訓練一隻裝滿竊聽器的貓',
-    content: '冷戰時期的「聲學貓咪計畫」，工程師把麥克風植入一隻貓的耳道，沿著脊椎藏好電池，天線則藏進尾巴裡，打算讓牠去蘇聯大使館旁邊偷聽。結果貓第一次上街執行任務，就被一輛計程車當場撞死，整個專案直接報銷。'
+    id: 14,
+    cardNo: "NO.014",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "CIA 曾研究把竊聽器植入貓體內的「聲學貓咪計畫」",
+    content: "1960 年代冷戰期間，CIA 確實啟動過「聲學貓咪計畫」，嘗試在貓體內植入麥克風、電池與隱藏天線進行監聽。但評估後發現貓極難依指令停留在目標旁，實戰可行性低，最終於 1967 年終止。",
+    sourceHint: "Wikipedia - Acoustic Kitty",
+    sourceUrl: "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+    active: true,
+    verified: true
   },
   {
-    id: 15, cardNo: 'NO.015', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '二戰的「充氣軍隊」，成功騙過了德軍偵察機',
-    content: '為了掩護諾曼第登陸，盟軍組建了一支「幽靈部隊」，用充氣橡膠坦克、木頭假飛機，加上巨大喇叭循環播放坦克行進與士兵交談的錄音。這支沒有殺傷力的部隊成功吸住了德軍精銳的注意力，讓對方一直以為真正的進攻在別處。'
+    id: 15,
+    cardNo: "NO.015",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "二戰的「幽靈部隊」靠充氣坦克與音效欺騙偵察機",
+    content: "美軍第 23 總部特種部隊在歐洲戰場大量使用充氣橡膠坦克、假火砲與高功率喇叭播放部隊行進音效。他們的目的不是作戰，而是讓德軍偵察機與情報系統誤判盟軍主力位置，掩護真正調動。",
+    sourceHint: "Wikipedia - Ghost Army",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ghost_Army",
+    active: true,
+    verified: true
   },
   {
-    id: 16, cardNo: 'NO.016', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '美國曾經在冷戰期間，把核彈藏進「冰層」裡',
-    content: '「冰蟲計畫」是美國陸軍在格陵蘭冰蓋底下悄悄挖出龐大隧道，打算部署可移動的核彈基地。工程師低估了冰層移動的速度，冰道不斷擠壓變形，計畫被迫放棄。但他們留下的一些核廢料與設備，到今天氣候變暖後仍在慢慢浮現。'
+    id: 16,
+    cardNo: "NO.016",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "冷戰美軍曾在格陵蘭冰蓋底下挖隧道藏核彈",
+    content: "「冰蟲計畫」試圖在格陵蘭冰層下方建造可移動飛彈基地網路。然而冰川移動的速度遠超預期，導致隧道持續變形與擠壓，工程難以維持，美軍於 1966 年撤離並遺留了部分設施與廢料。",
+    sourceHint: "Wikipedia - Project Iceworm",
+    sourceUrl: "https://en.wikipedia.org/wiki/Project_Iceworm",
+    active: true,
+    verified: true
   },
   {
-    id: 17, cardNo: 'NO.017', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '蘇聯給美國駐莫斯科大使的「木雕國徽」，藏了七年竊聽器',
-    content: '1945 年蘇聯學童送給美國大使一枚精緻的木雕美國國徽，他開心掛在辦公室牆上整整七年。這個名為「The Thing」的竊聽器完全沒有電池，也不會主動發射訊號，只有在蘇聯人員從對街打入特定無線電波時才會被喚醒，堪稱物理學藝術品。'
+    id: 17,
+    cardNo: "NO.017",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "蘇聯送給美國大使的木雕國徽，藏了七年無電池竊聽器",
+    content: "1945 年蘇聯學童贈送給美國駐莫斯科大使一枚木雕美國國徽，內部藏有名為「The Thing」的被動式竊聽器。它本身不裝電池也不會主動發報，只有在外部射入特定頻率無線電波時才會共振回傳對話，直到 1952 年才被發現。",
+    sourceHint: "Wikipedia - The Thing (listening device)",
+    sourceUrl: "https://en.wikipedia.org/wiki/The_Thing_(listening_device)",
+    active: true,
+    verified: true
   },
   {
-    id: 18, cardNo: 'NO.018', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '古羅馬士兵的薪水，並不是「鹽巴」本身',
-    content: '很多人聽過英文薪水「salary」來自拉丁文「鹽（sal）」，以為羅馬士兵每天領一袋鹽巴回家。事實上，大多數時候他們領的是現金，只是這筆津貼最初被用來購買昂貴的鹽巴。拿鹽巴發薪水如果真的實施，搬運成本可能比打仗還高。'
+    id: 18,
+    cardNo: "NO.018",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "英文「salary」常被說源自鹽，但羅馬士兵其實領鑄幣",
+    content: "英文 salary 源自拉丁文 salarium，傳統語源學確實將它與鹽（sal）連結，但古羅馬軍團是否真以鹽發薪在學界仍有爭議。目前較明確的史料顯示，羅馬士兵平時主要領取銀幣或銅幣作為軍餉。",
+    sourceHint: "Wikipedia - Salary",
+    sourceUrl: "https://en.wikipedia.org/wiki/Salary#Etymology",
+    active: true,
+    verified: true
   },
   {
-    id: 19, cardNo: 'NO.019', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '一戰的戰艦曾塗上「斑馬紋」，不是為了隱形',
-    content: '一戰時期的「炫目迷彩」把軍艦漆滿高對比度的黑白幾何條紋，在茫茫大海上反而超顯眼。它的目的不是讓敵軍看不見船，而是幹擾潛艇測距儀的視覺判斷，讓敵人猜不準這艘船到底有多大、開得多快、正在往哪個方向轉彎。'
+    id: 19,
+    cardNo: "NO.019",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "一戰軍艦塗上高對比「斑馬紋」，不是為了隱形",
+    content: "稱為「炫目迷彩」（Dazzle camouflage）的幾何條紋在大海上極為顯眼，它的用途並非讓敵艦看不見船，而是干擾潛艇光學測距儀的判讀，讓對手難以估算軍艦的尺寸、航速與轉向角度。",
+    sourceHint: "Wikipedia - Dazzle camouflage",
+    sourceUrl: "https://en.wikipedia.org/wiki/Dazzle_camouflage",
+    active: true,
+    verified: true
   },
   {
-    id: 20, cardNo: 'NO.020', mainCategory: '歷史與社會', subCategory: '戰爭與諜報', active: true,
-    title: '澳洲曾經對兩萬隻鴯鶓宣戰，而且沒有贏',
-    content: '1932 年西澳農田遭到約兩萬隻鴯鶓侵襲，政府派出攜帶路易斯機槍的軍人協助清場。沒想到鴯鶓跑速極快又懂得自動分散隊形，軍方耗費近萬發子彈只擊斃幾百隻，最後只好撤軍。軍官在報告中形容牠們「簡直像坦克一樣耐打」。'
+    id: 20,
+    cardNo: "NO.020",
+    mainCategory: "歷史與社會",
+    subCategory: "戰爭與諜報",
+    title: "1932 年澳洲軍方曾帶機槍支援對付鴯鶓，但成效有限",
+    content: "西澳退伍軍人農田遭大批鴯鶓破壞後，政府派出配備路易斯機槍的士兵協助驅離。由於鴯鶓行動迅速且會自動分散，軍方耗費大量彈藥卻收效有限，最終撤軍並改採圍籬等農牧方式防治。",
+    sourceHint: "Wikipedia - Emu War",
+    sourceUrl: "https://en.wikipedia.org/wiki/Emu_War",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 3. 歷史與社會 — 奇人奇事 (NO.021 ~ NO.030)
    * ===================================================================== */
   {
-    id: 21, cardNo: 'NO.021', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '舊金山有位「美國皇帝」，死後有三萬人送行',
-    content: '1859 年，破產的商人約書亞諾頓在報紙登廣告，自封為「美國皇帝與墨西哥保護者」。神奇的是，舊金山市民竟然陪他演完整場戲：餐廳給他免費吃飯、警察向他敬禮、商店甚至收他自己印的「帝國紙鈔」。他過世時，整個城市都為這位怪人哀悼。'
+    id: 21,
+    cardNo: "NO.021",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "舊金山曾有自封「美國皇帝」的市民，葬禮吸引大批民眾",
+    content: "1859 年破產商人約書亞·諾頓在報紙刊登啟事自封「美國皇帝」，此後長年穿梭舊金山街頭。部分商家與市民配合他的身分給予優待，1880 年他辭世時，送葬隊伍規模相當可觀，成為城市民俗的一頁。",
+    sourceHint: "Wikipedia - Emperor Norton",
+    sourceUrl: "https://en.wikipedia.org/wiki/Emperor_Norton",
+    active: true,
+    verified: true
   },
   {
-    id: 22, cardNo: 'NO.022', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '一位法國人把自己吃進了醫學史，什麼都吞得下',
-    content: '18 世紀的法國男子塔拉雷擁有驚人的食量與異常鬆弛的食道，他不僅能吃掉一籃蘋果，還曾經吞過石頭、軟木塞甚至活鰻魚。後來法國軍方甚至找他當間諜，打算把密信裝進木盒叫他吞下肚過境，結果任務第一次就被敵軍抓住審問。'
+    id: 22,
+    cardNo: "NO.022",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "18 世紀法國男子 Tarrare 以極端暴食與異食留名醫史",
+    content: "Tarrare 在軍醫與文獻中留有異乎尋常的食量與異食記載，曾被軍方測試以隨身容器傳遞物品。不過坊間流傳的吞嚥物清單與間諜橋段多混雜後世轉述，學界對細節多採保留態度。",
+    sourceHint: "Wikipedia - Tarrare",
+    sourceUrl: "https://en.wikipedia.org/wiki/Tarrare",
+    active: true,
+    verified: true
   },
   {
-    id: 23, cardNo: 'NO.023', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '有一位英國紳士，把「艾菲爾鐵塔」賣了兩次',
-    content: '騙子維克多盧斯蒂格在 1925 年偽裝成法國政府高官，向廢金屬商人表示巴黎養不起艾菲爾鐵塔，打算秘密拆掉當廢鐵賣。他成功騙走鉅額款項逃到奧地利；更離譜的是，幾年後他居然回到巴黎，試圖用同一招再賣一次鐵塔。'
+    id: 23,
+    cardNo: "NO.023",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "騙徒 Victor Lustig 曾假冒官員兜售艾菲爾鐵塔得手",
+    content: "1925 年 Victor Lustig 偽造文件向廢金屬商聲稱政府打算拆除艾菲爾鐵塔，成功收取款項後逃往奧地利。他日後重返巴黎企圖再次行騙時遭察覺並脫身，並非兩次都順利成交。",
+    sourceHint: "Wikipedia - Victor Lustig",
+    sourceUrl: "https://en.wikipedia.org/wiki/Victor_Lustig",
+    active: true,
+    verified: true
   },
   {
-    id: 24, cardNo: 'NO.024', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '有人曾經被閃電劈中七次，全部活下來',
-    content: '美國公園管理員羅伊沙利文在 1942 到 1977 年間，總共被閃電擊中七次，創下金氏世界紀錄。他的眉毛被燒掉、頭髮著過火，但他每一次都活了下來。只是這份「體質」讓他晚年出門時，身邊的人都習慣跟他保持一段安全距離。'
+    id: 24,
+    cardNo: "NO.024",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "護林員 Roy Sullivan 留有七次遭閃電擊中仍生還的紀錄",
+    content: "美國雪蘭多國家公園護林員 Roy Sullivan 在 1942 至 1977 年間，先後有七次遭雷擊的紀錄並皆倖存，列入金氏世界紀錄。相關事件多依賴本人陳述與部分醫療或目擊佐證，細節曾引發討論。",
+    sourceHint: "Wikipedia - Roy Sullivan",
+    sourceUrl: "https://en.wikipedia.org/wiki/Roy_Sullivan",
+    active: true,
+    verified: true
   },
   {
-    id: 25, cardNo: 'NO.025', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '19 世紀有位醫生，自己給自己動過盲腸手術',
-    content: '1961 年，蘇聯駐南極的年輕醫生列昂尼德羅戈佐夫突發急性闌尾炎，但暴風雪讓救援飛機無法降落。為了活命，他只好在局部麻醉後，由同事幫忙拿著鏡子和照明燈，花了將近兩小時自己切開腹部、親手割掉了自己的闌尾。'
+    id: 25,
+    cardNo: "NO.025",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "南極考察隊醫師曾為自己施行盲腸切除手術",
+    content: "1961 年蘇聯南極站醫師列昂尼德·羅戈佐夫突發急性闌尾炎，因天候無法撤離，在局部麻醉下由同事協助照明與遞械，親手完成自我盲腸切除並康復。",
+    sourceHint: "Wikipedia - Leonid Rogozov",
+    sourceUrl: "https://en.wikipedia.org/wiki/Leonid_Rogozov",
+    active: true,
+    verified: true
   },
   {
-    id: 26, cardNo: 'NO.026', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '有個荷蘭男人，在機場裡住了整整 18 年',
-    content: '伊朗難民梅赫蘭卡里米納賽里因證件問題卡在巴黎戴高樂機場的出境大廳，進不去法國也回不去原籍，結果就在機場長椅上住了 18 年（1988–2006）。他每天在機場讀書、寫日記，這段離奇經歷後來成為電影《航站情緣》的靈感原型。'
+    id: 26,
+    cardNo: "NO.026",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "伊朗難民曾因證件問題在巴黎機場航廈滯留多年",
+    content: "梅赫蘭·卡里米·納賽里自 1988 年起因居留與旅行文件爭議，長期滯留在巴黎戴高樂機場航廈內，直至 2006 年才因健康因素離境。這段經歷後來啟發了電影《航站情緣》。",
+    sourceHint: "Wikipedia - Mehran Karimi Nasseri",
+    sourceUrl: "https://en.wikipedia.org/wiki/Mehran_Karimi_Nasseri",
+    active: true,
+    verified: true
   },
   {
-    id: 27, cardNo: 'NO.027', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '一名叫「提摩西德克斯特」的商人，靠瞎搞發了大財',
-    content: '18 世紀美國怪人德克斯特沒什麼文化，卻聽信別人惡意建議，把大量煤球運去產煤的紐卡斯爾、把暖爐運去熱帶加勒比海。結果偏偏每次都遇到罕見礦工罷工或原料短缺，讓他每次都賺得盆滿缽滿，連他自己寫的錯字連篇的書都被搶購一空。'
+    id: 27,
+    cardNo: "NO.027",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "商人 Timothy Dexter 以反常貿易與無標點自傳聞名",
+    content: "18 世紀美國商人 Timothy Dexter 曾進行取暖設備外銷等看似逆向的交易，並自費印行缺乏標點符號的自傳。但他的財富並非全靠荒唐賭局「穩賺」，早期累積與市場時機同樣關鍵。",
+    sourceHint: "Wikipedia - Timothy Dexter",
+    sourceUrl: "https://en.wikipedia.org/wiki/Timothy_Dexter",
+    active: true,
+    verified: true
   },
   {
-    id: 28, cardNo: 'NO.028', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '有位法國郵差，撿了 33 年石頭蓋出一座宮殿',
-    content: '郵差費迪南薛瓦勒每天送信走 30 公里，有天被一塊奇特的石頭絆倒後突然有了靈感。從那天起他每天推著獨輪車撿石頭回家，在沒有建築學背景的情況下，獨自耗時 33 年在自家院子砌出一座宛如夢境般的「理想宮」。'
+    id: 28,
+    cardNo: "NO.028",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "法國郵差費迪南·薛瓦勒耗時數十年自建「理想宮」",
+    content: "郵差費迪南·薛瓦勒在送信途中撿拾奇石，自 1879 年起利用工餘時間搬運石塊，歷時約 33 年在自家院子砌出融合多樣風格的「理想宮」（Palais Idéal），現列為法國歷史古蹟。",
+    sourceHint: "Wikipedia - Palais Idéal",
+    sourceUrl: "https://en.wikipedia.org/wiki/Palais_Id%C3%A9al",
+    active: true,
+    verified: true
   },
   {
-    id: 29, cardNo: 'NO.029', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '某位美國總統的鸚鵡，因為罵髒話被趕出葬禮',
-    content: '美國第七任總統安德魯傑克森養了一隻名叫 Poll 的灰鸚鵡，平時耳濡目染學會了總統全套的爆粗口詞彙。1845 年傑克森過世舉辦葬禮時，這隻鸚鵡突然在現場瘋狂飆髒話，吵到牧師根本唸不下去，工作人員只好把牠直接請出門外。'
+    id: 29,
+    cardNo: "NO.029",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "美國總統安德魯·傑克森的寵物鸚鵡在葬禮上喧嘩留傳",
+    content: "傳聞安德魯·傑克森飼養的灰鸚鵡在 1845 年葬禮現場因鳴叫與粗口過於吵鬧而被帶離。不過這則逸事最早見於數十年後的報刊回憶，缺乏當代一手紀錄，屬歷史趣聞而非定論。",
+    sourceHint: "Wikipedia - Andrew Jackson's parrot",
+    sourceUrl: "https://en.wikipedia.org/wiki/Andrew_Jackson#Parrot",
+    active: true,
+    verified: true
   },
   {
-    id: 30, cardNo: 'NO.030', mainCategory: '歷史與社會', subCategory: '奇人奇事', active: true,
-    title: '有一位女子同時躲過了鐵達尼號與另外兩艘巨輪的沉沒',
-    content: '英國護士維奧萊特傑索普的職涯運氣極其微妙：她在奧林匹克號上遇過撞船、在鐵達尼號上逃進救生艇、又在一戰時期的醫療船不列顛號觸雷沉沒時跳海生還。三次重大海難她都活下來，而且她退休前依然選擇繼續在海上工作。'
+    id: 30,
+    cardNo: "NO.030",
+    mainCategory: "歷史與社會",
+    subCategory: "奇人奇事",
+    title: "船員 Violet Jessop 歷經奧林匹克號撞船與兩次巨輪沉沒",
+    content: "白星航運乘務員 Violet Jessop 曾隨奧林匹克號遭遇 1911 年撞船事故（該船未沉沒），隨後又在 1912 年鐵達尼號與 1916 年不列顛號沉沒事件中生還，因此被稱為「不沉之女」。",
+    sourceHint: "Wikipedia - Violet Jessop",
+    sourceUrl: "https://en.wikipedia.org/wiki/Violet_Jessop",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 4. 歷史與社會 — 日常歷史 (NO.031 ~ NO.040)
    * ===================================================================== */
+  
   {
-    id: 31, cardNo: 'NO.031', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '在鬧鐘發明之前，英國真的有「敲窗叫起床員」',
-    content: '工業革命時期的倫敦與曼徹斯特，清晨會有人拿著長竹竿或吹豌豆管去敲打付費客戶的樓上窗戶，直到屋內亮燈確認對方醒了才離開。有趣的是，這份工作的從業人員經常自嘲：那叫我起床的人，又該由誰來叫他起床？'
+    id: 31,
+    cardNo: "NO.031",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "工業革命時代，有人專門用竹竿敲窗叫人起床",
+    content: "鬧鐘未普及前，英國同愛爾蘭工業城鎮流行「knocker-up」。他們拿長竹竿或豌豆管，專敲客人樓上窗戶，確認對方起床點燈才離開，成為當時工人準時返工的重要服務。",
+    sourceHint: "Wikipedia - Knocker-up",
+    sourceUrl: "https://en.wikipedia.org/wiki/Knocker-up",
+    active: true,
+    verified: true
   },
   {
-    id: 32, cardNo: 'NO.032', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '番茄醬在 19 世紀，曾經被當作「胃藥」賣',
-    content: '1830 年代美國一位醫生約翰庫克貝內特，聲稱番茄含有能治癒腹瀉與消化不良的成分，於是把番茄醬濃縮成藥丸販售，還一度引發全美搶購。直到後來各種仿冒假藥泛濫，番茄醬才慢慢回歸餐桌，變回薯條的好朋友。'
+    id: 32,
+    cardNo: "NO.032",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "番茄曾經被包裝成「萬能胃藥」大賣",
+    content: "1830年代美國醫師 John Cook Bennett 宣稱番茄能治腹瀉同消化不良，帶動商人把番茄製成濃縮藥丸販售。後來仿冒品氾濫、藥效存疑，番茄醬才逐漸回歸調味品角色。",
+    sourceHint: "Wikipedia - Ketchup#History",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ketchup#History",
+    active: true,
+    verified: true
   },
   {
-    id: 33, cardNo: 'NO.033', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '高跟鞋最初是設計給波斯男騎兵穿的',
-    content: '10 世紀的波斯騎兵需要站立在馬鞍上拉弓射箭，靴子後方加上鞋跟可以牢牢卡住馬鐙、不容易滑脫。17 世紀這個設計傳入歐洲後，貴族男性開始搶著穿高跟鞋來展示權威與氣勢，直到後來才逐漸演變為女性時尚單品。'
+    id: 33,
+    cardNo: "NO.033",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "高跟鞋原來係波斯男騎兵的馬鐙防滑裝置",
+    content: "早期波斯騎兵靴子的鞋跟用途務實：站在馬背上拉弓時，鞋跟能卡住馬鐙防止滑脫。17世紀傳入歐洲後，逐漸變成貴族男性炫耀身分同身高的時尚單品。",
+    sourceHint: "Wikipedia - High-heeled shoe#History",
+    sourceUrl: "https://en.wikipedia.org/wiki/High-heeled_shoe#History",
+    active: true,
+    verified: true
   },
   {
-    id: 34, cardNo: 'NO.034', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '古時候的人類，其實常常分「兩段式睡眠」',
-    content: '歷史學家發現，在電燈普及前的歐洲，很多人日落不久就會先睡個四小時（「第一覺」），然後在半夜清醒一兩小時起來讀書、聊天、抽菸甚至拜訪鄰居，最後再回去睡到天亮（「第二覺」）。半夜醒來其實未必代表失眠。'
+    id: 34,
+    cardNo: "NO.034",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "古人其實係「兩段式睡眠」，半夜會醒一輪",
+    content: "歷史學家 Roger Ekirch 研究指出，人工照明普及前歐洲常見「第一覺」同「第二覺」。半夜會清醒一兩個小時讀書、聊天或做家務，再繼續睡到天亮，並非現代的連續長眠。",
+    sourceHint: "Wikipedia - Polyphasic sleep#Historical_sleep_patterns",
+    sourceUrl: "https://en.wikipedia.org/wiki/Polyphasic_sleep#Historical_sleep_patterns",
+    active: true,
+    verified: true
   },
   {
-    id: 35, cardNo: 'NO.035', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '維多利亞時代的拍照，為什麼大家都不笑？',
-    content: '常聽人說是因為當年曝光時間長達半小時，笑久了會抽筋，但其實到 1860 年代曝光已經縮短到幾秒鐘。真正原因是當時的人把拍照當成畫油畫一樣莊重，露齒大笑被認為是醉漢或傻瓜的行為，所以保持嚴肅才顯得體面。'
+    id: 35,
+    cardNo: "NO.035",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "維多利亞人拍照唔笑，唔單止因為曝光時間長",
+    content: "早期攝影曝光時間長確實難以維持笑容，但更重要的是當時視拍照如油畫般莊重的紀錄。加上口腔保健差，露齒微笑在正式肖像中被視為不莊重，並不常見。",
+    sourceHint: "Wikipedia - Portrait photography",
+    sourceUrl: "https://en.wikipedia.org/wiki/Portrait_photography",
+    active: true,
+    verified: true
   },
   {
-    id: 36, cardNo: 'NO.036', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '以前的「運動飲料」裡，偶爾會出現一點點香檳和酒精',
-    content: '1904 年聖路易斯奧運馬拉松比賽中，補給條件極差，奪冠選手托馬斯希克斯甚至在賽程後半段靠教練餵他喝「白蘭地混老鼠藥成分的士的寧」來提神。當時的人對生理極限與興奮劑的理解，跟今天完全不在同一個次元。'
+    id: 36,
+    cardNo: "NO.036",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "1904奧運馬拉松冠軍途中被餵士的寧同白蘭地",
+    content: "聖路易斯奧運馬拉松條件極惡劣，冠軍 Thomas Hicks 途中被教練餵少量士的寧（當時當興奮劑）同白蘭地提神。當時奧運尚未建立現代反禁藥規範，最終他幾乎被抬過終點。",
+    sourceHint: "Wikipedia - Thomas Hicks (athlete)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Thomas_Hicks_(athlete)",
+    active: true,
+    verified: true
   },
   {
-    id: 37, cardNo: 'NO.037', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '叉子剛傳進歐洲時，曾被教會罵成是「魔鬼的工具」',
-    content: '11 世紀一位拜占庭公主嫁到威尼斯時帶了金叉子吃飯，當地神職人員大感震驚，認為上帝已經給了人類十根手指，用金屬叉子戳食物根本是傲慢與墮落。直到數百年後，人們才慢慢接受用叉子吃義大利麵比較不會燙到手。'
+    id: 37,
+    cardNo: "NO.037",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "叉子初入歐洲，曾被教會痛罵「太矯情」",
+    content: "11世紀拜占庭公主攜金叉嫁至威尼斯，神職人員批評上帝已賜予手指，用金屬叉具過於奢華矯情。此後經歷數百年，叉子才逐漸被西歐社會接受並普及到日常餐桌。",
+    sourceHint: "Wikipedia - Fork#History",
+    sourceUrl: "https://en.wikipedia.org/wiki/Fork#History",
+    active: true,
+    verified: true
   },
   {
-    id: 38, cardNo: 'NO.038', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '牛津大學存在的時間，比阿茲特克帝國還要早三百多年',
-    content: '牛津大學早在 1096 年就有教學紀錄，而阿茲特克帝國要到 1428 年才正式成立三城同盟。這意味著當阿茲特克人還在建立神廟體系的時候，牛津的學生已經在英國的陰雨天裡寫論文寫了好幾個世紀。'
+    id: 38,
+    cardNo: "NO.038",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "歐洲曾經把木乃伊磨成粉當藥材賣",
+    content: "12至17世紀歐洲流行名為 Mumia 的藥材。最初源自對波斯瀝青藥效的翻譯混淆，後來演變成把古埃及木乃伊殘骸磨粉入藥的風潮，直到醫學進步後才逐漸被淘汰。",
+    sourceHint: "Wikipedia - Mummia",
+    sourceUrl: "https://en.wikipedia.org/wiki/Mummia",
+    active: true,
+    verified: true
   },
   {
-    id: 39, cardNo: 'NO.039', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '法國最後一次執行斷頭台死刑，跟《星際大戰》同年',
-    content: '1977 年 9 月，法國在馬賽執行了歷史上最後一次斷頭台死刑。而就在同一年，《星際大戰》第四部曲已經在全球電影院掀起了科幻熱潮。許多我們誤以為只存在於課本裡的老古董，其實距離現代比想像中近得多。'
+    id: 39,
+    cardNo: "NO.039",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "鉛筆從來冇含過鉛，只係古人認錯礦物",
+    content: "16世紀英國發現高純度石墨礦時，誤以為係某種鉛礦而稱「黑鉛」。實際上鉛筆芯一直是石墨與黏土混合物，只有早期木殼外層油漆才可能含鉛。",
+    sourceHint: "Wikipedia - Pencil#Discovery_of_graphite_deposit",
+    sourceUrl: "https://en.wikipedia.org/wiki/Pencil#Discovery_of_graphite_deposit",
+    active: true,
+    verified: true
   },
   {
-    id: 40, cardNo: 'NO.040', mainCategory: '歷史與社會', subCategory: '日常歷史', active: true,
-    title: '古羅馬人吃的「漢堡」原型，其實是肉餅配魚露',
-    content: '古羅馬食譜《阿皮基烏斯》裡記載了一種叫「Isicia Omentata」的料理：把絞肉混入松子、胡椒與大量發酵魚露捏成肉餅烤熟。雖然沒有現代那兩片柔軟的麵包皮，但從調味的執著程度來看，古代人早就懂得追求重口味。'
+    id: 40,
+    cardNo: "NO.040",
+    mainCategory: "歷史與社會",
+    subCategory: "日常歷史",
+    title: "古羅馬食譜已有「原型漢堡」肉餅",
+    content: "古羅馬食譜《阿皮基烏斯》記載 Isicia Omentata，將絞肉混入胡椒、松子與發酵魚露製成肉餅烤熟。雖然沒有現代麵包夾層，但調味結構已具備漢堡肉餅的基本雛形。",
+    sourceHint: "Wikipedia - Isicia Omentata",
+    sourceUrl: "https://en.wikipedia.org/wiki/Isicia_Omentata",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 5. 自然與身體 — 動物怪癖 (NO.041 ~ NO.050)
    * ===================================================================== */
+  
   {
-    id: 41, cardNo: 'NO.041', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '袋熊大出來的便便，是貨真價實的「正方體」',
-    content: '袋熊每天能排出將近一百塊小方糖形狀的便便。科學家後來發現，是因為袋熊的腸道壁彈性分布不均，加上水分吸收極徹底，在蠕動過程中硬生生把排泄物壓成方塊。至於為什麼要這樣？這樣便便擺在石頭上才不會滾走，方便宣示地盤。'
+    id: 41,
+    cardNo: "NO.041",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "袋熊拉出近正方體糞便，唔易從斜坡滾走",
+    content: "袋熊腸道壁軟硬不均，加上極度吸收水分，糞便在蠕動中被壓成近似立方體。這種形狀較難從岩石或斜坡滾落，方便牠們用嚟標記領域範圍。",
+    sourceHint: "Wikipedia - Wombat#Feces",
+    sourceUrl: "https://en.wikipedia.org/wiki/Wombat#Feces",
+    active: true,
+    verified: true
   },
   {
-    id: 42, cardNo: 'NO.042', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '水獺睡覺時會牽手，純粹是怕被水流沖散',
-    content: '海獺習慣仰泳在海面上睡覺，但睡著後容易被浪潮各自帶走，於是牠們會互相牽住對方的爪子，有時甚至會拿海藻把自己纏成一團「固定」。這畫面在人類眼裡超浪漫，但對水獺而言，就只是防失聯的標準作業程序。'
+    id: 42,
+    cardNo: "NO.042",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "蜜蜂跳「八字舞」報導花源方向同距離",
+    content: "工蜂找到豐富花蜜後，會喺巢脾上跳擺尾舞。舞步軸線同垂直方向嘅夾角對應太陽方位，擺尾時間則反映距離，堪稱昆蟲界即時導航系統。",
+    sourceHint: "Wikipedia - Waggle dance",
+    sourceUrl: "https://en.wikipedia.org/wiki/Waggle_dance",
+    active: true,
+    verified: true
   },
   {
-    id: 43, cardNo: 'NO.043', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '企鵝會用「精挑細選的石頭」來求婚',
-    content: '阿德利企鵝在繁殖季會瘋狂尋找最圓潤、最光滑的小石頭，然後叼去放在心儀對象的腳邊。如果對方點頭收下，就會把石頭擺進巢裡。有些比較懶的企鵝甚至會趁鄰居沒注意，偷偷去別人的巢裡「借」石頭來追女生。'
+    id: 43,
+    cardNo: "NO.043",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "阿德利企鵝用光滑石頭築巢兼送石求偶",
+    content: "阿德利企鵝繁殖季會四處尋找鵝卵石築巢，避免蛋接觸融雪積水。部分個體會把石頭獻給伴侶，甚至趁鄰居不在時偷走別巢的石頭。",
+    sourceHint: "Wikipedia - Adélie penguin#Reproduction",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ad%C3%A9lie_penguin",
+    active: true,
+    verified: true
   },
   {
-    id: 44, cardNo: 'NO.044', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '長頸鹿的舌頭是深紫黑色的，而且將近半公尺長',
-    content: '長頸鹿每天得用舌頭捲走佈滿尖刺的金合歡樹葉，而且一天有十幾個小時把舌頭暴露在烈日下。為了防止舌頭「曬傷」，長頸鹿的舌頭表面演化出滿滿的黑色素，看起來就像不小心偷吃了墨水一樣。'
+    id: 44,
+    cardNo: "NO.044",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "長頸鹿舌頭深紫近半米長，可捲取帶刺樹葉",
+    content: "長頸鹿舌頭長約45–50厘米，前端富含黑色素呈藍黑或深紫，能靈活捲取金合歡尖刺樹葉。深色素可能有助減少長時間日曬的紫外線傷害。",
+    sourceHint: "Wikipedia - Giraffe#Neck_and_head",
+    sourceUrl: "https://en.wikipedia.org/wiki/Giraffe",
+    active: true,
+    verified: true
   },
   {
-    id: 45, cardNo: 'NO.045', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '樹懶一週只下樹上一次廁所，冒著極高的生命危險',
-    content: '樹懶在樹上幾乎沒有天敵，偏偏牠們每週都要花極慢的速度爬到樹下地面排便，這期間牠們超過一半的死亡率都發生在這裡。科學家推測，這可能是為了讓棲息在牠們毛皮上的飛蛾產卵，順便替樹木施肥，換取毛皮偽裝的共生關係。'
+    id: 45,
+    cardNo: "NO.045",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "樹懶每週只下樹排便一次，卻係最危險時刻",
+    content: "樹懶大部分時間喺樹冠，但每週會緩慢爬到地面排便，期間極易成為掠食者目標。研究推測此行為可能同毛皮上樹懶蛾繁殖及養分循環有關。",
+    sourceHint: "Wikipedia - Sloth#Ecology",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sloth",
+    active: true,
+    verified: true
   },
   {
-    id: 46, cardNo: 'NO.046', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '烏鴉不僅記得你的臉，還會把你的壞話「傳給下一代」',
-    content: '華盛頓大學的實驗團隊戴上特定面具去抓捕並標記烏鴉，之後只要有人戴著同樣的面具經過校園，烏鴉就會集體俯衝鳴叫。最離譜的是，幾年後連當初根本還沒出生的年輕烏鴉，也學會了仇視那張面具。'
+    id: 46,
+    cardNo: "NO.046",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "烏鴉認得特定人臉，仲會用叫聲警告同伴",
+    content: "華盛頓大學研究顯示，烏鴉能長期記住戴特定面具嘅人。之後只要見到同一面具，就會集體鳴叫示警，連冇直接經歷嘅年輕烏鴉都學到警戒反應。",
+    sourceHint: "Wikipedia - American crow#Intelligence",
+    sourceUrl: "https://en.wikipedia.org/wiki/American_crow",
+    active: true,
+    verified: true
   },
   {
-    id: 47, cardNo: 'NO.047', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '海豚睡覺時，只會關掉「一半的大腦」',
-    content: '因為海豚需要主動浮上水面換氣，不能像人類一樣整顆腦袋直接斷電。牠們演化出「單半球慢波睡眠」：左腦睡覺時右眼閉上，右腦負責盯著周圍天敵和呼吸節奏，幾個小時後再左右互換。這才是真正的半夢半醒。'
+    id: 47,
+    cardNo: "NO.047",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "海豚睡覺只休息半邊大腦，另一半繼續換氣",
+    content: "海豚需定期浮上水面呼吸，無法像陸地哺乳類整腦深睡。牠們會讓左腦或右腦輪流休息，清醒的一半負責維持呼吸節奏同警戒周圍環境。",
+    sourceHint: "Wikipedia - Unihemispheric slow-wave sleep",
+    sourceUrl: "https://en.wikipedia.org/wiki/Unihemispheric_slow-wave_sleep",
+    active: true,
+    verified: true
   },
   {
-    id: 48, cardNo: 'NO.048', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '章魚有三顆心臟，但高速游泳時其中一顆會停跳',
-    content: '章魚有兩顆心臟負責供應腮部，一顆負責供應全身。每當牠們噴水高速游動時，負責全身的那顆心臟就會暫停跳動，讓牠們很快覺得疲憊。所以大多數時候章魚寧願用觸手慢慢在海底爬行，這點跟不想跑步的人類頗有共鳴。'
+    id: 48,
+    cardNo: "NO.048",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "螳螂蝦有十多種感光受體，辨色方式卻好特別",
+    content: "人類只有3種視錐細胞，螳螂蝦卻有12至16種感光受體，仲可偵測偏振光。實驗發現牠們唔會精細混色，而係用類似條碼比對方式快速區分顏色。",
+    sourceHint: "Wikipedia - Mantis shrimp#Eyes",
+    sourceUrl: "https://en.wikipedia.org/wiki/Mantis_shrimp#Eyes",
+    active: true,
+    verified: true
   },
   {
-    id: 49, cardNo: 'NO.049', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '松鼠埋起來的堅果，有一大半牠自己根本找不到',
-    content: '松鼠在秋天會瘋狂把堅果埋進土裡過冬，但牠們的記憶力並沒有想像中完美，大約有 25% 到 70% 的藏匿點會被直接遺忘。結果這些被遺忘的堅果就在春天發芽長成大樹——松鼠其實是靠健忘維持了整片森林的更新。'
+    id: 49,
+    cardNo: "NO.049",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "松鼠分散埋堅果，忘咗嘅反而幫森林更新",
+    content: "松鼠秋季會把堅果分散埋藏，以防被一窩端。雖然多數靠記憶同嗅覺找回，但仍有部分被遺忘或因死亡留下，最後在春季發芽長成新樹。",
+    sourceHint: "Wikipedia - Scatter-hoarding",
+    sourceUrl: "https://en.wikipedia.org/wiki/Scatter-hoarding",
+    active: true,
+    verified: true
   },
   {
-    id: 50, cardNo: 'NO.050', mainCategory: '自然與身體', subCategory: '動物怪癖', active: true,
-    title: '河馬流出來的「血汗」，其實是天然防曬霜',
-    content: '河馬皮膚沒有真正的汗腺，但會分泌一種偏紅橘色的黏液，遠看很像在流血。這種分泌物其實含有強效的抗紫外線色素與抑菌成分，既能防曬又能避免傷口在泥水裡感染，是動物界自帶 SPF 的硬核保養品。'
-  }
+    id: 50,
+    cardNo: "NO.050",
+    mainCategory: "自然與身體",
+    subCategory: "動物怪癖",
+    title: "河馬皮膚分泌橘紅「血汗」，其實係天然防曬",
+    content: "河馬冇真正汗腺，但皮膚會分泌無色黏液，遇空氣後氧化成紅橘色。該分泌物含有吸收紫外線嘅色素，兼具保濕、防曬同抑制部分細菌作用。",
+    sourceHint: "Wikipedia - Hippopotamus#Skin",
+    sourceUrl: "https://en.wikipedia.org/wiki/Hippopotamus",
+    active: true,
+    verified: true
+  },
 
   /* =====================================================================
    * 6. 自然與身體 — 演化與滅絕 (NO.051 ~ NO.060)
    * ===================================================================== */
+  
   {
-    id: 51, cardNo: 'NO.051', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '渡渡鳥之所以快速滅絕，是因為牠們根本不懂怕人',
-    content: '模里西斯的渡渡鳥在島上沒有天敵，演化出連看到人類走近都不會逃跑的習性。水手登陸後直接用木棍就能打獵，加上帶上岸的豬與老鼠吃光蛋，不到一世紀就絕種。牠們不是笨，只是從來沒在演化劇本裡看過「兩腳怪」。'
+    id: 51,
+    cardNo: "NO.051",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "渡渡鳥因島上無天敵而喪失警覺，終在十七世紀末滅絕",
+    content: "模里西斯原生不會飛的渡渡鳥，在缺乏大型掠食者的環境中演化，對人類與外來動物警覺性極低。水手登陸後獵捕，加上豬、鼠等干擾繁殖，物種於十七世紀末消失。",
+    sourceHint: "Wikipedia - Dodo",
+    sourceUrl: "https://en.wikipedia.org/wiki/Dodo",
+    active: true,
+    verified: true
   },
   {
-    id: 52, cardNo: 'NO.052', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '鯨魚的祖先，其實是會走路的四腳陸地獸',
-    content: '約五千萬年前，巴基鯨等早期鯨類祖先仍生活在陸地或淺灘邊緣，骨架結構甚至跟偶蹄類動物有淵源。後來牠們一步步把前肢變成鰭、後肢退化成體內殘留的小骨頭，重返海洋。演化史上的轉行幅度，有時候比人類跨界創業還猛。'
+    id: 52,
+    cardNo: "NO.052",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "鯨魚的遠祖其實是陸棲偶蹄類動物",
+    content: "古生物學與分子證據顯示，鯨類起源於約五千萬年前的陸棲或兩棲偶蹄類祖先，如巴基鯨等早期類群。其後前肢特化為鰭、後肢退化，逐漸重返海洋生活。",
+    sourceHint: "Wikipedia - Evolution of cetaceans",
+    sourceUrl: "https://en.wikipedia.org/wiki/Evolution_of_cetaceans",
+    active: true,
+    verified: true
   },
   {
-    id: 53, cardNo: 'NO.053', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '大滅絕之後，真菌往往是最先稱霸的贏家',
-    content: '在二疊紀末期等大滅絕事件中，大量樹木倒下、生態系崩潰，喜陰與分解木質的真菌卻迎來狂歡期。地層裡曾出現驚人的真菌孢子高峰，彷彿整顆星球變成一座潮濕陰暗的巨大蘑菇窖，等植物慢慢恢復才退居幕後。'
+    id: 53,
+    cardNo: "NO.053",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "二疊紀末期地層出現「真菌尖峰」，反映生態大崩壞",
+    content: "部分二疊紀－三疊紀交界地層記錄到極高比例的真菌孢子化石，學界常解讀為森林大規模退化與枯木分解的現象。不過孢子激增的精確成因與全球一致性仍存討論。",
+    sourceHint: "Wikipedia - Fungal spike",
+    sourceUrl: "https://en.wikipedia.org/wiki/Fungal_spike",
+    active: true,
+    verified: true
   },
   {
-    id: 54, cardNo: 'NO.054', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '腔棘魚曾被認為滅絕了 6600 萬年，結果在魚市場被撈到',
-    content: '古生物學家原本以為腔棘魚隨恐龍一起退場，直到 1938 年南非漁民在深海捕到活體，博物館館長看到差點把眼鏡摔碎。牠們的胸鰭關節像四肢一樣靈活，堪稱活化石中的「已讀不回」代表。'
+    id: 54,
+    cardNo: "NO.054",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "腔棘魚被視為已滅絕後，一九三八年在南非重現",
+    content: "腔棘魚類群在白堊紀末期後的化石紀錄稀少，長期被認為已滅絕。直至一九三八年南非東倫敦港捕獲活體標本，震驚古生物學界，成為著名的「拉撒路物種」。",
+    sourceHint: "Wikipedia - Coelacanth",
+    sourceUrl: "https://en.wikipedia.org/wiki/Coelacanth",
+    active: true,
+    verified: true
   },
   {
-    id: 55, cardNo: 'NO.055', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '猛獁象滅絕的時間，比胡夫金字塔完工還晚',
-    content: '大多數長毛猛獁象在冰河期末期就消失，但北極弗蘭格爾島上的最後一群矮化猛獁象，一直撐到約 4000 年前才滅絕。也就是說，古埃及人蓋金字塔的時候，地球另一端居然還有毛茸茸的猛獁象在啃苔原。'
+    id: 55,
+    cardNo: "NO.055",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "弗蘭格爾島矮化猛獁象存活至約四千年前才滅絕",
+    content: "雖然大陸型長毛猛獁象在更新世末期已大幅衰退，但北極弗蘭格爾島的隔離族群延續至約四千年前，與古埃及金字塔建造年代在時間軸上有所交錯。",
+    sourceHint: "Wikipedia - Woolly mammoth#Extinction",
+    sourceUrl: "https://en.wikipedia.org/wiki/Woolly_mammoth#Extinction",
+    active: true,
+    verified: true
   },
   {
-    id: 56, cardNo: 'NO.056', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '「螃蟹化」在演化裡發生過不只一次',
-    content: '生物學界有個半開玩笑的詞叫「Carcinisation」，指許多非螃蟹的甲殼類在演化過程中，會獨立把身體壓扁、把尾巴捲到腹下，長出像螃蟹的模樣。彷彿大自然寫程式時特別愛套同一個外殼模板，怎麼改最後都會變蟹。'
+    id: 56,
+    cardNo: "NO.056",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "「螃蟹化」：多個甲殼類譜系獨立演化出蟹形體態",
+    content: "演化生物學中的carcinisation指部分十足目甲殼類在不同譜系中各自發展出寬扁頭胸甲與摺疊腹部的形態，展現趨同演化特徵，但並非所有類群都會走上同一條路。",
+    sourceHint: "Wikipedia - Carcinisation",
+    sourceUrl: "https://en.wikipedia.org/wiki/Carcinisation",
+    active: true,
+    verified: true
   },
   {
-    id: 57, cardNo: 'NO.057', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '袋狼其實不是狼，只是跟狼長得像的有袋類',
-    content: '已滅絕的塔斯馬尼亞虎（袋狼）背部有條紋、頭型像犬科，卻是澳洲有袋類的成員。這屬於趨同演化：只要佔據相似的獵食生態位，不同血統也會捏出相似的臉。就像不同公司做的簡報模板，遠看總覺得似曾相識。'
+    id: 57,
+    cardNo: "NO.057",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "袋狼外型似犬科，實為澳洲有袋類的趨同演化",
+    content: "已滅絕的塔斯馬尼亞虎（袋狼）具有條紋背毛與類似犬科的顱骨輪廓，但生殖與演化系譜屬於有袋類。相似的掠食生態位常促使不同血統發展出相近外觀。",
+    sourceHint: "Wikipedia - Thylacine",
+    sourceUrl: "https://en.wikipedia.org/wiki/Thylacine",
+    active: true,
+    verified: true
   },
   {
-    id: 58, cardNo: 'NO.058', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '史前巨型蜻蜓的翅膀，可以長到超過 60 公分',
-    content: '石炭紀時期大氣含氧量顯著高於今日，昆蟲靠氣管擴散呼吸的體型限制被放寬，巨脈蜻蜓因此長出猛禽般的翼展。這也提醒我們，生物體型上限不只看基因，還得看當時空氣裡「氧氣夠不夠多」。'
+    id: 58,
+    cardNo: "NO.058",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "石炭紀巨脈蜻蜓翼展可達數十公分，常與高氧大氣關聯",
+    content: "晚古生代巨脈目昆蟲化石顯示其翼展顯著大於現生蜻蜓。學界常討論當時大氣氧分壓較高對昆蟲氣管系統擴散限制的放寬作用，但體型演化亦涉及掠食與生態因素。",
+    sourceHint: "Wikipedia - Meganeura",
+    sourceUrl: "https://en.wikipedia.org/wiki/Meganeura",
+    active: true,
+    verified: true
   },
   {
-    id: 59, cardNo: 'NO.059', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '旅鴿曾經多到遮天蔽日，卻在幾十年內歸零',
-    content: '19 世紀北美洲的旅鴿群飛過時，隊伍可以綿延數百公里、遮住陽光好幾天，估計數量以十億計。但商業獵捕與棲地破壞讓牠們族群跌破臨界點，最後一隻「瑪莎」於 1914 年在動物園離世，成了過度開發的經典教材。'
+    id: 59,
+    cardNo: "NO.059",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "北美洲旅鴿曾數量龐大，一九一四年宣告滅絕",
+    content: "旅鴿在十九世紀曾形成極為壯觀的遷徙群體，但大規模商業獵捕與森林砍伐使族群急劇崩潰。最後一隻已知個體「瑪莎」於一九一四年在辛辛那提動物園死亡。",
+    sourceHint: "Wikipedia - Passenger pigeon",
+    sourceUrl: "https://en.wikipedia.org/wiki/Passenger_pigeon",
+    active: true,
+    verified: true
   },
   {
-    id: 60, cardNo: 'NO.060', mainCategory: '自然與身體', subCategory: '演化與滅絕', active: true,
-    title: '演化從不追求「完美」，只追求「剛好夠活到繁殖」',
-    content: '人類脊椎容易腰痛、智齒常沒空間長、喉返神經還繞一大圈，這些在工程師眼裡全是爛設計。但只要在性成熟前沒害死宿主，天擇就會直接放行。演化更像趕死線的專案經理，能交差就好。'
+    id: 60,
+    cardNo: "NO.060",
+    mainCategory: "自然與身體",
+    subCategory: "演化與滅絕",
+    title: "自然選擇無預設終點，殘留構造常反映歷史妥協",
+    content: "演化並不會從零重寫生物藍圖，而是在既有解剖結構上修改，因此常見看似迂迴或易出問題的構造。只要不阻礙生存與繁殖，這類特徵便可能在族群中保留下來。",
+    sourceHint: "Wikipedia - Natural selection",
+    sourceUrl: "https://en.wikipedia.org/wiki/Natural_selection",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 7. 自然與身體 — 植物與真菌 (NO.061 ~ NO.070)
    * ===================================================================== */
+  
   {
-    id: 61, cardNo: 'NO.061', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '「魔鬼菇」不是植物也不是動物，而是獨立王國',
-    content: '真菌在分類學上既不屬於植物界也不屬於動物界，反而跟動物的親緣關係比跟植物更近。牠們沒有葉綠素、靠分泌酵素分解外界有機物維生，細胞壁成分甚至包含幾丁質——跟昆蟲外骨骼是同一種材料。'
+    id: 61,
+    cardNo: "NO.061",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "真菌不是植物，親緣反而更接近動物",
+    content: "真菌獨立成界，既無葉綠素也不行光合作用，而是分泌酵素分解有機物吸收養分。其細胞壁主要含幾丁質（與節肢動物外骨骼相同），演化親緣上較接近動物而非植物。",
+    sourceHint: "Wikipedia - Fungus",
+    sourceUrl: "https://en.wikipedia.org/wiki/Fungus",
+    active: true,
+    verified: true
   },
   {
-    id: 62, cardNo: 'NO.062', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '世界上最大的單一生物，其實是一塊地底菌絲體',
-    content: '美國奧勒岡州森林地底藏著一株蜜環菌，透過地下菌絲綿延數平方公里，估計年齡可能達數千年。我們在林間看到的蘑菇只是牠伸出地面的「果實」，真正的本體早就把整片地底當成自家伺服器機房。'
+    id: 62,
+    cardNo: "NO.062",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "已知面積最大的單一生物之一，是地底蜜環菌菌絲體",
+    content: "美國奧勒岡州馬盧爾國家森林地底有一株奧氏蜜環菌，地下菌絲網絡橫跨數平方公里。地面蘑菇只是繁殖時的子實體，真正本體長年隱藏於土壤與樹根之間。",
+    sourceHint: "Wikipedia - Armillaria ostoyae",
+    sourceUrl: "https://en.wikipedia.org/wiki/Armillaria_ostoyae",
+    active: true,
+    verified: true
   },
   {
-    id: 63, cardNo: 'NO.063', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '有些蘭花會假扮雌蜂，騙雄蜂來幫忙授粉',
-    content: '部分眉蘭屬植物不只長得像昆蟲，還會模擬雌蜂釋放的費洛蒙，吸引雄蜂俯衝交配。雄蜂折騰半天沒拿到任何好處，卻順便把花粉帶去下一朵假花。植物界的公關話術，比人類戀愛套路還精準。'
+    id: 63,
+    cardNo: "NO.063",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "眉蘭模擬雌蜂氣味與外型，誘使雄蜂「假交配」授粉",
+    content: "許多眉蘭不提供花蜜，而是透過花瓣紋理與揮發性化合物模擬特定雌蜂的性費洛蒙，誘使雄蜂前來假交配，過程中帶走花粉團完成傳粉。",
+    sourceHint: "Wikipedia - Ophrys",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ophrys",
+    active: true,
+    verified: true
   },
   {
-    id: 64, cardNo: 'NO.064', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '辣椒的辣不是味道，而是騙神經以為著火了',
-    content: '辣椒素會直接刺激口腔與皮膚上的 TRPV1 熱痛受體，讓大腦誤判溫度飆升，於是啟動流汗與降溫機制。鳥類對這套受體不敏感，所以辣椒演化出辣味來防哺乳類咬碎種子，卻讓鳥類吞下後飛遠播種。'
+    id: 64,
+    cardNo: "NO.064",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "辣椒的「辣」不是味覺，而是觸發痛覺與熱感受體",
+    content: "辣椒素會結合口腔與皮膚上的TRPV1受體，讓大腦誤以為局部溫度升高而出現灼熱感。鳥類相關受體對辣椒素不敏感，因而能完整吞下果實並散播種子。",
+    sourceHint: "Wikipedia - Capsaicin",
+    sourceUrl: "https://en.wikipedia.org/wiki/Capsaicin",
+    active: true,
+    verified: true
   },
   {
-    id: 65, cardNo: 'NO.065', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '「屍花」開花時會發熱，把腐臭味吹得更遠',
-    content: '巨魔芋（屍花）花序中心能短暫升溫，協助揮發含硫化合物等腐肉氣味，吸引食腐甲蟲與蒼蠅前來傳粉。對人類來說像是下水道炸開，但對授粉昆蟲而言，這可是米其林等級的約會餐廳。'
+    id: 65,
+    cardNo: "NO.065",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "屍花巨魔芋開花時自行升溫，加速腐臭氣味揮發",
+    content: "巨魔芋花序在開花期間可透過代謝產熱，使肉穗花序溫度高於環境數度，藉此將類似腐肉的含硫氣味散播得更遠，吸引食腐甲蟲與蒼蠅前來授粉。",
+    sourceHint: "Wikipedia - Amorphophallus titanum",
+    sourceUrl: "https://en.wikipedia.org/wiki/Amorphophallus_titanum",
+    active: true,
+    verified: true
   },
   {
-    id: 66, cardNo: 'NO.066', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '含羞草閉合葉片，靠的是「水壓洩氣」不是肌肉',
-    content: '植物沒有肌肉纖維，含羞草受到觸碰時，葉柄基部的薄壁細胞會快速把水分排到細胞間隙，導致膨壓下降、葉片瞬間垂下。這套機制既能嚇跑啃食者，也能減少被強風或暴雨扯傷的面積。'
+    id: 66,
+    cardNo: "NO.066",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "含羞草快速閉合葉片，靠的是細胞膨壓變化而非肌肉",
+    content: "植物沒有肌肉組織。當含羞草受觸碰或震動時，葉柄基部葉枕細胞會將離子與水分快速排出，導致細胞膨壓驟降、葉片下垂閉合，有助減少被啃食或強風損傷的風險。",
+    sourceHint: "Wikipedia - Mimosa pudica",
+    sourceUrl: "https://en.wikipedia.org/wiki/Mimosa_pudica",
+    active: true,
+    verified: true
   },
   {
-    id: 67, cardNo: 'NO.067', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '有些種子必須被野火燒過，才願意發芽',
-    content: '澳洲尤加利與部分松樹的種子包覆著厚硬木質或樹脂，平時死氣沉沉躺在土裡。直到森林大火把外殼烤裂、清光遮蔽的灌木並留下灰燼養分，種子才會集體甦醒，在焦土上重開新局。'
+    id: 67,
+    cardNo: "NO.067",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "部分松樹與澳洲植物的種子，需野火高溫才易萌發",
+    content: "具備晚熟開裂特性的植物，會將種子封存在覆蓋樹脂或木質的果球中。直到林火高溫使樹脂融化或外殼裂開，種子才散落至清空遮蔽、富含灰燼養分的地表發芽。",
+    sourceHint: "Wikipedia - Serotiny",
+    sourceUrl: "https://en.wikipedia.org/wiki/Serotiny",
+    active: true,
+    verified: true
   },
   {
-    id: 68, cardNo: 'NO.068', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '冬蟲夏草的劇本，其實是真菌接管昆蟲',
-    content: '蟲草菌孢子侵入寄主幼蟲體內後逐步消耗養分，最後甚至會影響宿主行為，讓牠爬到高處死亡，再從頭部冒出子實體散播孢子。自然界的寄生鬼故事，拍成恐怖片完全不用加特效。'
+    id: 68,
+    cardNo: "NO.068",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "冬蟲夏草實為真菌寄生蝙蝠蛾幼蟲後長出的複合體",
+    content: "冬蟲夏草菌感染寄主幼蟲後逐步消耗其組織，最終形成僵化菌核，並在適宜季節從蟲體頭部抽出子座釋放孢子。它並非字面上「冬天是蟲、夏天變成草」。",
+    sourceHint: "Wikipedia - Ophiocordyceps sinensis",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ophiocordyceps_sinensis",
+    active: true,
+    verified: true
   },
   {
-    id: 69, cardNo: 'NO.069', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '竹子可以集體「算準年份」一起開花',
-    content: '許多竹類有數十年甚至上百年的營養生長期，同一品系就算被種在不同洲，也可能在相近時間同步開花結籽，隨後整片竹林枯死。科學家猜測這是用數量淹沒天敵的策略，讓老鼠吃不完所有種子。'
+    id: 69,
+    cardNo: "NO.069",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "許多竹類會跨地域同步開花，隨後整片竹林枯死",
+    content: "不少竹種具備長達數十年至上百年的營養生長期，同一品系即便分布不同地區，也可能在相近時期集體開花結籽並死亡。學界常以「捕食者飽和假說」解釋此現象。",
+    sourceHint: "Wikipedia - Bamboo#Mass_flowering",
+    sourceUrl: "https://en.wikipedia.org/wiki/Bamboo#Mass_flowering",
+    active: true,
+    verified: true
   },
   {
-    id: 70, cardNo: 'NO.070', mainCategory: '自然與身體', subCategory: '植物與真菌', active: true,
-    title: '蘋果籽含有微量氰化物苷，但偶爾吞一兩顆不用慌',
-    content: '蘋果種子在咀嚼破碎後會釋放 amygdalin，經代謝可轉化為微量氰化氫。不過果肉本身有解毒緩衝，正常吃蘋果吞下幾顆籽根本達不到中毒量；除非你每天拿果汁機把幾百顆籽打成泥喝下去。'
+    id: 70,
+    cardNo: "NO.070",
+    mainCategory: "自然與身體",
+    subCategory: "植物與真菌",
+    title: "蘋果籽含苦杏仁苷，偶爾誤吞完整幾顆通常不足為害",
+    content: "蘋果種子含有苦杏仁苷，嚼碎後經酵素分解可釋出微量氰化氫。完整吞下通常會隨消化道排出而不易釋放；要達到成人中毒劑量需一次嚼碎並攝取大量種子。",
+    sourceHint: "Wikipedia - Amygdalin",
+    sourceUrl: "https://en.wikipedia.org/wiki/Amygdalin",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 8. 自然與身體 — 人體冷知識 (NO.071 ~ NO.080)
    * ===================================================================== */
+  
   {
-    id: 71, cardNo: 'NO.071', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '人體裡超過一半的「細胞」，其實不是人類基因',
-    content: '早期常說腸道菌數量是人體細胞的十倍，後來修正為大致接近 1：1 到 1.3：1 的量級。換句話說，你每天出門散步，其實是一座移動中的微生物公寓，裡面住滿幫忙消化、訓練免疫與合成維生素的房客。'
+    id: 71,
+    cardNo: "NO.071",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "成年人的藍眼睛，可能都源自單一共同祖先的基因突變",
+    content: "研究顯示藍眼特徵多與HERC2基因調控區的特定單核苷酸多態性有關，它降低了OCA2基因在虹膜產生黑色素的表現量。該突變推測源自約六千至一萬年前的單一共同祖先。",
+    sourceHint: "Wikipedia - Eye color#Blue",
+    sourceUrl: "https://en.wikipedia.org/wiki/Eye_color#Blue",
+    active: true,
+    verified: true
   },
   {
-    id: 72, cardNo: 'NO.072', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '你的胃酸強到能腐蝕部分金屬，卻消化不了自己',
-    content: '胃液 pH 值可低至 1.5 左右，理論上足以溶解不少金屬與織物。胃壁之所以沒被煮爛，靠的是持續分泌的黏液層與每幾天就換一批的新上皮細胞，等於每天都在跟強酸玩高風險修補工程。'
+    id: 72,
+    cardNo: "NO.072",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "胃酸酸度足以腐蝕部分金屬，靠黏液屏障與細胞更新保護胃壁",
+    content: "人體胃液含鹽酸，pH值可低至1.5至2左右。胃之所以沒有消化自己，主要仰賴胃黏膜分泌的富含碳酸氫鹽黏液層形成化學緩衝，以及胃上皮細胞持續進行高頻率更新修復。",
+    sourceHint: "Wikipedia - Gastric acid",
+    sourceUrl: "https://en.wikipedia.org/wiki/Gastric_acid",
+    active: true,
+    verified: true
   },
   {
-    id: 73, cardNo: 'NO.073', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '耳朵不只是聽覺器官，還負責幫你「不跌倒」',
-    content: '內耳的半規管與耳石器偵測頭部轉動與加速度，跟眼睛、本體感覺一起交給小腦算平衡。暈車或暈船往往就是因為眼睛覺得你沒動、內耳卻回報在晃，兩邊吵架最後變成反胃。'
+    id: 73,
+    cardNo: "NO.073",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "內耳除了負責聽覺，也是維持身體平衡的關鍵系統",
+    content: "內耳前庭系統包含三條半規管與耳石器，能偵測頭部旋轉、傾斜與線性加速度。暈車或暈船常與視覺回報「靜止」而前庭系統回報「移動」的感官訊號衝突有關。",
+    sourceHint: "Wikipedia - Vestibular system",
+    sourceUrl: "https://en.wikipedia.org/wiki/Vestibular_system",
+    active: true,
+    verified: true
   },
   {
-    id: 74, cardNo: 'NO.074', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '指紋不只是為了抓握，還能放大震動幫你摸出紋理',
-    content: '過去以為指紋純粹增加摩擦力，但研究發現指脊在滑過表面時會產生特定頻率的微震動，放大傳給皮膚機械受器。這讓指尖能分辨極細微的材質差異，比單純光滑平面更靈敏。'
+    id: 74,
+    cardNo: "NO.074",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "指紋不只影響抓握，也能放大滑過物體表面時的微震動",
+    content: "除了協助摩擦力與身分辨識，生物物理研究發現指尖的指脊在滑過物體表面時會產生特定頻率的微震動，有助將細微紋理訊號傳遞給深層皮膚機械受器。",
+    sourceHint: "Wikipedia - Fingerprint#Function",
+    sourceUrl: "https://en.wikipedia.org/wiki/Fingerprint",
+    active: true,
+    verified: true
   },
   {
-    id: 75, cardNo: 'NO.075', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '大腦沒有痛覺受器，開顱手術時病人可以保持清醒',
-    content: '腦組織本身沒有痛覺神經末梢，手術中真正會痛的是頭皮、骨膜與腦膜。因此部分腦部腫瘤切除會採局部麻醉讓病人清醒對話，方便外科醫師即時確認語言與運動區有沒有被誤傷。'
+    id: 75,
+    cardNo: "NO.075",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "腦實質沒有痛覺受器，部分開顱手術可讓病人在清醒下進行",
+    content: "大腦組織本身缺乏痛覺神經末梢，手術中會引發疼痛的主要是頭皮、骨膜與硬腦膜。因此在切除鄰近語言或運動區的病灶時，醫師有時採清醒開顱術以便即時確認神經功能。",
+    sourceHint: "Wikipedia - Awake craniotomy",
+    sourceUrl: "https://en.wikipedia.org/wiki/Awake_craniotomy",
+    active: true,
+    verified: true
   },
   {
-    id: 76, cardNo: 'NO.076', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '人在清醒時其實一直在「腦補」盲點畫面',
-    content: '視神經穿出視網膜的地方沒有感光細胞，每隻眼睛都有天然盲點，但另一隻眼通常會互補。就算閉上一隻眼，大腦也會根據周圍顏色與線條自動填補空缺，讓你誤以為自己視野毫無死角。'
+    id: 76,
+    cardNo: "NO.076",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "每隻眼睛都有天然盲點，但大腦會自動補齊周圍畫面",
+    content: "視神經穿出視網膜的位置沒有感光細胞，因此每隻眼都存在生理盲點。平時雙眼會互相覆蓋，即使閉上一隻眼，大腦也會根據周圍顏色與紋理進行填補，使人不易察覺空缺。",
+    sourceHint: "Wikipedia - Blind spot (vision)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Blind_spot_(vision)",
+    active: true,
+    verified: true
   },
   {
-    id: 77, cardNo: 'NO.077', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '打哈欠不一定代表你想睡覺，也可能在幫大腦降溫',
-    content: '深吸氣與顎部拉伸能促進臉部與顱內血流交換，部分學者認為打哈欠具有散熱調節功能。所以在會議室、考場或冷氣不夠強的時候，哈欠常常不是懶散，而是大腦在請求散熱。'
+    id: 77,
+    cardNo: "NO.077",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "打哈欠的確實功能仍在研究，其中一項假說是協助大腦降溫",
+    content: "除了與疲倦或無聊相關，部分研究提出「腦部散熱假說」，認為張口深吸氣與顎部拉伸可促進顱內血流交換與熱量散失；不過打哈欠的完整生理功能與傳染機制目前學界尚無單一定論。",
+    sourceHint: "Wikipedia - Yawn#Proposed_functions",
+    sourceUrl: "https://en.wikipedia.org/wiki/Yawn",
+    active: true,
+    verified: true
   },
   {
-    id: 78, cardNo: 'NO.078', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '骨頭其實比想像中「活潑」，會不斷拆掉再重建',
-    content: '骨骼不是死氣沉沉的支架，而是由蝕骨細胞拆解舊骨、成骨細胞建造新骨的動態組織。受到負重或運動刺激時，骨質會順勢強化；長期臥床或缺乏重力則會流失，太空人因此得天天練阻力。'
+    id: 78,
+    cardNo: "NO.078",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "骨骼並非靜態支架，終生都在進行拆解與重建",
+    content: "骨組織會持續透過骨重塑更新：蝕骨細胞負責吸收舊骨質，成骨細胞則沉積新骨基質。適度負重運動能促進骨密度維持，而長期失重或臥床則會加速骨質流失。",
+    sourceHint: "Wikipedia - Bone remodeling",
+    sourceUrl: "https://en.wikipedia.org/wiki/Bone_remodeling",
+    active: true,
+    verified: true
   },
   {
-    id: 79, cardNo: 'NO.079', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '鼻孔其實會輪流「塞住與通氣」，叫鼻週期',
-    content: '健康人的左右鼻腔每隔幾小時就會自動交替充血腫脹與收縮，讓兩邊輪流休息、加濕並過濾空氣。平常沒感覺，但一旦感冒發炎，你就會深刻體會到這套自動切換有多煩人。'
+    id: 79,
+    cardNo: "NO.079",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "人的左右鼻孔會交替充血與暢通，稱為「鼻週期」",
+    content: "在自律神經調控下，多數人左右鼻腔的血管組織每隔數小時會輪流腫脹與收縮，使一側通氣量較高、另一側相對受限。平常不易察覺，但在鼻塞或發炎時感受會特別明顯。",
+    sourceHint: "Wikipedia - Nasal cycle",
+    sourceUrl: "https://en.wikipedia.org/wiki/Nasal_cycle",
+    active: true,
+    verified: true
   },
   {
-    id: 80, cardNo: 'NO.080', mainCategory: '自然與身體', subCategory: '人體冷知識', active: true,
-    title: '人體在夜間其實會悄悄長高約 1 到 2 公分',
-    content: '白天站立或坐著時，脊椎椎間盤受重力擠壓會稍微變扁、水分被擠出一點。躺平睡覺卸下壓力後，椎間盤重新吸水膨脹，所以早上剛起床通常比傍晚量測時高一點點。'
+    id: 80,
+    cardNo: "NO.080",
+    mainCategory: "自然與身體",
+    subCategory: "人體冷知識",
+    title: "人體在睡眠平躺後，早晨身高通常會比傍晚略高一點",
+    content: "白天站立與活動時，重力會輕微壓縮脊椎椎間盤並擠出部分水分；夜間平躺卸除軸向負荷後，椎間盤重新吸水恢復厚度，因此剛起床時的身高通常會比傍晚高出約1公分左右。",
+    sourceHint: "Wikipedia - Intervertebral disc",
+    sourceUrl: "https://en.wikipedia.org/wiki/Intervertebral_disc",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 9. 空間與物質 — 地理與邊界 (NO.081 ~ NO.090)
    * ===================================================================== */
+  
   {
-    id: 81, cardNo: 'NO.081', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '阿拉斯加同時跨越東半球與西半球',
-    content: '阿留申群島部分島嶼跨過西經 180 度線，讓美國阿拉斯加成為少數在地理經度上橫跨東西半球的州。地圖看慣了以為美國都在西邊，其實它最西邊的角落已經偷偷探頭進東半球了。'
+    id: 81,
+    cardNo: "NO.081",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "美國最西的州，也同時最東",
+    content: "阿拉斯加最西端的阿留申群島部分島嶼跨越西經180度經線進入東經範圍，使其在純粹的經度劃分上成為美國最東也最西的州，同時橫跨東西半球。",
+    sourceHint: "Wikipedia - Aleutian Islands",
+    sourceUrl: "https://en.wikipedia.org/wiki/Aleutian_Islands",
+    active: true,
+    verified: true
   },
   {
-    id: 82, cardNo: 'NO.082', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '加拿大有超過一半的國土，其實住在緯度比美國更南的地方？',
-    content: '這句常被拿來考地理的冷知識其實是反過來的陷阱：加拿大絕大多數人口集中在南部邊境，但國土緯度整體仍偏北；反倒是「底特律在溫莎的南方」是真的，開車過河往南走居然會進加拿大。'
+    id: 82,
+    cardNo: "NO.082",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "從美國往南走，反而進了加拿大",
+    content: "雖然加拿大整體緯度位於美國以北，但受底特律河走向彎曲影響，美國密西根州的底特律市其實位在加拿大安大略省溫莎市的正北方，從底特律往南過河便會進入加拿大。",
+    sourceHint: "Wikipedia - Windsor, Ontario",
+    sourceUrl: "https://en.wikipedia.org/wiki/Windsor,_Ontario",
+    active: true,
+    verified: true
   },
   {
-    id: 83, cardNo: 'NO.083', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '非洲是唯一同時橫跨南北緯度與東西經度的大陸',
-    content: '赤道與本初子午線在幾內亞灣附近交會，讓非洲大陸同時擁有東半球、西半球、北半球與南半球的領土。相比之下，南極洲雖然跨所有經度，卻全都在南半球。'
+    id: 83,
+    cardNo: "NO.083",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "唯一同時踏足四個半球的大陸",
+    content: "赤道橫穿非洲中部，而本初子午線通過西非並與赤道在幾內亞灣交會，讓非洲大陸成為唯一在東、西、南、北四個半球皆有陸地分布的大洲。",
+    sourceHint: "Wikipedia - Africa",
+    sourceUrl: "https://en.wikipedia.org/wiki/Africa",
+    active: true,
+    verified: true
   },
   {
-    id: 84, cardNo: 'NO.084', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '法國最長的陸地邊界，不在歐洲而在南美洲',
-    content: '法屬圭亞那屬於法國海外省，與巴西接壤的邊界長達數百公里，比法國本土與任何鄰國的邊界都要長。看世界地圖時很容易漏掉這筆「飛地帳」，結果地理測驗直接翻車。'
+    id: 84,
+    cardNo: "NO.084",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "法國最長陸地邊界，不在歐洲",
+    content: "位於南美洲的法屬圭亞那是法國的海外省，在行政上屬於法國領土一部分。它與巴西相連的邊界長達約730公里，比法國本土與西班牙或比利時的邊界都還要長。",
+    sourceHint: "Wikipedia - Brazil–France border",
+    sourceUrl: "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+    active: true,
+    verified: true
   },
   {
-    id: 85, cardNo: 'NO.085', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '世界上有兩個國家，彼此只隔著不到四公里卻差了 21 小時',
-    content: '白令海峽中的大代奧米德島（屬俄羅斯）與小代奧米德島（屬美國）相距不到 4 公里，卻分別位於國際換日線兩側。站在海邊看對岸，有時候你看到的其實是「明天」或「昨天」。'
+    id: 85,
+    cardNo: "NO.085",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "兩座小島相距不到4公里，時差卻差一天",
+    content: "俄羅斯的大代奧米德島與美國的小代奧米德島之間只隔著不到4公里的海面，但國際換日線正好穿過兩者之間，因此冬季時兩島時差可達21小時（夏季約20小時）。",
+    sourceHint: "Wikipedia - Diomede Islands",
+    sourceUrl: "https://en.wikipedia.org/wiki/Diomede_Islands",
+    active: true,
+    verified: true
   },
   {
-    id: 86, cardNo: 'NO.086', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '死海其實不是海，而且你很難沉下去',
-    content: '死海是沒有出海口的高鹽度內陸湖，含鹽量遠高於一般海水，水的密度因此大幅上升。浮力變強後人在水面上很容易漂浮，但也別亂潑水進眼睛，那種刺痛感會讓你秒懂什麼叫高濃度。'
+    id: 86,
+    cardNo: "NO.086",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "這片「海」其實沒有出海口",
+    content: "位於約旦與以色列之間的死海沒有出海口，屬於封閉型內陸湖泊。由於周邊氣候乾燥蒸發量大，湖水鹽度遠高於一般海洋，密度增加讓泳客很容易自然浮在水面。",
+    sourceHint: "Wikipedia - Dead Sea",
+    sourceUrl: "https://en.wikipedia.org/wiki/Dead_Sea",
+    active: true,
+    verified: true
   },
   {
-    id: 87, cardNo: 'NO.087', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '撒哈拉沙漠在數千年前，曾經是一片長滿草與湖泊的綠地',
-    content: '古氣候紀錄顯示，中全新世時期受地球軌道進動影響，北非季風更強，撒哈拉曾出現濕潤草原、濕地與野生動物。直到約五千年前氣候轉乾，岩畫上的河馬與長頸鹿才慢慢退場。'
+    id: 87,
+    cardNo: "NO.087",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "撒哈拉曾不是沙漠，而是綠地",
+    content: "古氣候與考古研究顯示，距今約一萬年至五千年前左右，受地球軌道變化影響導致北非季風增強，撒哈拉曾出現濕地、湖泊與較為繁茂的植被，岩畫亦記錄了當時的野生動物。",
+    sourceHint: "Wikipedia - African humid period",
+    sourceUrl: "https://en.wikipedia.org/wiki/African_humid_period",
+    active: true,
+    verified: true
   },
   {
-    id: 88, cardNo: 'NO.088', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '智利最窄的地方不到 100 公里，卻拉出超過 4000 公里海岸線',
-    content: '夾在安地斯山脈與太平洋之間，智利呈現極端狹長的地形，氣候從全球最乾燥的阿塔卡馬沙漠一路延伸到南端冰河峽灣。搭一趟國內線，等於把地球氣候帶刷了一輪。'
+    id: 88,
+    cardNo: "NO.088",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "這國家像條細長絲帶，氣候卻極端多變",
+    content: "夾在安地斯山脈與太平洋之間，智利國土呈極端狹長狀，南北直線距離超過四千公里。從北部的阿塔卡馬沙漠到南端的峽灣與冰原，境內涵蓋了截然不同的氣候帶。",
+    sourceHint: "Wikipedia - Geography of Chile",
+    sourceUrl: "https://en.wikipedia.org/wiki/Geography_of_Chile",
+    active: true,
+    verified: true
   },
   {
-    id: 89, cardNo: 'NO.089', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '全球最深的湖泊，蓄水量比五大湖加起來還多？',
-    content: '西伯利亞的貝加爾湖深度超過 1600 公尺，是世界最深且最古老的淡水湖之一，單湖就容納了全球地表液態淡水相當可觀的比例。要把它抽乾，大概得先準備好幾十年的行星級水泵。'
+    id: 89,
+    cardNo: "NO.089",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "單一湖泊的淡水，竟多過五大湖總和",
+    content: "西伯利亞的貝加爾湖最深處超過1600公尺，蓄水量約23600立方公里，略高於北美五大湖總和，單一湖泊便容納了全球逾兩成的未凍結地表淡水。",
+    sourceHint: "Wikipedia - Lake Baikal",
+    sourceUrl: "https://en.wikipedia.org/wiki/Lake_Baikal",
+    active: true,
+    verified: true
   },
   {
-    id: 90, cardNo: 'NO.090', mainCategory: '空間與物質', subCategory: '地理與邊界', active: true,
-    title: '西班牙有塊飛地被摩洛哥包圍，邊界上還架了雙層圍欄',
-    content: '休達與梅利利亞位於北非海岸卻隸屬西班牙，是歐盟在非洲大陸的陸地門戶。這種歷史殖民與條約留下的邊界線，讓日常通勤、走私查緝與外交談判全都糾纏在一起。'
+    id: 90,
+    cardNo: "NO.090",
+    mainCategory: "空間與物質",
+    subCategory: "地理與邊界",
+    title: "歐洲在非洲大陸上的陸地邊界",
+    content: "位於地中海南岸的休達與梅利利亞是西班牙的自治市，也是歐盟在非洲大陸唯二的陸地邊界城市。當地設有邊境圍欄，並長期伴隨跨境貿易與移民議題。",
+    sourceHint: "Wikipedia - Ceuta",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ceuta",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 10. 空間與物質 — 建築與基建 (NO.091 ~ NO.100)
    * ===================================================================== */
+  
   {
-    id: 91, cardNo: 'NO.091', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '古羅馬混凝土能在海水裡越泡越硬，靠的是火山灰反應',
-    content: '現代波特蘭水泥在海水中容易受硫酸鹽侵蝕，但古羅馬混入火山灰與海水的混凝土，長期接觸海水會生成穩定的鋁托勃莫來石結晶。這讓許多古羅馬防波堤撐了兩千年還沒散架。'
+    id: 91,
+    cardNo: "NO.091",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "古羅馬混凝土，越泡海水越堅固",
+    content: "古羅馬混凝土混入火山灰與石灰，與海水長期接觸後會產生穩定的鋁托勃莫來石等礦物結晶，增強抗裂與抗侵蝕能力。這讓部分古羅馬防波堤與港灣結構得以保存近兩千年。",
+    sourceHint: "Wikipedia - Roman concrete",
+    sourceUrl: "https://en.wikipedia.org/wiki/Roman_concrete",
+    active: true,
+    verified: true
   },
   {
-    id: 92, cardNo: 'NO.092', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '艾菲爾鐵塔在夏天會長高，最多可以差到 15 公分',
-    content: '熟鐵具有熱脹冷縮特性，夏日高溫讓整座鐵塔鋼構膨脹，高度可比冬天增加十幾公分；而且向陽那一側膨脹較多，塔頂還會微微向背光方向偏斜幾公分，完全是座巨型溫度計。'
+    id: 92,
+    cardNo: "NO.092",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "艾菲爾鐵塔夏天會「長高」一點",
+    content: "艾菲爾鐵塔由熟鐵構築，夏季高溫會使鋼構產生熱膨脹，整體高度最高可較冬季增加約15公分；同時由於向陽側受熱較多，塔頂也會微微朝背光方向偏斜數公分。",
+    sourceHint: "Wikipedia - Eiffel Tower",
+    sourceUrl: "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    active: true,
+    verified: true
   },
   {
-    id: 93, cardNo: 'NO.093', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '比薩斜塔之所以沒倒，拖了它八百年的施工期',
-    content: '地基土壤不均勻讓塔身在建造初期就開始傾斜，但戰爭與政局中斷讓工程停停走走，給了地基土層慢慢壓密固結的時間。後來工程師透過抽土糾偏穩住角度，讓它繼續斜得很有安全感。'
+    id: 93,
+    cardNo: "NO.093",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "比薩斜塔沒倒，竟靠停工與抽土",
+    content: "比薩斜塔在12世紀動工後不久便因軟弱地基不均勻沉降而傾斜。其後因戰爭等因素多次停工，讓土壤得以自然壓密固結；20世紀末工程師又透過抽取北側地基土壤，才成功降低傾角並穩定結構。",
+    sourceHint: "Wikipedia - Leaning Tower of Pisa",
+    sourceUrl: "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    active: true,
+    verified: true
   },
   {
-    id: 94, cardNo: 'NO.094', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '萬神殿的穹頂沒有鋼筋，中心還故意留了一個大圓洞',
-    content: '羅馬萬神殿穹頂直徑逾 43 公尺，工匠透過分層減重（越往上越輕、甚至混入浮石）降低側推力，頂部留下的採光孔既減重又能讓光束隨時間移動，順便當作排水口。'
+    id: 94,
+    cardNo: "NO.094",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "萬神殿穹頂無鋼筋，卻屹立近兩千年",
+    content: "萬神殿穹頂跨度逾43公尺，是現存最大的無鋼筋混凝土穹頂。工匠由下而上逐步更換較輕的骨材（頂層混入輕質浮石）以減輕自重與側推力，並保留中央露天圓孔作採光與通風。",
+    sourceHint: "Wikipedia - Pantheon, Rome",
+    sourceUrl: "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+    active: true,
+    verified: true
   },
   {
-    id: 95, cardNo: 'NO.095', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '東京晴空塔借鏡了五重塔的「心柱」防震智慧',
-    content: '日本傳統木造五重塔在地震時靠中心柱與外層結構錯動耗能，不會整座硬碰硬折斷。晴空塔將類似的制震概念現代化，讓高塔在強震下能以可控方式擺動吸收能量。'
+    id: 95,
+    cardNo: "NO.095",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "晴空塔抗震，靈感來自古塔心柱",
+    content: "日本傳統木造五重塔在地震時藉由中央心柱與外層塔身獨立擺動、相位錯開來消耗震動能量。東京晴空塔將這項原理現代化，透過中心鋼筋混凝土柱與外圍鋼桁架間的阻尼裝置提升抗震能力。",
+    sourceHint: "Wikipedia - Tokyo Skytree#Structural_design",
+    sourceUrl: "https://en.wikipedia.org/wiki/Tokyo_Skytree",
+    active: true,
+    verified: true
   },
   {
-    id: 96, cardNo: 'NO.096', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '倫敦地鐵早期用蒸汽火車，乘客每天都在吸煤煙',
-    content: '1863 年開通的世界首條地下鐵原本燒煤拉車，隧道裡黑煙滾滾、硫味刺鼻，甚至得靠通風井與抽風扇硬撐。直到電氣化與深層管線普及，搭地鐵才不用像剛從礦坑爬出來。'
+    id: 96,
+    cardNo: "NO.096",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "倫敦地鐵早期，隧道裡全是煙霧",
+    content: "1863年通車的大都會鐵路是全球首條地下客運鐵路，初期採用燃煤蒸汽機車牽引。儘管設有冷凝裝置與通風井，隧道內仍長期充斥煤煙與硫味，直到20世紀初電氣化後才大幅改善。",
+    sourceHint: "Wikipedia - London Underground#History",
+    sourceUrl: "https://en.wikipedia.org/wiki/London_Underground",
+    active: true,
+    verified: true
   },
   {
-    id: 97, cardNo: 'NO.097', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '威尼斯建在木樁上，但木頭在水下反而不會爛',
-    content: '威尼斯瀉湖底打入數以百萬計的橡木、落葉松與赤楊木樁，因為長期浸在缺氧淤泥裡，缺乏分解菌所需的氧氣，加上礦物質滲入，木材反而越泡越堅硬。'
+    id: 97,
+    cardNo: "NO.097",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "威尼斯木樁泡水數百年，竟然不爛",
+    content: "威尼斯潟湖的淤泥中打入了大量橡木、落葉松與赤楊木樁作為基礎。由於木材完全浸沒在缺乏氧氣的泥水環境下，腐朽真菌與細菌難以存活，加上水中礦物質滲透，使木樁得以維持數百年。",
+    sourceHint: "Wikipedia - Venice#Architecture",
+    sourceUrl: "https://en.wikipedia.org/wiki/Venice",
+    active: true,
+    verified: true
   },
   {
-    id: 98, cardNo: 'NO.098', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '摩天大樓不只怕地震，更怕「渦激振動」把樓晃斷',
-    content: '風吹過高樓時會在背風面交替脫落形成漩渦，若頻率剛好對上建築自振頻率就會共振。因此超高樓常在頂部裝調諧質量阻尼器，或把外形切角、扭轉來打亂風渦。'
+    id: 98,
+    cardNo: "NO.098",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "摩天樓不怕風搖，靠造型與巨型擺錘",
+    content: "強風吹過高樓會在背風面交替產生漩渦，若與建築自振頻率接近便可能引發共振。工程上除了將外型設計成階梯、切角或扭轉來打亂風渦，也常在高處裝設巨型調諧質量阻尼器以抵消晃動。",
+    sourceHint: "Wikipedia - Tuned mass damper",
+    sourceUrl: "https://en.wikipedia.org/wiki/Tuned_mass_damper",
+    active: true,
+    verified: true
   },
   {
-    id: 99, cardNo: 'NO.099', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '古羅馬水道橋靠的不是水泵，而是精準的微坡度',
-    content: '工程師靠重力讓水從高處水源一路流進城區，部分路段坡度緩到每公里只降幾十公分。只要算錯一點就會淤積或溢流，全靠測量與砌石工法的耐心撐起整座城市。'
+    id: 99,
+    cardNo: "NO.099",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "古羅馬水道不用泵，全靠精密斜坡",
+    content: "古羅馬輸水系統利用重力將高地泉水長距離引入城內，工程師透過精細測量維持極緩而穩定的降坡，避免水流過急沖毀渠道或過緩導致泥沙淤積，展現高超的古代土木技術。",
+    sourceHint: "Wikipedia - Roman aqueduct",
+    sourceUrl: "https://en.wikipedia.org/wiki/Roman_aqueduct",
+    active: true,
+    verified: true
   },
   {
-    id: 100, cardNo: 'NO.100', mainCategory: '空間與物質', subCategory: '建築與基建', active: true,
-    title: '雪梨歌劇院的帆形屋頂，其實是同一個球體切出來的',
-    content: '建築師伍重原本畫出自由奔放的貝殼曲線，卻讓結構計算卡關好幾年。後來改以單一球面切割出不同尺寸的肋拱拼裝，既保住外觀張力，也讓預鑄構件得以量產完工。'
-  }
+    id: 100,
+    cardNo: "NO.100",
+    mainCategory: "空間與物質",
+    subCategory: "建築與基建",
+    title: "雪梨歌劇院屋頂，合起來可以變一個完整的球",
+    content: "建築師約恩·烏松最初的自由曲面草圖難以直接進行結構計算與預鑄。最終團隊提出「球面方案」，讓所有貝殼狀屋頂都取自同一個假想球面的不同切片，成功簡化施工並實現量產拼裝。",
+    sourceHint: "Wikipedia - Sydney Opera House#Design_and_construction",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+    active: true,
+    verified: true
+  },
 
 /* =====================================================================
    * 11. 空間與物質 — 物理與天文 (NO.101 ~ NO.110)
    * ===================================================================== */
+  
   {
-    id: 101, cardNo: 'NO.101', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '金星自轉一圈，比它繞太陽公轉一圈還要久',
-    content: '金星公轉週期約 225 個地球日，但自轉一圈卻要花上約 243 個地球日，而且方向與多數行星相反。如果你住在金星上，還沒等到明天日出，今年的日曆已經翻完一輪了。'
+    id: 101,
+    cardNo: "NO.101",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "金星的一天，比一年還長",
+    content: "金星繞太陽公轉一圈約需224.7個地球日，但恆星日自轉週期卻長達約243個地球日，且自轉方向與多數行星相反（逆行自轉）。這使它成為太陽系中自轉比公轉更慢的行星。",
+    sourceHint: "Wikipedia - Venus",
+    sourceUrl: "https://en.wikipedia.org/wiki/Venus",
+    active: true,
+    verified: true
   },
   {
-    id: 102, cardNo: 'NO.102', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '光從太陽表面走到地球只要八分多鐘，但從核心逃出來要很久',
-    content: '光子在太陽核心生成後，並不是一路直線衝出來，而是不斷被電漿吸收、再發射、彈來彈去。這段「醉漢走路」般的旅程可能耗時數萬甚至十萬年以上，算得上是宇宙級的卡關。'
+    id: 102,
+    cardNo: "NO.102",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "陽光到地球只需八分鐘，從核心卻要十萬年",
+    content: "光子在太陽表面出發只需約8分20秒便能抵達地球；然而能量從太陽核心產生後，需在高密度電漿中不斷散射與吸收再發射，估計往往要花上數萬至十數萬年以上才能到達表面。",
+    sourceHint: "Wikipedia - Sun#Radiative_zone",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sun",
+    active: true,
+    verified: true
   },
   {
-    id: 103, cardNo: 'NO.103', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '太空不是絕對真空，裡面還是有極稀薄的氣體與塵埃',
-    content: '星際空間每立方公分仍可能殘留幾個氫原子或微塵，只是密度遠低於地球實驗室能抽出的真空。所以「完全沒東西」在物理學上其實很難達成，連最冷清的角落都在漏一點氣。'
+    id: 103,
+    cardNo: "NO.103",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "太空並非真正「空無一物」",
+    content: "雖然外太空氣壓遠低於地球任何實驗室能抽出的真空，但星際介質每立方公分仍存在少數氫原子、離子與微塵，加上無處不在的宇宙微波背景輻射，物理意義上的「完全空無一物」極難實現。",
+    sourceHint: "Wikipedia - Outer space",
+    sourceUrl: "https://en.wikipedia.org/wiki/Outer_space",
+    active: true,
+    verified: true
   },
   {
-    id: 104, cardNo: 'NO.104', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '土星的平均密度比水還低，但找不到夠大的浴缸放它',
-    content: '土星主要由氫與氦組成，平均密度小於液態水，聽起來像是會浮起來的氣態巨行星。問題在於體積太大、潮汐力又夠強，真要硬塞進水裡，大概會先被拆散而不是乖乖泡澡。'
+    id: 104,
+    cardNo: "NO.104",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "土星密度比水還低，理論上可浮在水面",
+    content: "土星主要由氫與氦等輕元素組成，雖然核心密度極高，但整顆行星的平均密度約為每立方公分0.687公克，低於常溫液態水（約1公克／立方公分）。",
+    sourceHint: "Wikipedia - Saturn",
+    sourceUrl: "https://en.wikipedia.org/wiki/Saturn",
+    active: true,
+    verified: true
   },
   {
-    id: 105, cardNo: 'NO.105', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '在微重力環境下，眼淚不會滑落只會黏成水球',
-    content: '沒有足夠的重力牽引，淚液無法順著臉頰流下，而是靠表面張力聚在眼眶周圍形成水球。太空人想擦掉還得拿毛巾吸，哭起來既不悲壯也看不清楚路。'
+    id: 105,
+    cardNo: "NO.105",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "太空中流淚，眼淚不會往下掉",
+    content: "由於太空船內缺乏足夠的重力牽引，淚液分泌後無法順著臉頰流下，而是依靠液體的表面張力附著在眼眶周圍越積越大。太空人若要清除，通常需用毛巾或紙巾直接吸除。",
+    sourceHint: "Wikipedia - Tears#In_space",
+    sourceUrl: "https://en.wikipedia.org/wiki/Tears",
+    active: true,
+    verified: true
   },
   {
-    id: 106, cardNo: 'NO.106', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '熱水有時候真的會比冷水更快結冰',
-    content: '在特定條件下，一盆熱水可能比冷水更早開始結冰，這種反直覺現象叫姆潘巴效應。蒸發、對流、溶解氣體與容器熱傳導都可能插一腳，至今仍沒有單一公式能通吃所有實驗。'
+    id: 106,
+    cardNo: "NO.106",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "熱水有時比冷水先結冰？學界仍在吵",
+    content: "儘管歷史上有多次觀察紀錄，但物理學界對姆潘巴效應的重現性與成因仍無定論。蒸發、對流、過冷與容器傳熱都可能干擾結果，部分實驗甚至無法在嚴格控制變因下重現該現象。",
+    sourceHint: "Wikipedia - Mpemba effect",
+    sourceUrl: "https://en.wikipedia.org/wiki/Mpemba_effect",
+    active: true,
+    verified: true
   },
   {
-    id: 107, cardNo: 'NO.107', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '超導體能讓電流零電阻跑下去，但大多數得先冷到極凍',
-    content: '當某些材料降到臨界溫度以下，電子配對形成集體量子態，電流通過時幾乎不會發熱損耗。這讓磁浮與高磁場設備有了奇蹟般的效率，只是冷卻成本常常比電費還嚇人。'
+    id: 107,
+    cardNo: "NO.107",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "超導體一涼，電阻歸零還會排斥磁場",
+    content: "特定材料冷卻至臨界溫度以下時，不僅能以零電阻傳導直流電流，還會展現抗磁性的「邁斯納效應」將磁力線排出體外。目前多數實用超導體仍需液態氦或液態氮等低溫冷卻。",
+    sourceHint: "Wikipedia - Superconductivity",
+    sourceUrl: "https://en.wikipedia.org/wiki/Superconductivity",
+    active: true,
+    verified: true
   },
   {
-    id: 108, cardNo: 'NO.108', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '你看到的夜空星星，很多其實已經不是現在的模樣',
-    content: '光速有限，望遠鏡收到的星光來自數年、數百年甚至數萬年前。我們抬頭看的是宇宙的歷史存檔，有些恆星早就在別人的「現在」熄滅或炸成超新星了。'
+    id: 108,
+    cardNo: "NO.108",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "夜空中的星光，其實都是「過去」的影像",
+    content: "光在真空中的傳播速度有限（每秒約30萬公里）。因此肉眼或望遠鏡接收到的星光，往往在數年、數百年甚至數億年前就已出發，距離越遠的天體，對應的時間點也越久遠。",
+    sourceHint: "Wikipedia - Light-year",
+    sourceUrl: "https://en.wikipedia.org/wiki/Light-year",
+    active: true,
+    verified: true
   },
   {
-    id: 109, cardNo: 'NO.109', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '聲音在水中傳得比空氣快，因為分子排得比較近',
-    content: '機械波靠介質震動接力，海水密度與體積模量讓聲速約為空氣的四倍。鯨豚靠聲納在深海溝通很划算，但潛艦也因此很難在海裡裝安靜。'
+    id: 109,
+    cardNo: "NO.109",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "聲音在海裡跑得比空氣快四倍以上",
+    content: "聲波是透過介質分子振動傳遞的機械波。海水的體積模量遠高於空氣，儘管密度較大，聲速在海水中仍可達每秒約1500公尺，遠快於常溫空氣中的每秒約343公尺。",
+    sourceHint: "Wikipedia - Speed of sound",
+    sourceUrl: "https://en.wikipedia.org/wiki/Speed_of_sound",
+    active: true,
+    verified: true
   },
   {
-    id: 110, cardNo: 'NO.110', mainCategory: '空間與物質', subCategory: '物理與天文', active: true,
-    title: '月亮正以每年約幾公分的速度悄悄遠離地球',
-    content: '潮汐摩擦把地球自轉角動量轉移給月球，讓月球軌道緩慢外擴、地球一天也跟著極微幅變長。別擔心今晚會失去月亮，這場分手要算到以億年為單位。'
+    id: 110,
+    cardNo: "NO.110",
+    mainCategory: "空間與物質",
+    subCategory: "物理與天文",
+    title: "月球每年都在悄悄離我們遠一點",
+    content: "受地球與月球之間的潮汐摩擦影響，地球自轉角動量會逐步轉移給月球，使地球自轉極微幅變慢、月球軌道半徑緩慢擴大。科學家透過阿波羅任務遺留的雷射反射鏡精確測得每年約3.8公分。",
+    sourceHint: "Wikipedia - Lunar Laser Ranging experiments",
+    sourceUrl: "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiments",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 12. 空間與物質 — 物質與化學 (NO.111 ~ NO.120)
    * ===================================================================== */
+  
   {
-    id: 111, cardNo: 'NO.111', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '玻璃其實不是「慢慢流動的液體」，而是非晶態固體',
-    content: '老教堂彩繪玻璃底部較厚，常被誤傳是數百年來像糖漿一樣流下來的。其實那是早期吹製與手工切割工藝留下的厚度差，玻璃在室溫下就是凍結了無序結構的固體。'
+    id: 111,
+    cardNo: "NO.111",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "古窗玻璃底部較厚，不是因為它「流」下去了",
+    content: "玻璃在原子尺度缺乏長程週期排列，屬於非晶態固體。古建築窗玻璃底部較厚，主要源於早期手工吹製或切割工藝的厚度差異，而非室溫下像液體般肉眼可見地往下流。",
+    sourceHint: "Wikipedia - Glass",
+    sourceUrl: "https://en.wikipedia.org/wiki/Glass",
+    active: true,
+    verified: true
   },
   {
-    id: 112, cardNo: 'NO.112', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '鑽石與鉛筆芯，其實都是純碳做的',
-    content: '石墨呈層狀結構、層間容易滑動，所以能畫在紙上當鉛筆芯；鑽石則是碳原子以強共價鍵結成三維網狀。同樣的原料，換一種排列方式就從文具變身珠寶櫃主角。'
+    id: 112,
+    cardNo: "NO.112",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "同一種碳，可以軟到能寫字，也能硬到切玻璃",
+    content: "碳原子以不同鍵結與空間排列形成多種同素異形體。石墨呈層狀六角網格、質地軟且具導電性；鑽石則為三維共價晶格，是已知最硬的天然礦物之一。",
+    sourceHint: "Wikipedia - Allotropes of carbon",
+    sourceUrl: "https://en.wikipedia.org/wiki/Allotropes_of_carbon",
+    active: true,
+    verified: true
   },
   {
-    id: 113, cardNo: 'NO.113', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '氦氣是唯一在常壓下怎麼降溫都凍不結冰的元素',
-    content: '一般物質降溫會先變液體再變固體，但氦-4 的零點能太高，就算一路逼近絕對零度，在標準大氣壓下依然保持液態。想逼它變固體，得另外加上高達數十個大氣壓。'
+    id: 113,
+    cardNo: "NO.113",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "氦氣再冷也難結冰，常壓下永遠保持液態",
+    content: "液態氦即使逼近絕對零度，在常壓下仍保持液態。要讓氦-4固化，必須同時降至極低溫並施加約25 bar（2.5 MPa）以上的壓力。",
+    sourceHint: "Wikipedia - Helium",
+    sourceUrl: "https://en.wikipedia.org/wiki/Helium",
+    active: true,
+    verified: true
   },
   {
-    id: 114, cardNo: 'NO.114', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '水在結冰時會膨脹，這件事救了水生生物的命',
-    content: '大多數物質固態比液態密，但水分子氫鍵形成六角籠狀結構，讓冰的密度比液態水小。冰層浮在水面當保溫蓋，底下的魚蝦才不至於整座湖被凍成冰棒。'
+    id: 114,
+    cardNo: "NO.114",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "水結冰反而變輕，所以冰會浮在水面上",
+    content: "多數物質在固態時比液態更密，但水分子因氫鍵排列形成較開闊的晶格，讓冰的密度低於液態水。這層浮冰能隔絕部分熱交換，對水生生態具重要意義。",
+    sourceHint: "Wikipedia - Properties of water",
+    sourceUrl: "https://en.wikipedia.org/wiki/Properties_of_water",
+    active: true,
+    verified: true
   },
   {
-    id: 115, cardNo: 'NO.115', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '黃金幾乎不生鏽，連王水都得靠聯手才咬得動',
-    content: '金的化學活性極低，在空氣與一般酸裡穩如泰山，所以古代埋在土裡的金幣挖出來常還能閃亮。只有濃硝酸與濃鹽酸配成的王水，靠氧化與錯合聯手才能把它溶掉。'
+    id: 115,
+    cardNo: "NO.115",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "單一酸溶不了金，兩種酸混在一起卻行",
+    content: "金不易被單一常見酸腐蝕；由濃硝酸與濃鹽酸混合而成的「王水」，兼具強氧化性與氯離子配位能力，因此能溶解金與鉑等貴金屬。",
+    sourceHint: "Wikipedia - Aqua regia",
+    sourceUrl: "https://en.wikipedia.org/wiki/Aqua_regia",
+    active: true,
+    verified: true
   },
   {
-    id: 116, cardNo: 'NO.116', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '乾冰不是冰，而是零下約 78.5 度昇華的固態二氧化碳',
-    content: '它不會融化成一攤水，而是直接從固體跳過液態變成氣體，舞台煙霧就是這麼來的。但也別在密閉小車裡放太多，二氧化碳積聚會讓人頭暈甚至缺氧。'
+    id: 116,
+    cardNo: "NO.116",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "乾冰不會融化成水，直接變成氣體消失",
+    content: "固態二氧化碳在標準大氣壓下不會先融化成液體，而是直接由固態轉為氣態（昇華）。在通風不良的密閉空間大量使用時，需留意氣體積聚風險。",
+    sourceHint: "Wikipedia - Dry ice",
+    sourceUrl: "https://en.wikipedia.org/wiki/Dry_ice",
+    active: true,
+    verified: true
   },
   {
-    id: 117, cardNo: 'NO.117', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '香水裡的「定香劑」早期常來自鯨魚腸道分泌物',
-    content: '龍涎香是抹香鯨消化道產生的蠟狀物質，經海面漂洗氧化後帶有奇特甜香，能拖慢其他揮發成分散逸。如今大多改用合成香料，既省錢也不用跟鯨魚搶貨。'
+    id: 117,
+    cardNo: "NO.117",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "高級香水曾用過鯨魚腸道裡的東西",
+    content: "龍涎香是抹香鯨腸道內形成的蠟狀物質，經海水氧化漂洗後氣味轉變，在調香史上曾被用作定香成分；現代香水工業則多以合成化合物替代。",
+    sourceHint: "Wikipedia - Ambergris",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ambergris",
+    active: true,
+    verified: true
   },
   {
-    id: 118, cardNo: 'NO.118', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '鎵在手心就會融化，是口袋裡的液態金屬魔術',
-    content: '金屬鎵熔點只有約 29.8°C，比一般室溫高一點、卻低於人體體溫。拿在手上會慢慢塌成銀亮水滴，但別拿去碰鋁罐，鎵會滲進鋁晶界讓罐身變脆。'
+    id: 118,
+    cardNo: "NO.118",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "這種金屬握在手心就會慢慢融化",
+    content: "金屬鎵熔點約29.76°C，略高於一般室溫卻低於體溫，握在手中會逐漸軟化液化。此外鎵能滲入鋁的晶界造成液態金屬脆化，實驗與存放需避免接觸鋁材。",
+    sourceHint: "Wikipedia - Gallium",
+    sourceUrl: "https://en.wikipedia.org/wiki/Gallium",
+    active: true,
+    verified: true
   },
   {
-    id: 119, cardNo: 'NO.119', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '辣椒素不溶於水，喝冰水漱口常常越喝越辣',
-    content: '辣分子偏脂溶性，用水沖只會把油膜推得更開，反而更容易沾上舌頭其他角落。全脂牛奶、優格或含油脂的飲品靠乳化與溶解帶走它，才算對症下藥。'
+    id: 119,
+    cardNo: "NO.119",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "吃到辣只喝清水，往往越漱越不舒服",
+    content: "辣椒素在水中的溶解度有限，偏脂溶性，因此僅以清水沖洗常無法有效帶走殘留分子。含油脂或乳化成分的飲品與食物，在日常緩解上通常較為常見。",
+    sourceHint: "Wikipedia - Capsaicin",
+    sourceUrl: "https://en.wikipedia.org/wiki/Capsaicin",
+    active: true,
+    verified: true
   },
   {
-    id: 120, cardNo: 'NO.120', mainCategory: '空間與物質', subCategory: '物質與化學', active: true,
-    title: '「重水」喝起來跟普通水差不多，但大量攝取會卡住細胞',
-    content: '重水把氫換成較重的氘，化學性質相近卻會影響酵素反應速率與細胞分裂。偶爾微量無害，但真要拿來當日常飲用水長期喝，身體代謝會先當機。'
+    id: 120,
+    cardNo: "NO.120",
+    mainCategory: "空間與物質",
+    subCategory: "物質與化學",
+    title: "重水看起來像普通水，喝太多卻有毒",
+    content: "重水（D₂O）以氘取代普通氫，外觀與味道接近一般水，但因同位素質量效應會影響氫鍵強度與部分生化反應速率；大量攝取具生物毒性風險。",
+    sourceHint: "Wikipedia - Heavy water",
+    sourceUrl: "https://en.wikipedia.org/wiki/Heavy_water",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 13. 文化、語言與飲食 — 語言與文字 (NO.121 ~ NO.130)
    * ===================================================================== */
+  
   {
-    id: 121, cardNo: 'NO.121', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '英文裡最長且完全不用字母「E」的小說，有五萬多字',
-    content: '1939 年出版的《Gadsby》是一部脂rammatic 限制小說，全書刻意避開出現率最高的字母 E。作者寫完這部作品大概得把 E 鍵拆下來鎖進抽屜，不然改稿時會崩潰。'
+    id: 121,
+    cardNo: "NO.121",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "一本五萬字小說，全文完全不用字母E",
+    content: "美國作家Ernest Vincent Wright的《Gadsby》是著名的限制寫作（lipogram）小說，全文超過五萬字卻刻意不使用英文出現頻率最高的字母「E」，展現極端的寫作制約。",
+    sourceHint: "Wikipedia - Gadsby (novel)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Gadsby_(novel)",
+    active: true,
+    verified: true
   },
   {
-    id: 122, cardNo: 'NO.122', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '「字典裡故意放假詞」叫幽靈字，用來抓抄襲',
-    content: '編纂地圖或詞典時，出版商偶爾會塞進虛構地名或冷僻詞條（mountweazel），一旦競爭對手整本照抄就會當場露餡。有時候連原作者自己都忘了哪幾條是假的。'
+    id: 122,
+    cardNo: "NO.122",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "詞典地圖會故意放假詞條抓抄襲",
+    content: "出版商偶爾會在參考書中加入虛構詞條或地名（常見稱mountweazel或trap street），一旦對手整本照抄便會露餡。這與語言學中因誤植產生的「幽靈字」（ghost word）概念不同。",
+    sourceHint: "Wikipedia - Fictitious entry",
+    sourceUrl: "https://en.wikipedia.org/wiki/Fictitious_entry",
+    active: true,
+    verified: true
   },
   {
-    id: 123, cardNo: 'NO.123', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '中文的「色」與「情」，在古漢語裡並不是一開始就跟愛情綁定',
-    content: '「色」早先多指臉色、神情或外觀樣貌；「情」則接近實情、狀況與真實反應。詞義像老房子一樣被一代代加蓋裝修，幾千年後才變成今天熟悉的語感。'
+    id: 123,
+    cardNo: "NO.123",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "「色」與「情」古義，其實不專指男女之事",
+    content: "先秦文獻裡的「色」多指臉色、神情或外貌，「情」則偏向實情、狀況與真實反應。經過歷代語義演變與複合詞擴張，才逐漸與現代熟悉的情感或情色語感掛鉤。",
+    sourceHint: "Wikipedia - Chinese language",
+    sourceUrl: "https://en.wikipedia.org/wiki/Chinese_language",
+    active: true,
+    verified: true
   },
   {
-    id: 124, cardNo: 'NO.124', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '日文的「片假名」原本是拿漢字偏旁當速記符號',
-    content: '平安時代僧侶在佛經旁用簡化偏旁標註讀音，例如「伊」取左邊成「イ」、「阿」取左邊成「ア」。後來才定型成一套音節文字，專門用來拼寫外來語與電報。'
+    id: 124,
+    cardNo: "NO.124",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "日文片假名，其實是從漢字「拆零件」來的",
+    content: "平安時代起，學者與僧侶閱讀漢文佛經時，會取漢字的一部分筆畫作為簡化讀音標記，例如「伊」取左邊成「イ」、「阿」取左邊成「ア」。這套符號後來定型為片假名。",
+    sourceHint: "Wikipedia - Katakana",
+    sourceUrl: "https://en.wikipedia.org/wiki/Katakana",
+    active: true,
+    verified: true
   },
   {
-    id: 125, cardNo: 'NO.125', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '「OK」這個全球通用詞，最主流的考證來自 19 世紀玩笑拼字',
-    content: '1830 年代波士頓報社流行故意把片語縮寫拼錯，「all correct」被戏謔寫成「oll korrect」，再縮成 OK。沒想到一個報社迷因最後變成地球上最省力的點頭回覆。'
+    id: 125,
+    cardNo: "NO.125",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "全球通用的「OK」，原來是報紙玩笑拼錯字",
+    content: "1830年代末波士頓報社流行故意拼錯縮寫的幽默用法，將「all correct」戲謔寫成「oll korrect」，再縮寫為OK。經過政治競選標語推波助瀾後，迅速成為日常用語。",
+    sourceHint: "Wikipedia - OK",
+    sourceUrl: "https://en.wikipedia.org/wiki/OK",
+    active: true,
+    verified: true
   },
   {
-    id: 126, cardNo: 'NO.126', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '有些語言沒有「藍色」這個獨立基本詞，會跟綠色混用',
-    content: '語言學調查發現，許多文化先區分明暗，再分紅、黃，最後才把藍從綠裡切出來。這不代表他們看不見天空，而是分類邊界跟生活詞彙的優先順序不同。'
+    id: 126,
+    cardNo: "NO.126",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "很多語言沒有「藍色」，藍綠共用一個詞",
+    content: "跨語言顏色詞研究發現，不少文化在詞彙演化上會將藍與綠合併為單一基本顏色範疇（語言學常稱grue）。這反映的是分類邊界與命名習慣不同，而非視覺系統看不見藍色。",
+    sourceHint: "Wikipedia - Blue–green distinction in language",
+    sourceUrl: "https://en.wikipedia.org/wiki/Blue%E2%80%93green_distinction_in_language",
+    active: true,
+    verified: true
   },
   {
-    id: 127, cardNo: 'NO.127', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '打字機鍵盤排成 QWERTY，並不是為了故意拖慢打字速度',
-    content: '早期機械打字機容易卡鍵，工程師依字母組合頻率與連桿位置調整配列，減少相鄰按鍵同時敲擊。後來習慣固化，就算換成觸控螢幕也懶得重學了。'
+    id: 127,
+    cardNo: "NO.127",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "QWERTY鍵盤，當初不是為了讓你打慢",
+    content: "19世紀末早期機械打字機的連桿容易在快速輸入相鄰字母時互相卡住。設計者調整字母配置以分散高頻組合、提升流暢度，並非如常見傳說般「刻意拖慢打字速度」。",
+    sourceHint: "Wikipedia - QWERTY",
+    sourceUrl: "https://en.wikipedia.org/wiki/QWERTY",
+    active: true,
+    verified: true
   },
   {
-    id: 128, cardNo: 'NO.128', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '「句號」與「問號」在古代中文文本裡其實很晚才普及',
-    content: '傳統古籍多靠「句讀」圈點或全憑語感斷句，印刷與新式標點在近代才逐步標準化。以前讀長文沒有逗號喘氣，真的是在考驗肺活量與古文功底。'
+    id: 128,
+    cardNo: "NO.128",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "古籍原本沒逗號句號，全靠「句讀」斷句",
+    content: "傳統古籍原本多不加逗號、句號與問號，讀者需憑文法與語氣自行判斷停頓，或由師長、評點者以圈點標註「句讀」。現代新式標點符號是在20世紀初才逐步推行標準化。",
+    sourceHint: "Wikipedia - Chinese punctuation",
+    sourceUrl: "https://en.wikipedia.org/wiki/Chinese_punctuation",
+    active: true,
+    verified: true
   },
   {
-    id: 129, cardNo: 'NO.129', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '冰島語保留了大量古諾爾斯語特徵，現代人仍能讀懂中世紀傳奇',
-    content: '因為島嶼隔離與較強的語言保育政策，冰島語文法與核心詞彙變化相對緩慢。遇到新科技名詞時，他們常造本土複合詞而不是直接音譯。'
+    id: 129,
+    cardNo: "NO.129",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "冰島人現在還能直接讀中世紀故事",
+    content: "受地理隔離與語文政策影響，冰島語保留了大量古諾爾斯語的文法結構與核心詞彙，與其他北歐語言差異明顯。面對新科技名詞時，當地也常傾向創造本土複合詞而非直接借詞。",
+    sourceHint: "Wikipedia - Icelandic language",
+    sourceUrl: "https://en.wikipedia.org/wiki/Icelandic_language",
+    active: true,
+    verified: true
   },
   {
-    id: 130, cardNo: 'NO.130', mainCategory: '文化、語言與飲食', subCategory: '語言與文字', active: true,
-    title: '「回文」不只存在於句子，DNA 序列裡也有類似對稱結構',
-    content: '像「上海自來水來自海上」正反念都一樣，在分子生物學裡，限制酶辨識的雙股 DNA 片段也常呈現反向互補的回文特徵，方便蛋白質抓準切點。'
-  },
+    id: 130,
+    cardNo: "NO.130",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "語言與文字",
+    title: "DNA也有「回文」，酶靠它精準剪裁",
+    content: "在分子生物學中，若一條DNA鏈的序列與互補鏈反向讀起來完全相同，便稱為回文序列（palindromic sequence）。許多限制酶正是透過辨識這類對稱結構來精準切割DNA。",
+    sourceHint: "Wikipedia - Palindromic sequence",
+    sourceUrl: "https://en.wikipedia.org/wiki/Palindromic_sequence",
+    active: true,
+    verified: true
+  }
 
   /* =====================================================================
    * 14. 文化、語言與飲食 — 神話與禁忌 (NO.131 ~ NO.140)
    * ===================================================================== */
+  
   {
-    id: 131, cardNo: 'NO.131', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '「13 號星期五」的恐懼，其實是基督教與現代都市傳說混搭',
-    content: '13 在不少文化裡原本沒那麼邪門，但最後晚餐有 13 人、加上近代報紙與恐怖片推波助瀾，讓它成了西方旅館常跳過的樓層號碼。'
+    id: 131,
+    cardNo: "NO.131",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "「13號星期五」其實沒那麼古老",
+    content: "雖然數字13與星期五各自在西方文化中早有負面聯想，但兩者結合成特定迷信的文獻紀錄主要出現在19世紀。聖殿騎士團於1307年10月13日被捕常被援引作背景，但學界多認為起源仍不確定。",
+    sourceHint: "Wikipedia - Friday the 13th",
+    sourceUrl: "https://en.wikipedia.org/wiki/Friday_the_13th",
+    active: true,
+    verified: true
   },
   {
-    id: 132, cardNo: 'NO.132', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '古希臘神話裡的「海妖賽蓮」，早期常被描繪成鳥身女面',
-    content: '我們熟悉的魚尾美人魚形象，很多是後來中世紀傳說與童話融合的產物。荷馬筆下的賽蓮更像是用歌聲引誘水手觸礁的危險存在，浪漫濾鏡是後人加上去的。'
+    id: 132,
+    cardNo: "NO.132",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "希臘塞蓮本來不是魚尾美人魚",
+    content: "古典時期的塞蓮常以具翼、鳥足或鳥身女面的形象出現，以歌聲誘惑水手；直到中世紀拉丁動物誌與文學流傳過程中，才逐漸混入魚尾美人魚的描繪。",
+    sourceHint: "Wikipedia - Siren (mythology)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Siren_(mythology)",
+    active: true,
+    verified: true
   },
   {
-    id: 133, cardNo: 'NO.133', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '劇場界忌諱在後台說「馬克白」，改叫「蘇格蘭劇」',
-    content: '莎士比亞這齣戲常被傳說排練或演出容易出意外，演員便發展出代稱與「轉三圈吐口水」等破除儀式。背後其實也跟早年舞台機關危險、道具失火率高有關。'
+    id: 133,
+    cardNo: "NO.133",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "劇場裡這齣戲，寧可叫「蘇格蘭劇」",
+    content: "英文戲劇圈流傳「蘇格蘭詛咒」，演員在劇場內若非台詞需要，通常避免直接說出《馬克白》片名，而以「那齣蘇格蘭劇」代稱，以防招致演出意外或厄運。",
+    sourceHint: "Wikipedia - The Scottish Play",
+    sourceUrl: "https://en.wikipedia.org/wiki/The_Scottish_Play",
+    active: true,
+    verified: true
   },
   {
-    id: 134, cardNo: 'NO.134', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '許多文化禁止在夜間吹口哨，理由五花八門卻都怕招惹麻煩',
-    content: '有人說會引來蛇或鬼魅，也有航海與礦坑傳統認為口哨聲像求救或干擾訊號。把實用安全提醒包裝成禁忌，在沒有廣播的年代其實挺管用。'
+    id: 134,
+    cardNo: "NO.134",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "諸神黃昏之後，世界並沒有徹底結束",
+    content: "在《詩體埃達》與《散文埃達》的記載中，諸神黃昏描繪眾神與巨獸交戰、世界遭烈火吞噬，但隨後大地再度浮現，倖存者與新世代將延續世界。",
+    sourceHint: "Wikipedia - Ragnarök",
+    sourceUrl: "https://en.wikipedia.org/wiki/Ragnar%C3%B6k",
+    active: true,
+    verified: true
   },
   {
-    id: 135, cardNo: 'NO.135', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '北歐神話裡的「諸神黃昏」，不是單純毀滅而是重開機',
-    content: '眾神與巨獸在終戰中同歸於盡後，大地會重新浮出水面、倖存者與新世代接棒。比起一了百了的末日，它更像一場代價極高的系統重置。'
+    id: 135,
+    cardNo: "NO.135",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "敲木頭求好運，起源其實說不清",
+    content: "敲擊木材以避厄或保佑好運在英語世界相當普遍，但確切源頭在民俗學界仍無單一定論，常見說法包括古代樹木崇拜、驅逐惡靈或向教會聖木求助等假設。",
+    sourceHint: "Wikipedia - Knocking on wood",
+    sourceUrl: "https://en.wikipedia.org/wiki/Knocking_on_wood",
+    active: true,
+    verified: true
   },
   {
-    id: 136, cardNo: 'NO.136', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '古代墓葬放陪葬品，很多時候是「怕死者回來討債」',
-    content: '除了表達孝心或炫富，部分民俗也包含安撫與隔離邏輯：把生前器物、食物或錢幣備齊，希望亡靈留在該待的地方，別半夜敲門。'
+    id: 136,
+    cardNo: "NO.136",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "黑貓不一定是壞兆頭，看地方而定",
+    content: "雖然中世紀歐洲部分信仰將黑貓與巫術或厄運連結，但在其他地區與航海、民間傳統中，黑貓也曾被視為好兆頭或財富象徵，意義隨時代與地域轉變。",
+    sourceHint: "Wikipedia - Black cat#Folklore_and_superstition",
+    sourceUrl: "https://en.wikipedia.org/wiki/Black_cat",
+    active: true,
+    verified: true
   },
   {
-    id: 137, cardNo: 'NO.137', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '「黑貓帶來厄運」在有些地方剛好相反，是招財與好運象徵',
-    content: '中世紀歐洲曾把黑貓與異端聯想在一起，但英國水手認為船上有黑貓能帶來好天氣，日本也有黑貓招福的說法。同一隻貓，跨海就換了人設。'
+    id: 137,
+    cardNo: "NO.137",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "邪眼護身符，很多地方都是「眼睛」造型",
+    content: "相信他人嫉妒或惡意目光會帶來病痛與災禍的觀念，見於地中海、中東、南亞與拉丁美洲等多地民俗；當地常配戴藍眼珠或玻璃護身符作為象徵性防禦。",
+    sourceHint: "Wikipedia - Evil eye",
+    sourceUrl: "https://en.wikipedia.org/wiki/Evil_eye",
+    active: true,
+    verified: true
   },
   {
-    id: 138, cardNo: 'NO.138', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '在不少傳統社會裡，直呼長輩或神明本名被視為失禮',
-    content: '避諱制度把名字當成某種連結或權威象徵，改用尊號、職稱或綽號代替。這既維持階級秩序，也讓語言裡長出大量委婉修辭。'
+    id: 138,
+    cardNo: "NO.138",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "古代東亞，有些名字不能直接寫或叫",
+    content: "在帝制時期的東亞，出於敬畏或法律規範，民眾在書寫與日常稱謂上需避開君主、祖先或尊長的名諱，常採改字、缺筆或以封號、官職代稱。",
+    sourceHint: "Wikipedia - Naming taboo",
+    sourceUrl: "https://en.wikipedia.org/wiki/Naming_taboo",
+    active: true,
+    verified: true
   },
   {
-    id: 139, cardNo: 'NO.139', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '「敲木頭」求好運，可能跟古老的樹靈崇拜有關',
-    content: '拍打木材原本帶有向寄居其中的精靈致意或借力的意味，後來演變成聽完壞預感、或誇口怕破功時的下意識動作。'
+    id: 139,
+    cardNo: "NO.139",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "鏡子在不少文化裡，被當成靈魂入口",
+    content: "在跨文化民俗中，鏡面因能映照影像而常被賦予象徵意義，例如喪葬或特定儀式後遮蓋鏡子、避免打破鏡子被視為招致厄運的傳說。",
+    sourceHint: "Wikipedia - Mirror#Cultural_significance",
+    sourceUrl: "https://en.wikipedia.org/wiki/Mirror",
+    active: true,
+    verified: true
   },
   {
-    id: 140, cardNo: 'NO.140', mainCategory: '文化、語言與飲食', subCategory: '神話與禁忌', active: true,
-    title: '鏡子在許多民俗裡既是占卜道具，也是防邪眼的盾牌',
-    content: '反射影像的特性讓古人覺得鏡面能照出真身或彈回惡意，因此婚嫁、辟邪與建築裝飾常少不了它。放到今天，它主要負責提醒你出門前有沒有沾到菜渣。'
+    id: 140,
+    cardNo: "NO.140",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "神話與禁忌",
+    title: "陪葬品不只是「怕鬼回來討東西」",
+    content: "考古學顯示隨葬器物並非單一動機：既有安葬禮制與來世觀念，也反映家族財富、身分地位與當時工藝水準，不能一概簡化為「怕亡靈回來討債」。",
+    sourceHint: "Wikipedia - Grave goods",
+    sourceUrl: "https://en.wikipedia.org/wiki/Grave_goods",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 15. 文化、語言與飲食 — 飲食暗面 (NO.141 ~ NO.150)
    * ===================================================================== */
+  
   {
-    id: 141, cardNo: 'NO.141', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '蜂蜜幾乎不會腐敗，考古墓穴挖出的仍可食用',
-    content: '極低水分、高酸度與蜜蜂酵素產生的微弱過氧化氫，讓細菌難以繁殖。你看到的「壞掉」多半是糖分結晶或保存不當混入水氣，隔水加熱通常就能救回。'
+    id: 141,
+    cardNo: "NO.141",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "蜂蜜密封放千年，幾乎不會壞",
+    content: "蜂蜜含水量極低、糖分高且呈酸性，加上酵素作用產生的微量過氧化氫，使多數細菌與黴菌難以生長。平時看到的變白變硬通常是葡萄糖結晶，並非變質發霉。",
+    sourceHint: "Wikipedia - Honey#Preservation",
+    sourceUrl: "https://en.wikipedia.org/wiki/Honey",
+    active: true,
+    verified: true
   },
   {
-    id: 142, cardNo: 'NO.142', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '「芥末」在很多壽司店裡，其實是辣根混綠色色素',
-    content: '真正的山葵栽種門檻高、現磨風味很快流失，因此平價餐館多用辣根、芥末粉與色素調出相似嗆感。吃得出差別固然好，吃不出來也省下不少荷包。'
+    id: 142,
+    cardNo: "NO.142",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "壽司店那坨綠糊，多半不是真山葵",
+    content: "真正的山葵（Wasabi）栽培條件嚴苛、價格高昂且現磨香氣揮發快。因此全球多數餐廳與軟管包裝常改用成本較低的辣根、芥末粉與食用色素調出相似嗆辣味。",
+    sourceHint: "Wikipedia - Wasabi#Surrogates",
+    sourceUrl: "https://en.wikipedia.org/wiki/Wasabi",
+    active: true,
+    verified: true
   },
   {
-    id: 143, cardNo: 'NO.143', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '肉桂粉偶爾會混入不同品種，香度與香豆素含量差很多',
-    content: '錫蘭肉桂較溫和細緻，中國或印尼肉桂香氣更衝、香豆素也較高。偶爾吃麵包灑一點沒事，但天天拿湯匙挖來當保健品吃就不太妙。'
+    id: 143,
+    cardNo: "NO.143",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "市售肉桂有兩種，香豆素差很大",
+    content: "錫蘭肉桂香氣較溫和且香豆素（coumarin）含量極低；而常見於烘焙的桂皮／肉桂（Cassia）香氣較濃，但香豆素含量較高，長期大量攝取需留意肝臟負擔。",
+    sourceHint: "Wikipedia - Cinnamon#Species",
+    sourceUrl: "https://en.wikipedia.org/wiki/Cinnamon",
+    active: true,
+    verified: true
   },
   {
-    id: 144, cardNo: 'NO.144', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '「無糖」飲料不一定零熱量，法規常允許極低門檻四捨五入',
-    content: '不少地區只要每份熱量或含糖量低於特定克數，就能標示無糖或零卡。喝一罐看似沒負擔，但連灌好幾罐時，代糖與微量成分還是會累積。'
+    id: 144,
+    cardNo: "NO.144",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "「零熱量」「無糖」其實允許四捨五入",
+    content: "在多數地區的食品標示法規中，若每份含糖量或熱量低於特定上限（例如每份低於0.5公克糖或5大卡），即可合法標示為無糖或零卡，並非數學意義上的絕對歸零。",
+    sourceHint: "Wikipedia - Nutrition facts label",
+    sourceUrl: "https://en.wikipedia.org/wiki/Nutrition_facts_label",
+    active: true,
+    verified: true
   },
   {
-    id: 145, cardNo: 'NO.145', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '起司發霉不一定是壞了，但軟質起司長出怪毛最好丟掉',
-    content: '藍紋起司是刻意接種青黴菌發酵，硬質起司偶爾表面冒點斑還可切掉深層安全範圍；但抹醬或軟質起司一旦菌絲擴散，毒素風險高得多。'
+    id: 145,
+    cardNo: "NO.145",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "硬起司長霉可切，軟起司建議整包丟",
+    content: "藍紋起司是刻意接種特定青黴菌熟成；若一般硬質起司意外長霉，菌絲較難深入致密組織。但水分高的軟質或抹醬起司一旦發霉，黴菌與毒素容易擴散，通常建議整份棄置。",
+    sourceHint: "Wikipedia - Cheese#Storage",
+    sourceUrl: "https://en.wikipedia.org/wiki/Cheese",
+    active: true,
+    verified: true
   },
   {
-    id: 146, cardNo: 'NO.146', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '罐頭食物的保存期限，很多時候是「風味保證」不是安全紅線',
-    content: '只要罐身沒鼓起、沒滲漏、沒嚴重鏽蝕，商業殺菌罐頭在理論上能放很久。但酸度高的番茄或水果罐頭放太久，仍可能腐蝕內層塗層影響口感。'
+    id: 146,
+    cardNo: "NO.146",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "「賞味期限」不是「不能吃」的日子",
+    content: "商業殺菌罐頭只要外觀完好、無膨罐或鏽蝕，即使超過「最佳賞味期」通常仍具食安穩定性，只是口感與風味可能略減；但若涉及易腐敗的冷藏生鮮，則須嚴守有效期限。",
+    sourceHint: "Wikipedia - Shelf life",
+    sourceUrl: "https://en.wikipedia.org/wiki/Shelf_life",
+    active: true,
+    verified: true
   },
   {
-    id: 147, cardNo: 'NO.147', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '咖啡豆其實是果實的種子，只是我們只烤中間那兩瓣',
-    content: '咖啡櫻桃外層果肉甜甜的，曬乾後叫 cascara，也能拿來泡茶。工業採收時大多把果肉去掉，只留下種子烘焙研磨，才變成每天早上的續命液。'
+    id: 147,
+    cardNo: "NO.147",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "咖啡豆其實是果實裡的種子",
+    content: "咖啡樹結出的紅色或黃色果實稱為咖啡櫻桃，我們日常烘焙研磨的「豆子」，其實是果肉包覆的種子。曬乾後的果皮與果肉則可製成名為cascara的茶飲。",
+    sourceHint: "Wikipedia - Coffee bean",
+    sourceUrl: "https://en.wikipedia.org/wiki/Coffee_bean",
+    active: true,
+    verified: true
   },
   {
-    id: 148, cardNo: 'NO.148', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '「手工製作」在食品包裝上常沒有嚴格法律定義',
-    content: '許多標榜手作的餅乾或醬料，可能只是最後裝填或貼標由人工完成，麵團與殺菌仍走工廠產線。看成分表與製程說明，比看形容詞靠譜得多。'
+    id: 148,
+    cardNo: "NO.148",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "包裝寫「手工」，未必真全人手做",
+    content: "與有機或特定產地保護不同，「手工製作」（artisan / handmade）在不少市場並無嚴格的製程比例規範，有時僅代表部分包裝或最後修飾步驟由人工完成，選購時仍應檢視成分表。",
+    sourceHint: "Wikipedia - Artisan food",
+    sourceUrl: "https://en.wikipedia.org/wiki/Artisan_food",
+    active: true,
+    verified: true
   },
   {
-    id: 149, cardNo: 'NO.149', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '海鹽不一定比精製鹽更健康，礦物質含量其實很有限',
-    content: '海鹽確實帶有微量鎂、鈣與粗顆粒口感，但要靠吃鹽補礦物質效率極低，鈉攝取量才是重點。而且部分海鹽若沒額外加碘，還得從其他食材補回來。'
+    id: 149,
+    cardNo: "NO.149",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "海鹽礦物質很少，還可能缺碘",
+    content: "雖然海鹽因顆粒與口感深受料理界喜愛，但其所含的鎂、鈣等微量元素比例甚低，難以作為礦物質主要來源；此外多數海鹽未經碘強化，與日常加碘食鹽相比成分有所不同。",
+    sourceHint: "Wikipedia - Sea salt",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sea_salt",
+    active: true,
+    verified: true
   },
   {
-    id: 150, cardNo: 'NO.150', mainCategory: '文化、語言與飲食', subCategory: '飲食暗面', active: true,
-    title: '巧克力裡的「白霜」通常是油脂析出，不是發霉',
-    content: '溫度反覆升降會讓可可脂或糖分浮到表面形成灰白霜狀，叫 fat bloom 或 sugar bloom。雖然口感會變粉、沒那麼滑順，但通常還是可以安心吃掉。'
-  }
+    id: 150,
+    cardNo: "NO.150",
+    mainCategory: "文化、語言與飲食",
+    subCategory: "飲食暗面",
+    title: "巧克力表面白霜，通常不是發霉",
+    content: "當巧克力經歷溫度反覆升降或環境潮濕時，可可脂或糖分會遷移至表面重新結晶，形成類似發霉的灰白層（分別稱為脂霜fat bloom與糖霜sugar bloom）。口感雖較粗糙，但通常仍可安全食用。",
+    sourceHint: "Wikipedia - Chocolate bloom",
+    sourceUrl: "https://en.wikipedia.org/wiki/Chocolate_bloom",
+    active: true,
+    verified: true
+  },
+
 /* =====================================================================
    * 16. 現代運作與心智 — 心理與錯覺 (NO.151 ~ NO.160)
    * ===================================================================== */
+  
   {
-    id: 151, cardNo: 'NO.151', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '你以為自己記得清清楚楚的童年畫面，可能是「腦補剪輯」',
-    content: '人類記憶不是錄影帶，每次回想都會重新提取再存檔，期間容易混入家人敘述、照片或電影分鏡。很多人堅信自己記得兩歲前的事，其實只是把聽來的故事渲染成了第一人稱畫面。'
+    id: 151,
+    cardNo: "NO.151",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "記憶每次回想，都可能被悄悄改寫",
+    content: "認知心理學研究顯示，記憶並非靜態存檔，而是在回憶時進行「再建構」。過程中容易受到事後資訊、他人提問方式或既有期待影響而混入偏差，甚至形成生動的「虛假記憶」。",
+    sourceHint: "Wikipedia - False memory",
+    sourceUrl: "https://en.wikipedia.org/wiki/False_memory",
+    active: true,
+    verified: true
   },
   {
-    id: 152, cardNo: 'NO.152', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「蔡格尼克效應」：卡在半路的任務，比做完的更讓人掛心',
-    content: '大腦對未完成的事物會維持較高警覺度，這也是為什麼影集總愛停在懸念處、通知紅點看了就煩。反過來，睡前把明天要做的事寫下來，有時反而能幫大腦提前關掉這條背景程序。'
+    id: 152,
+    cardNo: "NO.152",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "沒做完的事，反而更容易記在腦裡",
+    content: "心理學家蔡格尼克在1920年代觀察到，人們對中途被打斷或未完成的任務往往維持較高記憶度。不過後續研究發現此效應並非在所有情境下都成立，仍受任務動機與難度影響。",
+    sourceHint: "Wikipedia - Zeigarnik effect",
+    sourceUrl: "https://en.wikipedia.org/wiki/Zeigarnik_effect",
+    active: true,
+    verified: true
   },
   {
-    id: 153, cardNo: 'NO.153', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「沉沒成本謬誤」：明知是坑，還是想再丟錢進去證明沒看走眼',
-    content: '排了兩小時隊發現餐廳評價很糟，卻硬要吃完才肯走；追了十季爛尾劇，也捨不得棄坑。理智上該止損，但情緒總想替過去的付出討個交代，結果往往連時間一起賠進去。'
+    id: 153,
+    cardNo: "NO.153",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "已經花掉的錢，卻讓人繼續硬撐下去",
+    content: "在經濟學與行為決策中，已發生且無法收回的成本不應左右未來選擇。然而人們常因損失厭惡與面子考量，為了替過去的時間或金錢找交代，反而持續投入不划算的選項。",
+    sourceHint: "Wikipedia - Sunk cost",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sunk_cost",
+    active: true,
+    verified: true
   },
   {
-    id: 154, cardNo: 'NO.154', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「旁觀者效應」：越多人圍觀，反而越少人第一時間出手',
-    content: '當現場只有一個人時，責任無處可推；一旦圍了幾十個人，每個人都會假設「別人應該已經報警或處理了」。求救時直接點名某個人幫忙，通常比對空氣喊一聲管用得多。'
+    id: 154,
+    cardNo: "NO.154",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "人越多，越少人覺得該自己出手",
+    content: "社會心理學研究發現，目擊者人數增加時，每個人傾向假設「別人會處理」，形成責任分散。但後續實證也指出，在明確危險或熟悉環境下，實際互助機率未必如早期模型那般低迷。",
+    sourceHint: "Wikipedia - Bystander effect",
+    sourceUrl: "https://en.wikipedia.org/wiki/Bystander_effect",
+    active: true,
+    verified: true
   },
   {
-    id: 155, cardNo: 'NO.155', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「聚光燈效應」：你以為全場都在盯著你那件小糗事',
-    content: '走路絆腳、講錯詞或穿錯鞋，當下會覺得全世界都在看；但實驗顯示旁人記住你失態的程度遠低於預期。大家忙著擔心自己的黑歷史，根本沒空替你做長期存檔。'
+    id: 155,
+    cardNo: "NO.155",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "你以為大家盯著你，其實沒那麼多",
+    content: "實驗心理學指出，人們因身處自身經驗中心，常誤以為周圍每個人都在盯著自己的穿著或小出糗。實際上旁人注意與記住的程度，通常遠低於當事人的主觀預期。",
+    sourceHint: "Wikipedia - Spotlight effect",
+    sourceUrl: "https://en.wikipedia.org/wiki/Spotlight_effect",
+    active: true,
+    verified: true
   },
   {
-    id: 156, cardNo: 'NO.156', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「確認偏誤」：算法不用洗腦你，你本來就會挑順耳的話看',
-    content: '人類天生更容易注意到支持既有立場的證據，對反面資訊則自動打折或懷疑動機。推薦系統只是把這套偏好放大成工業流水線，讓你每天都在跟自己的鏡像辯論。'
+    id: 156,
+    cardNo: "NO.156",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "先有立場，再找證據來證明自己",
+    content: "這是一種常見的認知偏誤：當人們先有預設觀點時，會更容易注意到支持自己的資訊，並對反面證據提高懷疑門檻或選擇性忽略，進一步強化原本的信念。",
+    sourceHint: "Wikipedia - Confirmation bias",
+    sourceUrl: "https://en.wikipedia.org/wiki/Confirmation_bias",
+    active: true,
+    verified: true
   },
   {
-    id: 157, cardNo: 'NO.157', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「錨定效應」：第一個聽到的數字，會偷偷替後面定價',
-    content: '看到原價五千、特價一千九的標籤，大腦會先被五千「定錨」，覺得自己賺翻了；即便那件東西原本只值八百。很多促銷不是算術優惠，而是先幫你調好心理尺規。'
+    id: 157,
+    cardNo: "NO.157",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "第一個聽到的數字，悄悄定下基準",
+    content: "在進行估價或決策時，人類容易過度依賴最先獲得的參考資訊（錨點），即便該數字與當前問題毫無邏輯關聯，仍會牽動最終的調整幅度與價格感受。",
+    sourceHint: "Wikipedia - Anchoring (cognitive bias)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Anchoring_(cognitive_bias)",
+    active: true,
+    verified: true
   },
   {
-    id: 158, cardNo: 'NO.158', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「峰終定律」：人們記住一段體驗，靠的是最高潮與結尾',
-    content: '整趟旅程可能塞車、下雨又丟行李，但只要最後一晚吃到神級宵夜或看到極光，整體評分就會被拉高。做產品、寫故事甚至安排約會，收尾的質感往往比平均分更決定口碑。'
+    id: 158,
+    cardNo: "NO.158",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "回憶一段體驗，多半只記高潮與結尾",
+    content: "康納曼等學者的研究顯示，人在回顧一段經驗時，往往並非平均計算每一分鐘的好壞，而是受「情緒最強烈的瞬間」與「結束時的感受」影響最深，過程總長度影響反而相對有限。",
+    sourceHint: "Wikipedia - Peak–end rule",
+    sourceUrl: "https://en.wikipedia.org/wiki/Peak%E2%80%93end_rule",
+    active: true,
+    verified: true
   },
   {
-    id: 159, cardNo: 'NO.159', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「達克效應」：剛懂一點皮毛時，最容易覺得自己無所不能',
-    content: '新手跨過最初門檻後，因為還看不見該領域真正的複雜度與盲區，自信心常會衝上高峰。反倒是資深從業者知道變數有多少，講話反而更保守、更常說「這要看情況」。'
+    id: 159,
+    cardNo: "NO.159",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "能力較低時，反而容易高估自己",
+    content: "Dunning–Kruger效應的原始研究指出，表現較弱者因缺乏判斷標準，較難察覺自身不足而傾向高估表現；不過後續統計研究也提醒，部分曲線效應與迴歸均值有關，不宜簡化解讀。",
+    sourceHint: "Wikipedia - Dunning–Kruger effect",
+    sourceUrl: "https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect",
+    active: true,
+    verified: true
   },
   {
-    id: 160, cardNo: 'NO.160', mainCategory: '現代運作與心智', subCategory: '心理與錯覺', active: true,
-    title: '「熟悉度等於喜歡」：聽起來順耳的歌，未必真的比較好聽',
-    content: '單純重複接觸某個聲音、人臉或標語，就能提高大腦的加工流暢度，並被誤判成好感。廣告與洗腦歌靠的不是藝術深度，而是硬生生把你磨到不再排斥。'
+    id: 160,
+    cardNo: "NO.160",
+    mainCategory: "現代運作與心智",
+    subCategory: "心理與錯覺",
+    title: "看多了就喜歡，哪怕它本來沒特別好",
+    content: "心理學實驗發現，人們往往僅僅因為「比較熟悉」某個圖像、旋律或符號，就更容易對它給出正面評價。不過當曝光次數過高且缺乏變化時，也可能出現審美疲勞。",
+    sourceHint: "Wikipedia - Mere-exposure effect",
+    sourceUrl: "https://en.wikipedia.org/wiki/Mere-exposure_effect",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 17. 現代運作與心智 — 法律與漏洞 (NO.161 ~ NO.170)
    * ===================================================================== */
+  
   {
-    id: 161, cardNo: 'NO.161', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「公海」不是法外之地，但管轄權會變成一場拼圖遊戲',
-    content: '超出領海範圍後，船隻原則上受船旗國法律管轄，一旦涉及跨國犯罪、無國籍船隻或模糊海域，執法與引渡就會卡在條約縫隙。很多海上灰產不是沒人管，而是管起來成本太高。'
+    id: 161,
+    cardNo: "NO.161",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "公海上的船，其實有「國籍」管著",
+    content: "超出領海的公海區域由船旗國行使主要管轄權，但涉及海盜、奴隸販運或《聯合國海洋法公約》與環保條約等情形時，其他締約國或港口國仍可能介入執法。",
+    sourceHint: "Wikipedia - Flag state",
+    sourceUrl: "https://en.wikipedia.org/wiki/Flag_state",
+    active: true,
+    verified: true
   },
   {
-    id: 162, cardNo: 'NO.162', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '著作權保護的是「表達方式」，不是「抽象點子」',
-    content: '你不能把「兩個死對頭被迫合作破案」註冊成專利不讓別人寫，但具體的人物對白、分鏡與章節文字受保護。創作者之間吵架，往往就卡在「致敬、套路與抄襲」那條模糊線。'
+    id: 162,
+    cardNo: "NO.162",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "著作權保護的是「怎麼說」，不是「想什麼」",
+    content: "在多數著作權法制中，受保護的是具體的表達形式（如文字、分鏡、程式碼），而非抽象構想、原理或通用套路；實務爭議常落在「改編、借鑑與抄襲」的界線判定。",
+    sourceHint: "Wikipedia - Idea–expression distinction",
+    sourceUrl: "https://en.wikipedia.org/wiki/Idea%E2%80%93expression_distinction",
+    active: true,
+    verified: true
   },
   {
-    id: 163, cardNo: 'NO.163', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「免責聲明」不是萬能護身符，霸王條款照樣可能被判無效',
-    content: '合約或告示牌寫上「本店概不負責」，在不少法域遇到重大過失、故意侵權或消費者保護法規時仍會踢到鐵板。寫得再大聲，也蓋不過強制性法律的底線。'
+    id: 163,
+    cardNo: "NO.163",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "牆上那張「概不負責」，未必真能免責",
+    content: "店家或網站張貼的免責條款在契約與侵權爭議中具參考作用，但若涉及故意、重大過失或消費者保護法明定不得排除的責任，法院仍可能認定條款無效或不可執行。",
+    sourceHint: "Wikipedia - Exclusion clause",
+    sourceUrl: "https://en.wikipedia.org/wiki/Exclusion_clause",
+    active: true,
+    verified: true
   },
   {
-    id: 164, cardNo: 'NO.164', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「時效制度」不是幫壞人脫罪，而是怕證據爛光',
-    content: '民事請求權與部分刑事追訴設有期限，背後考量是證人記憶退化、帳冊遺失與社會秩序穩定。法律在追求正義之外，也得承認時間會把真相磨平。'
+    id: 164,
+    cardNo: "NO.164",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "超過時效，不一定等於整件事就結束",
+    content: "時效制度規範案件須在法定期間內提起，逾時可能喪失勝訴或追訴資格；若已在期限內立案，審理與裁判仍可能延續至期滿之後，且部分法域需由當事人主張抗辯。",
+    sourceHint: "Wikipedia - Statute of limitations",
+    sourceUrl: "https://en.wikipedia.org/wiki/Statute_of_limitations",
+    active: true,
+    verified: true
   },
   {
-    id: 165, cardNo: 'NO.165', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「商標搶註」常發生在品牌還沒進軍某地市場之前',
-    content: '多數國家採註冊保護制，只要在相同類別搶先申請，原廠就算名氣再大，進場時也可能得花錢買回名字或被迫改名。出海前先查冊，比做完 Logo 再後悔便宜得多。'
+    id: 165,
+    cardNo: "NO.165",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "品牌還沒去新市場，名字可能已被搶註",
+    content: "在許多法域，商標權以註冊為核心而非僅靠知名度自動取得；品牌進入新市場前若未提前檢索與布局，可能遇到既有註冊人主張權利，需透過異議、授權或買回處理。",
+    sourceHint: "Wikipedia - Trademark",
+    sourceUrl: "https://en.wikipedia.org/wiki/Trademark",
+    active: true,
+    verified: true
   },
   {
-    id: 166, cardNo: 'NO.166', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「沉默權」在實務上常被誤解成只要不講話就沒事',
-    content: '行使緘默權確實能避免自證其罪，但偵查與舉證不會因此停擺；有時反而讓警方更傾向申請搜索票或羈押。懂法的人通常不是亂閉嘴，而是知道什麼時候該等律師到場。'
+    id: 166,
+    cardNo: "NO.166",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "行使沉默權，調查並不會因此自動停下來",
+    content: "刑事程序中的緘默權保障被告或嫌疑人免於強迫供述，但執法機關仍可依既有證據、搜索或鑑定推進調查；實務上如何應對，通常需視當地法規與辯護策略而定。",
+    sourceHint: "Wikipedia - Right to silence",
+    sourceUrl: "https://en.wikipedia.org/wiki/Right_to_silence",
+    active: true,
+    verified: true
   },
   {
-    id: 167, cardNo: 'NO.167', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「稅務居民」看的是實際居住與生活重心，不是護照顏色',
-    content: '拿某國護照不等於自動免稅，也不代表不用申報海外所得；反過來，長期住在別處也可能觸發當地稅籍。跨國遠距工作最容易踩的雷，就是以為護照能當隱形斗篷。'
+    id: 167,
+    cardNo: "NO.167",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "稅務居民看的是生活重心，不是護照顏色",
+    content: "個人是否具某地稅務居民身分，通常依居留天數、通常住所、就業或核心生活利益判定，各國標準不一；跨國工作時仍須留意雙重課稅協定與申報義務。",
+    sourceHint: "Wikipedia - 稅務居民",
+    sourceUrl: "https://zh.wikipedia.org/zh-tw/%E7%A8%8E%E5%8A%A1%E5%B1%85%E6%B0%91",
+    active: true,
+    verified: true
   },
   {
-    id: 168, cardNo: 'NO.168', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「口頭承諾」在很多情況下也算契約，只是舉證超難',
-    content: '除了法律明定必須書面的交易（如不動產移轉），日常買賣或委託在理論上可因合意成立。但沒有白紙黑字、錄音或往來紀錄時，法庭上很容易變成各說各話的羅生門。'
+    id: 168,
+    cardNo: "NO.168",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "口頭說好的契約，官司打起來卻很難證明",
+    content: "除法律明定須以書面或登記生效的交易外，當事人意思表示一致即可成立契約；然而一旦發生履約爭議，沒有書面紀錄、通訊留存或證人時，訴訟舉證風險會大幅升高。",
+    sourceHint: "Wikipedia - Oral contract",
+    sourceUrl: "https://en.wikipedia.org/wiki/Oral_contract",
+    active: true,
+    verified: true
   },
   {
-    id: 169, cardNo: 'NO.169', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「假扣押」在訴訟還沒打完前，就能先凍住對方的錢',
-    content: '怕贏了官司卻拿不到錢，原告可聲請假扣押先行保全財產，但通常得提供擔保金以防濫訴。這招在商戰裡常常比辯論詞鋒更具殺傷力。'
+    id: 169,
+    cardNo: "NO.169",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "判決還沒下來，資產卻可能先被凍結",
+    content: "民事訴訟中若擔憂勝訴後難以執行，債權人可依規定聲請假扣押或類似保全措施；法院多會審查急迫性並要求提供擔保金，以平衡防脫產與限制財產的侵害。",
+    sourceHint: "Wikipedia - Provisional remedy",
+    sourceUrl: "https://en.wikipedia.org/wiki/Provisional_measure",
+    active: true,
+    verified: true
   },
   {
-    id: 170, cardNo: 'NO.170', mainCategory: '現代運作與心智', subCategory: '法律與漏洞', active: true,
-    title: '「公共領域」不是永遠不變，作品可能因修法或版權延長延後解鎖',
-    content: '各國著作權保護年限隨歷史修法不斷拉長，導致不少原本快進公有領域的經典作品得多等好幾十年。想安心拿老故事改編，最好先確認當地最新生效日期。'
+    id: 170,
+    cardNo: "NO.170",
+    mainCategory: "現代運作與心智",
+    subCategory: "法律與漏洞",
+    title: "進入公共領域的時間，各國算法不一樣",
+    content: "作品何時進入公有領域取決於所屬法域的保護年限計算方式（如作者逝世後年數或出版年份），歷史上多次修法曾延後部分作品解鎖時間，改編前仍須逐案核對。",
+    sourceHint: "Wikipedia - Public domain",
+    sourceUrl: "https://en.wikipedia.org/wiki/Public_domain",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 18. 現代運作與心智 — 商業與品牌 (NO.171 ~ NO.180)
    * ===================================================================== */
+  
   {
-    id: 171, cardNo: 'NO.171', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '「免費」往往是最貴的定價，只是帳單改用別種方式寄出',
-    content: '網路服務不收月費時，商業模式常轉向廣告投放、注意力變現或導流高毛利付費層。當你沒付錢買產品，你花掉的時間、分心程度與行為軌跡就成了貨架上的商品。'
+    id: 171,
+    cardNo: "NO.171",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "免費服務不收費，你其實在付「注意力」",
+    content: "多數零月費平台採雙邊市場模式：一邊免費提供內容或工具吸引用戶，另一邊向廣告主出售曝光與精準投放。當產品不收費時，使用者的時間、數據與注意力往往構成商業基礎。",
+    sourceHint: "Wikipedia - Free-to-use / Two-sided market",
+    sourceUrl: "https://en.wikipedia.org/wiki/Two-sided_market",
+    active: true,
+    verified: true
   },
   {
-    id: 172, cardNo: 'NO.172', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '超市把牛奶與雞蛋放最裡面，不是為了幫你練腳力',
-    content: '高頻剛需商品放在動線深處，能強迫你穿越零食、調味罐與促銷端架，增加順手放進購物籃的機率。連貨架高度與燈光色溫，都是算過轉換率的劇本。'
+    id: 172,
+    cardNo: "NO.172",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "牛奶雞蛋放最裡面，不只是為了好補貨",
+    content: "零售空間規劃中，牛奶、雞蛋等高頻剛需商品常配置於賣場後方或兩側。除了冷鏈管線與補貨動線的工程考量外，這也能讓顧客經過更多促銷與高毛利貨架，提高順手選購機率。",
+    sourceHint: "Wikipedia - Supermarket#Layout",
+    sourceUrl: "https://en.wikipedia.org/wiki/Supermarket",
+    active: true,
+    verified: true
   },
   {
-    id: 173, cardNo: 'NO.173', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '「尾數定價」（如 99 元）不只是錯覺，還影響內部控管',
-    content: '除了讓消費者覺得便宜一截，收銀員找零時必須開抽屜、打發票，早期零售商也用它來降低店員私吞整數現鈔的空間。心理學與防弊偶爾會剛好合拍。'
+    id: 173,
+    cardNo: "NO.173",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "標價差一塊錢，感覺卻差很多",
+    content: "心理定價利用人們閱讀數字時傾向偏重最左側位數的特性，使99元感覺明顯低於100元。歷史上部分零售商也藉此迫使店員開啟收銀機找零並留下紀錄，降低私吞整數現鈔的機會。",
+    sourceHint: "Wikipedia - Psychological pricing",
+    sourceUrl: "https://en.wikipedia.org/wiki/Psychological_pricing",
+    active: true,
+    verified: true
   },
   {
-    id: 174, cardNo: 'NO.174', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '航空公司的真正利潤主力，有時不在機票而在哩程點數',
-    content: '銀行向航空公司買哩程送給刷卡客戶，這門高毛利金融合作在不少時期撐起了航司財報。你以為自己在薅羊毛刷卡換機票，其實只是參與了另一場帳面分潤。'
+    id: 174,
+    cardNo: "NO.174",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "航空公司真正賺錢的，不一定是飛機票",
+    content: "航空公司將哩程點數大量批售給合作銀行與聯名卡發卡機構，作為刷卡回饋。這項高毛利業務在票價競爭激烈或旅運低谷期，有時甚至成為支撐航司整體現金流與估值的關鍵部門。",
+    sourceHint: "Wikipedia - Frequent-flyer program",
+    sourceUrl: "https://en.wikipedia.org/wiki/Frequent-flyer_program",
+    active: true,
+    verified: true
   },
   {
-    id: 175, cardNo: 'NO.175', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '「限量聯名」常不是為了衝銷量，而是為了替主線抬價',
-    content: '話題款就算秒殺、甚至產量少到賺不到大錢，也能替品牌刷新年輕受眾與媒體曝光。等熱度外溢到基本款上，才是真正收割毛利的時刻。'
+    id: 175,
+    cardNo: "NO.175",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "限量聯名賣的不只是產品，還有話題",
+    content: "商業上的稀缺效應利用商品供給有限的訊號，強化消費者的迫切感與收藏價值。許多品牌推出低產量聯名款，目的未必在於單品銷量，而是製造話題曝光並帶動常態主線產品的定價權。",
+    sourceHint: "Wikipedia - Scarcity (social psychology)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Scarcity_(social_psychology)",
+    active: true,
+    verified: true
   },
   {
-    id: 176, cardNo: 'NO.176', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '訂閱制最怕的不是漲價，而是「忘了自己還在付錢」',
-    content: '低單價自動續扣靠惰性維繫營收，一旦用戶開始盤點帳單，最先被砍掉的往往是久沒開的 App。因此不少服務會把取消流程藏得像迷宮一樣深。'
+    id: 176,
+    cardNo: "NO.176",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "註冊超簡單，取消卻像進了迷宮",
+    content: "「暗黑模式」（Dark pattern）指刻意誘導用戶做出不利決策的介面設計，例如把註冊按鈕做得很顯眼、卻將取消續訂層層藏起（俗稱蟑螂旅館模式），藉此提高留存率與續費收入。",
+    sourceHint: "Wikipedia - Dark pattern",
+    sourceUrl: "https://en.wikipedia.org/wiki/Dark_pattern",
+    active: true,
+    verified: true
   },
   {
-    id: 177, cardNo: 'NO.177', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '「誘餌定價」放一個明顯不划算的中間選項，是為了推你買貴的',
-    content: '當方案只有便宜與超貴時，很多人會選便宜；多塞一個性價比畸形的 střed 方案做對比，最高階方案反而顯得合理。價格表本身就是一種引導設計。'
+    id: 177,
+    cardNo: "NO.177",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "多放一個「不划算」的選項，反而賣得更好",
+    content: "在行為經濟學中，若只有低價與高價兩個方案，消費者往往較為猶豫；一旦加入一個性價比明顯偏低的中間或對比選項（誘餌），原本較昂貴的方案就會顯得更划算，從而提高轉換率。",
+    sourceHint: "Wikipedia - Decoy effect",
+    sourceUrl: "https://en.wikipedia.org/wiki/Decoy_effect",
+    active: true,
+    verified: true
   },
   {
-    id: 178, cardNo: 'NO.178', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '老字號換 Logo 常被罵翻，但撐過幾個月通常沒人再提',
-    content: '品牌重塑初期會觸發既有粉絲的失落感與吐槽，但只要核心體驗沒崩壞，新視覺很快就會被習慣覆蓋。真正致命的很少是換字體，而是品質偷偷縮水。'
+    id: 178,
+    cardNo: "NO.178",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "大品牌改Logo，初期幾乎都會被罵",
+    content: "既有顧客對熟悉的視覺識別具有情感連結，因此大品牌更換Logo時常在社群引發批評（例如2010年Gap甚至在幾天內撤回新版標誌）。但若核心產品穩定，多數改版最終仍會被市場消化。",
+    sourceHint: "Wikipedia - Rebranding",
+    sourceUrl: "https://en.wikipedia.org/wiki/Rebranding",
+    active: true,
+    verified: true
   },
   {
-    id: 179, cardNo: 'NO.179', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '「自有品牌」能壓低價格，靠的是省掉中間商與廣告費',
-    content: '零售通路直接向代工廠下單，不用養明星代言也不必搶黃金時段廣告，同樣配方就能賣得更便宜。你買到的有時就是隔壁大牌同一條產線的兄弟款。'
+    id: 179,
+    cardNo: "NO.179",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "超市自有品牌便宜，關鍵不在品質差",
+    content: "零售商委託製造商生產並掛上自家標誌的商品（Private label），因無須投入高額全國性廣告與品牌授權費，且能直接掌控貨架配置，通常得以用低於全國性大牌的價格維持毛利。",
+    sourceHint: "Wikipedia - Private label",
+    sourceUrl: "https://en.wikipedia.org/wiki/Private_label",
+    active: true,
+    verified: true
   },
   {
-    id: 180, cardNo: 'NO.180', mainCategory: '現代運作與心智', subCategory: '商業與品牌', active: true,
-    title: '退貨率太低不一定代表完美，有時只是門檻太高',
-    content: '電商營運看退貨率時，若搭配免運門檻、包裝拆封限制或客服已讀不回，數據也會被扭曲。健康的商業指標得把「回購率」與「客訴原因」一起攤開看。'
+    id: 180,
+    cardNo: "NO.180",
+    mainCategory: "現代運作與心智",
+    subCategory: "商業與品牌",
+    title: "退貨率低，不一定代表大家都滿意",
+    content: "電商與實體零售分析績效時，若退貨條件嚴苛、手續費高昂或客服流程繁瑣，帳面退貨率雖會降低，卻可能伴隨負評與流失。因此退貨指標通常需搭配回購率與淨推薦值交叉解讀。",
+    sourceHint: "Wikipedia - Product return",
+    sourceUrl: "https://en.wikipedia.org/wiki/Product_return",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 19. 現代運作與心智 — 流行文化幕後 (NO.181 ~ NO.190)
    * ===================================================================== */
+  
   {
-    id: 181, cardNo: 'NO.181', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '電影裡很多腳步聲、拳腳聲與關門聲，根本不是現場錄的',
-    content: '擬音師（Foley artist）會在錄音室拿芹菜折斷模擬骨折、用玉米粉袋捏出雪地腳步。現場收音常被冷氣、交通與服裝摩擦毀掉，後製才是聲音戲劇張力的主場。'
+    id: 181,
+    cardNo: "NO.181",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "電影裡的腳步聲，多半是棚內重新踩出來的",
+    content: "擬音（Foley）在後期製作中透過鞋底踩踏不同材質地板、布料摩擦等手法配合畫面錄音，可補齊現場收音不足並形塑空間感，分為腳步、動作與特定音效三類。",
+    sourceHint: "Wikipedia - Foley (sound design)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Foley_(sound_design)",
+    active: true,
+    verified: true
   },
   {
-    id: 182, cardNo: 'NO.182', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '遊戲裡的「隱形空氣牆」與「假門」，其實是算力與動線妥協',
-    content: '開放世界看似處處可去，但每多一扇能開的門、多一個可互動 NPC，都意味著美術、劇情與 Bug 測試成本倍增。優秀的關卡設計會用景觀引導你自然轉彎，而不是硬塞提示。'
+    id: 182,
+    cardNo: "NO.182",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "遊戲世界的盡頭，不一定真的有牆",
+    content: "關卡設計者會在懸崖邊或世界盡頭設置隱形牆，避免玩家跌落或闖入未完成區域；大型開放世界有時改以地形或高致死威脅等替代方案限制移動。",
+    sourceHint: "Wikipedia - Invisible wall",
+    sourceUrl: "https://en.wikipedia.org/wiki/Invisible_wall",
+    active: true,
+    verified: true
   },
   {
-    id: 183, cardNo: 'NO.183', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '漫畫與動畫裡的「速度線」與「定格」，早期是為了省張數',
-    content: '手繪時代每一格都是錢與工時，透過鏡頭晃動、分鏡切碎或角色剪影，既能省下大量補間動畫，又能把打鬥節奏拉得更緊湊。限制常常逼出最強美學。'
+    id: 183,
+    cardNo: "NO.183",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "好萊塢幾百部電影，共用同一聲慘叫",
+    content: "這個著名的音效素材最早錄於1951年電影《遠鼓》，後來被音效師Ben Burtt在《星際大戰》中重新啟用，從此演變成音效界的內部彩蛋，出現在數百部電影與電玩之中。",
+    sourceHint: "Wikipedia - Wilhelm scream",
+    sourceUrl: "https://en.wikipedia.org/wiki/Wilhelm_scream",
+    active: true,
+    verified: true
   },
   {
-    id: 184, cardNo: 'NO.184', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '流行歌副歌反覆出現，不只是為了好記，也牽涉串流結算',
-    content: '現代聽眾前幾秒沒被鉤住就會切歌，編曲因此更早進主歌與副歌；同時部分平台播放計算與版權分潤規則，也讓歌曲長度與結構出現微妙演變。'
+    id: 184,
+    cardNo: "NO.184",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "串流播一次歌，其實牽動兩套版稅系統",
+    content: "數位串流同時涉及詞曲著作權與錄音著作權，兩者分別由出版／詞曲集管與唱片或版權方透過ISRC、ISWC等識別碼對應結算，入帳時間也常不同步。",
+    sourceHint: "SNVRKOTICS Wiki - Music royalties",
+    sourceUrl: "https://wiki.snvrkotics.com/music-royalties",
+    active: true,
+    verified: true
   },
   {
-    id: 185, cardNo: 'NO.185', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '恐怖片裡的「安靜」比尖叫更嚇人，因為大腦會自己補怪',
-    content: '連續高分貝音效會讓聽覺疲勞，反而在極低噪或突然抽掉環境音時，觀眾的神經會緊繃到極點。跳嚇只是廉價煙火，留白才是後勁來源。'
+    id: 185,
+    cardNo: "NO.185",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "動畫每秒不一定畫滿24張，常為了省工",
+    content: "電影每秒通常播放24格，傳統手繪動畫若每格都重畫（一拍一）成本極高；因此多數TV動畫會採「一拍二」或「一拍三」（每張圖停兩到三格），既節省工時也能營造獨特的節奏張力。",
+    sourceHint: "Wikipedia - Limited animation",
+    sourceUrl: "https://en.wikipedia.org/wiki/Limited_animation",
+    active: true,
+    verified: true
   },
   {
-    id: 186, cardNo: 'NO.186', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '小說改編影視時刪掉配角，很多時候不是不喜歡他',
-    content: '文字能用三行心理描寫交代動機，銀幕卻得花好幾分鐘拍出戲份與支線。為了守住主線節奏與預算，編劇常得忍痛把書裡很討喜的角色整個人縫合掉。'
+    id: 186,
+    cardNo: "NO.186",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "電視喜劇裡的笑聲，早期是機器後製加進去的",
+    content: "1950年代美國電視工程師Charley Douglass開發了名為「Laff Box」的機械裝置，讓製作人在後製階段自由混入不同強度的笑聲與掌聲，用來填補重錄或單機拍攝時的冷場。",
+    sourceHint: "Wikipedia - Laugh track",
+    sourceUrl: "https://en.wikipedia.org/wiki/Laugh_track",
+    active: true,
+    verified: true
   },
   {
-    id: 187, cardNo: 'NO.187', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '片尾彩蛋最初不只是驚喜，也常拿來留住觀眾看字幕',
-    content: '早期戲院燈一亮大家就走光，工作人員名單沒人看；放一段短笑話或續集線索後，觀眾願意多坐幾分鐘，也順便替發行方製造社群討論素材。'
+    id: 187,
+    cardNo: "NO.187",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "銀幕上的聲音，通常由上百條音軌疊出來",
+    content: "影視音訊後期常將擬音、音效、對白與配樂拆成數十甚至上百條音軌同步對位，既能掩蓋拍攝現場雜音，也能讓觀眾判斷場景大小與距離。",
+    sourceHint: "Wikipedia - Foley (sound design)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Foley_(sound_design)",
+    active: true,
+    verified: true
   },
   {
-    id: 188, cardNo: 'NO.188', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '「罐頭笑聲」在電視史上曾是救命丹，後來變成尷尬代名詞',
-    content: '1950 年代錄音技術與現場觀眾控場有限，笑聲軌被用來替冷場笑話撐場。隨著喜劇敘事轉向寫實與冷幽默，硬塞笑聲反而會破壞節奏。'
+    id: 188,
+    cardNo: "NO.188",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "大片畫面常偏藍橘，並非偶然審美",
+    content: "許多商業大片偏好將背景或陰影調成青藍色，並讓人物膚色與爆炸火光維持在橘黃色調。這利用了色環上互補色的視覺對比，能在不搶戲的前提下讓主體從背景中跳脫出來。",
+    sourceHint: "Wikipedia - Color grading",
+    sourceUrl: "https://en.wikipedia.org/wiki/Color_grading",
+    active: true,
+    verified: true
   },
   {
-    id: 189, cardNo: 'NO.189', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '博物館與片場的「仿古做舊」，靠的常是咖啡渣、茶漬與砂紙',
-    content: '全新道具在鏡頭前會假得發亮，道具組得用各種物理與化學手段做舊、磨邊與染塵。有時候拍完戲，連演員自己的戲服都得先洗到褪色才上鏡。'
+    id: 189,
+    cardNo: "NO.189",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "電影裡被砸的玻璃，多半不是真玻璃",
+    content: "為了避免特技演員被尖銳碎片割傷，早期片場常使用蔗糖、玉米糖漿與水熬製冷卻成透明脆硬的「糖玻璃」（sugar glass）；現代則多改用更輕且不易融化的特殊合成樹脂製作。",
+    sourceHint: "Wikipedia - Sugar glass",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sugar_glass",
+    active: true,
+    verified: true
   },
   {
-    id: 190, cardNo: 'NO.190', mainCategory: '現代運作與心智', subCategory: '流行文化幕後', active: true,
-    title: '桌遊規則書寫得越厚，往往代表前期沒砍掉多餘機制',
-    content: '真正耐玩的規則通常核心循環清楚、例外極少，把複雜度藏在互動與選擇裡。新手第一頁就看到三頁詞彙表時，大多數人還沒開局就先想收盒了。'
+    id: 190,
+    cardNo: "NO.190",
+    mainCategory: "現代運作與心智",
+    subCategory: "流行文化幕後",
+    title: "好萊塢電話號碼常以555開頭，是故意的",
+    content: "北美電信系統將555-0100至555-0199保留作為虛構作品專用號碼段。這樣既能維持對白與畫面的真實感，也能防止熱心觀眾照著螢幕撥號打進一般住戶或商家。",
+    sourceHint: "Wikipedia - 555 (telephone number)",
+    sourceUrl: "https://en.wikipedia.org/wiki/555_(telephone_number)",
+    active: true,
+    verified: true
   },
 
   /* =====================================================================
    * 20. 現代運作與心智 — 科技與網路 (NO.191 ~ NO.200)
    * ===================================================================== */
+  
   {
-    id: 191, cardNo: 'NO.191', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: '「雲端」其實不是飄在天上，而是海底電纜與機房叢林',
-    content: '你滑手機看到的雲端備份，背後是跨洋光纖、冷卻水塔與柴油發電機。鯊魚偶爾咬電纜、挖斷光纖的怪施工，都能讓整座城市的網路瞬間降速。'
+    id: 191,
+    cardNo: "NO.191",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "跨洲上網，多半靠海底一條條光纖",
+    content: "所謂「雲端」背後仍是實體基礎設施，超過九成以上的國際數據傳輸仰賴鋪設於海底的通訊光纖電纜。電纜常因漁船拖網、船錨勾斷，甚至曾發生鯊魚咬損事件而需要海纜船出海修復。",
+    sourceHint: "Wikipedia - Submarine communications cable",
+    sourceUrl: "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+    active: true,
+    verified: true
   },
   {
-    id: 192, cardNo: 'NO.192', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: 'HTTP 狀態碼「418 我是茶壺」，是 1998 年的愚人節彩蛋',
-    content: '工程師在超文字咖啡壺控制協定 RFC 裡寫下這個玩笑代碼，意指伺服器拒絕用茶壺沖咖啡。沒想到後來被許多框架保留下來，成了開發者圈最長壽的冷笑話。'
+    id: 192,
+    cardNo: "NO.192",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "HTTP有個狀態碼，專門說「我是茶壺」",
+    content: "1998年4月1日發布的RFC 2324定義了玩笑性質的「超文字咖啡壺控制協定」（HTCPCP），其中418狀態碼表示「茶壺無法用來沖泡咖啡」。雖然並非正式商業標準，卻被許多開發框架保留至今作為彩蛋。",
+    sourceHint: "Wikipedia - Hyper Text Coffee Pot Control Protocol",
+    sourceUrl: "https://en.wikipedia.org/wiki/Hyper_Text_Coffee_Pot_Control_Protocol",
+    active: true,
+    verified: true
   },
   {
-    id: 193, cardNo: 'NO.193', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: '「無痕模式」不會讓你變成網路幽靈，只是少留本機痕跡',
-    content: '關掉無痕視窗後，瀏覽器通常不記歷史與部分 Cookie，但你的網路供應商、公司網管、網站伺服器與帳號登入紀錄依然看得到。別拿它當防彈衣。'
+    id: 193,
+    cardNo: "NO.193",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "無痕模式只清本機，外面的人仍看得到",
+    content: "無痕視窗（Private browsing）的作用是在關閉後不將瀏覽紀錄、表單與部分Cookie留在裝置上；但你的網路服務供應商（ISP）、公司網管以及造訪的目標網站，依然能透過IP位址或登入狀態追蹤連線。",
+    sourceHint: "Wikipedia - Private browsing",
+    sourceUrl: "https://en.wikipedia.org/wiki/Private_browsing",
+    active: true,
+    verified: true
   },
   {
-    id: 194, cardNo: 'NO.194', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: '早期網頁設計流行「能跑就別動」，很多祖傳 Bug 一留就是十年',
-    content: '只要沒炸掉核心流程或資安紅線，團隊往往優先排新功能，舊模組能撐就撐。這也是為什麼很多系統的錯誤訊息，到今天還留著當年實習生寫的語氣。'
+    id: 194,
+    cardNo: "NO.194",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "「Bug」這個詞，真的曾因一隻飛蛾而留名",
+    content: "雖然工程界早在19世紀就用「bug」形容機械故障，但1947年哈佛大學馬克二號電腦團隊確實從繼電器中抓出一隻死掉的飛蛾，並將牠貼進工作日誌寫下「第一個找到真臭蟲的案例」，讓這個詞廣為流傳。",
+    sourceHint: "Wikipedia - Bug (engineering)#History",
+    sourceUrl: "https://en.wikipedia.org/wiki/Bug_(engineering)",
+    active: true,
+    verified: true
   },
   {
-    id: 195, cardNo: 'NO.195', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: 'QR Code 角落那三個方塊，是讓相機不管歪斜都能秒認的定位點',
-    content: '加上 Reed-Solomon 糾錯碼後，就算條碼被刮花、遮掉一小塊甚至印在弧面上，掃描器仍能算回原本資料。這也是為什麼餐廳桌貼被油漬抹到還能掃出菜單。'
+    id: 195,
+    cardNo: "NO.195",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "QR Code破了三成，有時還是掃得出來",
+    content: "日本Denso Wave公司於1994年為追蹤汽車零件而發明QR Code。透過裡德－所羅門（Reed-Solomon）糾錯演算法，最高容錯等級下即使條碼表面有高達30%的面積受損或被遮擋，掃描器仍有機會還原資料。",
+    sourceHint: "Wikipedia - QR code#Error_correction",
+    sourceUrl: "https://en.wikipedia.org/wiki/QR_code",
+    active: true,
+    verified: true
   },
   {
-    id: 196, cardNo: 'NO.196', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: '「密碼長度」通常比偶爾換一次複雜符號更抗破解',
-    content: '把 `P@ss1` 改成 `P@ss2` 幾乎沒增加安全性，反而逼人寫在便利貼上；一串夠長、好記且不跨站重用的短句，搭配密碼管理器與雙重驗證才比較實在。'
+    id: 196,
+    cardNo: "NO.196",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "密碼夠長，往往比定期強制更換更重要",
+    content: "美國國家標準暨技術研究院（NIST）近年修訂的數位身分指引建議，取消無故強制用戶定期改密碼（因容易導致只改尾數或寫在紙條上），轉而強調使用更長的通行短句（Passphrase）與雙重驗證。",
+    sourceHint: "Wikipedia - NIST Special Publication 800-63B",
+    sourceUrl: "https://en.wikipedia.org/wiki/NIST_Special_Publication_800-63B",
+    active: true,
+    verified: true
   },
   {
-    id: 197, cardNo: 'NO.197', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: '時間戳記若沒統一時區，跨國排程最容易在半夜集體出包',
-    content: '夏令時間切換、閏秒與本地時區混用，會讓原本準時的任務突然提早或延後一小時。後端存 UTC、前端再轉成使用者時區，是少掉一半凌晨救火的鐵律。'
+    id: 197,
+    cardNo: "NO.197",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "電腦時間，多半從1970年1月1日開始算",
+    content: "多數作業系統與資料庫內部以「Unix時間戳記」記錄時間，也就是自協調世界時（UTC）1970年1月1日00:00:00起經過的秒數。這也讓舊型32位元系統將在2038年面臨數值溢位的「2038年問題」。",
+    sourceHint: "Wikipedia - Unix time",
+    sourceUrl: "https://en.wikipedia.org/wiki/Unix_time",
+    active: true,
+    verified: true
   },
   {
-    id: 198, cardNo: 'NO.198', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: '「離線可用」的 PWA 很香，但快取更新策略寫錯會變釘子戶',
-    content: 'Service Worker 把舊版頁面鎖死後，使用者可能連續好幾天都看不到新內容。版本號管理、清除舊快取與明確的更新提示，決定了離線體驗是貼心還是抓狂。'
+    id: 198,
+    cardNo: "NO.198",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "網頁Cookie的名字，可能來自「魔法餅乾」",
+    content: "瀏覽器用來記住登入狀態與偏好的HTTP Cookie，是由網景工程師Lou Montulli在1994年設計。該名稱一般認為源自電腦科學早期的「magic cookie」術語，指程式間傳遞而不拆解的一小包識別資料。",
+    sourceHint: "Wikipedia - HTTP cookie#History",
+    sourceUrl: "https://en.wikipedia.org/wiki/HTTP_cookie",
+    active: true,
+    verified: true
   },
   {
-    id: 199, cardNo: 'NO.199', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: 'AI 看起來很懂你，很多時候只是把機率算得像真誠',
-    content: '語言模型擅長根據上下文拼出流暢且合乎期待的語句，但流暢度不等於事實查核。越是牽涉法規、醫療、數據或金錢的場景，越得把驗證權留在自己手上。'
+    id: 199,
+    cardNo: "NO.199",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "史上第一個網路攝影機，只是為了看咖啡壺",
+    content: "1991年劍橋大學電腦實驗室的研究人員厭倦了每次走下樓才發現咖啡壺空了，於是架設相機定時拍攝並透過內部網路傳回畫面。這個「特洛伊室咖啡壺」後來在1993年接上全球資訊網，成為歷史上第一個網路攝影機。",
+    sourceHint: "Wikipedia - Trojan Room coffee pot",
+    sourceUrl: "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
+    active: true,
+    verified: true
   },
   {
-    id: 200, cardNo: 'NO.200', mainCategory: '現代運作與心智', subCategory: '科技與網路', active: true,
-    title: '網路上最難備份的不是檔案，而是「當時那群人的語境」',
-    content: '連結會失效、論壇會關站、圖片會變裂圖，就算把文字全抓下來，少了當年的梗與脈絡也常變得乾巴巴。留得住的往往不是全部，而是你願意親手整理的那一小撮。'
+    id: 200,
+    cardNo: "NO.200",
+    mainCategory: "現代運作與心智",
+    subCategory: "科技與網路",
+    title: "第一個.com網域，既不是微軟也不是蘋果",
+    content: "1985年3月15日，位於麻薩諸塞州的電腦系統公司Symbolics註冊了`symbolics.com`，成為全球第一個正式登記的`.com`網域名稱，比微軟、蘋果與HP都還要早。",
+    sourceHint: "Wikipedia - Symbolics#Internet_history",
+    sourceUrl: "https://en.wikipedia.org/wiki/Symbolics",
+    active: true,
+    verified: true
   }
-  /* =====================================================================
-   * 以下 15 個分類預留位置（NO.051 ~ NO.200），可分批補齊：
-   * ---------------------------------------------------------------------
-   * 6. 自然與身體 — 演化與滅絕 (NO.051 ~ NO.060)
-   * 7. 自然與身體 — 植物與真菌 (NO.061 ~ NO.070)
-   * 8. 自然與身體 — 人體冷知識 (NO.071 ~ NO.080)
-   * 9. 空間與物質 — 地理與邊界 (NO.081 ~ NO.090)
-   * 10. 空間與物質 — 建築與基建 (NO.091 ~ NO.100)
-   * 11. 空間與物質 — 物理與天文 (NO.101 ~ NO.110)
-   * 12. 空間與物質 — 物質與化學 (NO.111 ~ NO.120)
-   * 13. 文化、語言與飲食 — 語言與文字 (NO.121 ~ NO.130)
-   * 14. 文化、語言與飲食 — 神話與禁忌 (NO.131 ~ NO.140)
-   * 15. 文化、語言與飲食 — 飲食暗面 (NO.141 ~ NO.150)
-   * 16. 現代運作與心智 — 心理與錯覺 (NO.151 ~ NO.160)
-   * 17. 現代運作與心智 — 法律與漏洞 (NO.161 ~ NO.170)
-   * 18. 現代運作與心智 — 商業與品牌 (NO.171 ~ NO.180)
-   * 19. 現代運作與心智 — 流行文化幕後 (NO.181 ~ NO.190)
-   * 20. 現代運作與心智 — 科技與網路 (NO.191 ~ NO.200)
-   * ===================================================================== */
 ];
