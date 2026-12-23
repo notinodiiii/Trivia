@@ -39,7 +39,7 @@ const TRIVIA_CARDS = [
   /* =====================================================================
    * 1. 歷史與社會 — 制度與權力 (NO.001 ~ NO.010)
    * ===================================================================== */
-  [
+  
   {
     id: 1,
     cardNo: "NO.001",
@@ -2527,7 +2527,7 @@ const TRIVIA_CARDS = [
     mainCategory: "現代運作與心智",
     subCategory: "科技與網路",
     title: "第一個.com網域，既不是微軟也不是蘋果",
-    content: "1985年3月15日，位於麻薩諸塞州的電腦系統公司Symbolics註冊了`symbolics.com`，成為全球第一個正式登記的`.com`網域名稱，比微軟、蘋果與HP都還要早。",
+    content: "1985年3月15日，位於麻薩諸塞州的電腦系統公司Symbolics註冊了symbolics.com，成為全球第一個正式登記的.com網域名稱，比微軟、蘋果與HP都還要早。",
     sourceHint: "Wikipedia - Symbolics#Internet_history",
     sourceUrl: "https://en.wikipedia.org/wiki/Symbolics",
     active: true,
