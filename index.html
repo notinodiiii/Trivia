@@ -287,10 +287,7 @@
       pointer-events: none;
     }
 
-    .grid-card.drawn::before {
-      display: none;
-    }
-
+    .grid-card.drawn::before,
     .grid-card.drawn .card-back-emblem {
       display: none;
     }
@@ -309,7 +306,6 @@
       opacity: 0.88;
     }
 
-    /* 洗牌動畫 */
     .grid-card.shuffling {
       animation: shuffleCard 0.65s ease-in-out;
     }
@@ -321,7 +317,7 @@
       100% { transform: translate(0, 0) scale(1) rotate(var(--tilt, 0deg)); opacity: 1; }
     }
 
-    /* 3D 翻牌 / 詳情浮層 */
+    /* 3D 翻牌 / 圖鑑詳情浮層 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -345,7 +341,7 @@
 
     .flip-scene {
       width: min(320px, 88vw);
-      height: 408px;
+      height: 416px;
       perspective: 1200px;
     }
 
@@ -424,7 +420,7 @@
       background: var(--surface-alt);
       padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .card-no {
@@ -437,7 +433,7 @@
 
     .card-title {
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 19.5px;
       font-weight: 700;
       line-height: 1.38;
       color: var(--text-main);
@@ -523,7 +519,6 @@
       border: none;
     }
 
-    /* 選擇後過渡按鈕列 */
     .post-action-bar {
       display: none;
       margin-top: 18px;
@@ -567,7 +562,119 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--text-muted);
-      padding: 2px 2px 0;
+      padding: 2px 2px 6px;
+    }
+
+    /* 可收合：我的口味統計 */
+    .taste-stats-box {
+      background: #FFFDF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .taste-stats-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .taste-stats-toggle span.arrow {
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .taste-stats-box.open .taste-stats-toggle span.arrow {
+      transform: rotate(180deg);
+    }
+
+    .taste-stats-body {
+      display: none;
+      padding: 0 12px 12px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .taste-stats-box.open .taste-stats-body {
+      display: block;
+    }
+
+    .taste-row {
+      margin-top: 9px;
+    }
+
+    .taste-row-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .taste-row-counts {
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+
+    .taste-bar-track {
+      height: 6px;
+      background: #ECE6DF;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .taste-bar-save {
+      background: var(--primary);
+      height: 100%;
+    }
+
+    .taste-bar-skip {
+      background: #B9B0A6;
+      height: 100%;
+    }
+
+    /* 橫向滑動分類篩選列 */
+    .filter-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border-soft);
+      background: #FFFDF9;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FAF7F2;
     }
 
     .sub-tabs {
@@ -575,7 +682,7 @@
       background: var(--surface-alt);
       border-radius: 10px;
       padding: 3px;
-      margin: 6px 0 12px;
+      margin: 0 0 12px;
     }
 
     .sub-tab-btn {
@@ -598,7 +705,7 @@
       box-shadow: 0 2px 6px rgba(44, 37, 34, 0.08);
     }
 
-    /* 已收藏：集卡冊網格（手機直向 2 欄） */
+    /* 集卡冊網格（NO.001 ~ NO.200） */
     .album-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -611,13 +718,13 @@
       border: 1.5px solid var(--border-soft);
       border-radius: 12px;
       padding: 11px 11px 10px;
-      min-height: 124px;
+      min-height: 122px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 2px 8px rgba(44, 37, 34, 0.04);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .album-slot:active {
@@ -625,11 +732,12 @@
     }
 
     .album-slot.locked {
-      background: rgba(243, 230, 227, 0.45);
+      background: rgba(243, 230, 227, 0.42);
       border-style: dashed;
-      border-color: rgba(120, 113, 106, 0.35);
+      border-color: rgba(120, 113, 106, 0.3);
       cursor: default;
       box-shadow: none;
+      min-height: 88px;
     }
 
     .album-slot.locked:active {
@@ -646,7 +754,7 @@
 
     .album-no {
       font-family: var(--font-serif);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--primary);
       letter-spacing: 0.04em;
@@ -657,17 +765,20 @@
     }
 
     .album-cat {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
       background: var(--surface-alt);
       padding: 1.5px 6px;
       border-radius: 999px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 90px;
     }
 
     .album-title {
       font-family: var(--font-serif);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.38;
       color: var(--text-main);
@@ -680,11 +791,11 @@
 
     .album-locked-label {
       font-family: var(--font-serif);
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--text-muted);
       text-align: center;
       margin: auto 0;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
     }
 
     .album-foot {
@@ -748,7 +859,7 @@
 
     .col-card-title {
       font-family: var(--font-serif);
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       margin: 0 0 5px;
       color: var(--text-main);
@@ -787,8 +898,8 @@
     .empty-state {
       text-align: center;
       color: var(--text-muted);
-      font-size: 14px;
-      padding: 40px 20px;
+      font-size: 13.5px;
+      padding: 36px 20px;
       line-height: 1.6;
     }
 
@@ -886,11 +997,10 @@
       </section>
       <div class="counter-ledge"></div>
 
-      <!-- 牌桌舞台 -->
       <section class="stage-area">
         <div class="idle-panel" id="idlePanel">
           <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text-main);">慢半拍 · 每日五張</div>
-          <p>洗好十張，慢慢揀。<br>睇完覺得啱口味就收藏，唔啱就丟去無興趣交換區。</p>
+          <p>洗好十張，慢慢揀。<br>已上線 <span id="activeCardTotal">50</span> 張，目標收齊 200 張。</p>
           <button class="btn-primary" id="btnStartShuffle">開始洗牌</button>
         </div>
 
@@ -907,13 +1017,28 @@
     <!-- 分頁 2：我的圖鑑 -->
     <main id="viewCollection" class="view-section">
       <div class="collection-header-meta">
-        <span id="albumProgressText">集卡進度：0 / 15</span>
+        <span id="albumProgressText">集卡進度：0 / 200</span>
         <span id="tradeCountText">交換籌碼：0</span>
       </div>
+
+      <!-- 可收合：我的口味統計 -->
+      <section class="taste-stats-box" id="tasteStatsBox">
+        <button class="taste-stats-toggle" id="tasteStatsToggle" type="button">
+          <span>我的口味統計</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="taste-stats-body" id="tasteStatsBody"></div>
+      </section>
+
+      <!-- 橫向滑動分類篩選列 -->
+      <div class="filter-scroll" id="categoryFilterBar"></div>
+
+      <!-- 子分頁：已收藏 / 無興趣 -->
       <div class="sub-tabs">
         <button class="sub-tab-btn active" id="tabSavedBtn">已收藏</button>
         <button class="sub-tab-btn" id="tabTradeBtn">無興趣</button>
       </div>
+
       <div id="collectionContainer"></div>
     </main>
 
@@ -952,7 +1077,7 @@
         </div>
         <div class="flip-face flip-front">
           <div class="card-tag-row">
-            <span class="card-tag" id="modalTag">冷門科學</span>
+            <span class="card-tag" id="modalTag">制度與權力</span>
             <span class="card-no" id="modalNo">NO.001</span>
           </div>
           <h2 class="card-title" id="modalTitle">標題</h2>
@@ -978,28 +1103,12 @@
     </div>
   </div>
 
+  <!-- 獨立資料檔 -->
+  <script src="cards.js"></script>
   <script>
-    /*************************************************************************
-     * 1. 初始示範資料（15 條繁體中文反常識冷知識）
-     * 【Supabase 擴充預留接口】欄位需包含 { id, no, category, title, content }
-     *************************************************************************/
-    const INITIAL_CARDS = [
-      { id: 'c01', no: 'NO.001', category: '冷門科學', title: '香蕉其實帶有一點點天然輻射', content: '香蕉富含鉀，而天然鉀裡面含有極微量的放射性同位素「鉀-40」。物理學界甚至真的有個非正式單位叫「香蕉等效劑量」（BED）。不過別急著丟掉早餐——你要一次過生吞一千萬條香蕉，才可能會達到危險的輻射劑量，在此之前你的胃應該先投降了。' },
-      { id: 'c02', no: 'NO.002', category: '歷史暗面', title: '牛津大學比阿茲特克帝國還老', content: '牛津大學早在 1096 年就已經有教學紀錄，到了 1249 年正式成立了多間學院；而中美洲著名的阿茲特克帝國，直到 1428 年才透過三城同盟真正建立起來。換句話說，當阿茲特克人還在建造神廟時，牛津的學生已經抱怨食堂難吃三百多年了。' },
-      { id: 'c03', no: 'NO.003', category: '自然奇聞', title: '鯊魚在地球上的歷史比樹木更早', content: '地球最早的鯊魚出現在約 4.5 億年前的奧陶紀，而第一批真正意義上的樹木要到約 3.5 億年前才登場。這代表鯊魚在海洋裡漫無目的地游了快一億年，這世上都還沒有一片像樣的森林。牠們甚至比北極星還要古老。' },
-      { id: 'c04', no: 'NO.004', category: '奇人奇事', title: '澳洲曾經真的對「鴯鶓」宣戰，而且打輸了', content: '1932 年，澳洲政府為了幫退伍軍人解決農田被兩萬隻鴯鶓踩毀的問題，派了帶著兩挺路易斯機槍的士兵去清場。結果鴯鶓跑得太快又會分散隊形，軍方打完快一萬發子彈只擊斃幾百隻，最後灰頭土臉撤軍，史稱「鴯鶓戰爭」。' },
-      { id: 'c05', no: 'NO.005', category: '冷門科學', title: '蜂蜜幾乎永遠不會壞', content: '考古學家曾經在古埃及法老的墓穴裡挖出超過三千年的蜂蜜，經檢測後發現依然可以食用。因為蜂蜜含水量極低、酸度高，再加上蜜蜂分泌的葡萄糖氧化酶會產生微量雙氧水，細菌根本無法生存。過期的通常只有你對它結晶的誤解。' },
-      { id: 'c06', no: 'NO.006', category: '文字語言', title: '英文單字裡，字母「E」出現得最多，但「Q」卻很少單獨出現', content: '在英文裡，幾乎所有含有 Q 的常用詞後面都緊跟著 U，像是 queen、quiet、question。有趣的是，英文最長且完全不包含「E」的小說《Gadsby》足足有五萬多個字，作者寫完整本書，大概是跟鍵盤上的 E 鍵有什麼私人恩怨。' },
-      { id: 'c07', no: 'NO.007', category: '自然奇聞', title: '水獺睡覺時會牽手，避免被水流沖散', content: '海獺平時喜歡仰泳睡覺，為了防止睡著後各自漂向不同方向，牠們會互相牽起同伴的小手，有時甚至還會用海藻把自己纏成一團「固定住」。這聽起來很浪漫，但對牠們來說，純粹是一種非常實用的防失聯機制。' },
-      { id: 'c08', no: 'NO.008', category: '歷史暗面', title: '古羅馬人曾經用尿液來漱口美白牙齒', content: '古代羅馬人發現人的尿液在放置一段時間後會分解出氨（阿摩尼亞），具備不錯的去污與漂白效果。當時甚至有人專門進口葡萄牙的尿液，認為品質較佳。下次嫌薄荷牙膏太辣的時候，可以試著感謝一下現代化學工業。' },
-      { id: 'c09', no: 'NO.009', category: '冷門科學', title: '金星的一天，比金星的一年還要長', content: '金星繞太陽公轉一圈只需要 225 個地球日，但它自轉一圈卻要花上 243 個地球日，而且方向還跟大多數行星相反（太陽從西邊升起）。如果在金星上過生日，你還沒等到明天，今年的蛋糕已經可以再切一塊了。' },
-      { id: 'c10', no: 'NO.010', category: '奇人奇事', title: '美國曾經發行過面額「十萬美元」的紙鈔', content: '1934 年美國曾印製過面額高達 100,000 美元的紙鈔，上面印的是威爾遜總統。但一般市民一輩子都不可能拿到，因為它只被用來在聯邦儲備銀行之間進行大額帳務結算，私下持有反而屬於違法行為。' },
-      { id: 'c11', no: 'NO.011', category: '自然奇聞', title: '章魚有三顆心臟，而且血液是藍色的', content: '章魚有兩顆心臟負責把血液送到鰓，另一顆負責供應全身。更奇妙的是，當牠們高速游泳時，負責全身的那顆心臟會暫時停止跳動，所以章魚其實不太喜歡長距離游泳，寧願用爬的。這點跟週末不想出門的人類挺像的。' },
-      { id: 'c12', no: 'NO.012', category: '生活冷知識', title: '條碼掃描器其實是在掃描「白色」的部分', content: '大多數人以為條碼掃描器讀的是那些粗細不一的黑線，但事實剛好相反：掃描器發出紅光後，黑色線條吸收光線，白色間隙則把光線反射回感應器。真正把資料傳給電腦的，反而是你平常忽略的空白處。' },
-      { id: 'c13', no: 'NO.013', category: '歷史暗面', title: '法國最後一次執行斷頭台死刑，是在《星際大戰》上映那年', content: '1977 年 9 月，法國在馬賽執行了最後一次斷頭台死刑。而就在同一年，《星際大戰》第四部曲已經在美國戲院大賣。很多我們以為屬於中世紀或遠古的東西，其實距離現代比想像中近得多。' },
-      { id: 'c14', no: 'NO.014', category: '冷門科學', title: '人體裡有大約一半的「細胞」，其實不是人類的', content: '早年常說細菌細胞是人體細胞的十倍，近年的精確研究修正為約 1：1 到 1.3：1。也就是說，你身體裡有超過一半的微觀居民其實是細菌、真菌和病毒，而且大部份都在幫忙消化與維持免疫。嚴格來說，你只算是一座走路的公寓大樓。' },
-      { id: 'c15', no: 'NO.015', category: '生活冷知識', title: '在太空裡，太空人沒辦法正常「流淚」', content: '在微重力環境下，眼淚不會因為地心引力順著臉頰滑落，而是會越聚越大顆，變成一團水球直接黏在眼球周圍。直到你用力甩頭或拿毛巾擦掉為止，視覺效果相當模糊，所以連哭都得講究技巧。' }
-    ];
+    const TOTAL_SLOTS = 200;
+    const DAILY_LIMIT = 5;
+    const STORAGE_KEY = 'slow_sloth_trivia_v2';
 
     const BOSS_LINES = {
       enter: '今日又嚟聽冷知識呀？',
@@ -1016,13 +1125,20 @@
       soldOut: '哇，我呢度啲貨都被你搬空晒啦～留返聽日或者等新貨到啦！'
     };
 
-    const DAILY_LIMIT = 5;
-    const STORAGE_KEY = 'slow_sloth_trivia_v1';
+    const ACTIVE_CARDS = (typeof TRIVIA_CARDS !== 'undefined' ? TRIVIA_CARDS : []).filter(c => c.active !== false);
+    const CATEGORIES = typeof TRIVIA_CATEGORIES !== 'undefined' ? TRIVIA_CATEGORIES : [];
 
-    function formatCardNo(card) {
-      if (card.no) return card.no;
-      const num = parseInt(String(card.id).replace(/\D/g, ''), 10) || 0;
+    function padNo(num) {
       return `NO.${String(num).padStart(3, '0')}`;
+    }
+
+    function getCategoryBySlot(num) {
+      const idx = Math.floor((num - 1) / 10);
+      return CATEGORIES[idx] || { mainCategory: '', subCategory: '未上線' };
+    }
+
+    function findCardById(id) {
+      return ACTIVE_CARDS.find(c => String(c.id) === String(id));
     }
 
     function getTodayStr() {
@@ -1034,9 +1150,9 @@
       const fallback = {
         todayDate: getTodayStr(),
         drawnTodayCount: 0,
-        savedCards: [],   // [{ id, count }] (count 最大 2)
+        savedCards: [],   // [{ id, count }]
         tradePile: [],    // [{ id, reason: 'duplicate' | 'dislike' }]
-        excludedIds: [],  // 永久移出個人抽卡池
+        excludedIds: [],
         dislikedIds: []
       };
       try {
@@ -1068,8 +1184,9 @@
     let drawnSlotIndexes = new Set();
     let activeCard = null;
     let activeSlotIndex = null;
-    let modalMode = 'draw'; // 'draw' | 'inspect'
-    let currentColSubTab = 'saved'; // 'saved' | 'dislike'
+    let modalMode = 'draw';
+    let currentColSubTab = 'saved';   // 'saved' | 'dislike'
+    let selectedSubCategory = '全部';
 
     // DOM 參考
     const quotaBadge = document.getElementById('quotaBadge');
@@ -1080,6 +1197,7 @@
     const donePanel = document.getElementById('donePanel');
     const doneTitle = document.getElementById('doneTitle');
     const doneDesc = document.getElementById('doneDesc');
+    const activeCardTotal = document.getElementById('activeCardTotal');
     const btnStartShuffle = document.getElementById('btnStartShuffle');
     const btnGoCollection = document.getElementById('btnGoCollection');
 
@@ -1108,9 +1226,15 @@
     const navCollection = document.getElementById('navCollection');
     const tabSavedBtn = document.getElementById('tabSavedBtn');
     const tabTradeBtn = document.getElementById('tabTradeBtn');
+    const categoryFilterBar = document.getElementById('categoryFilterBar');
+    const tasteStatsBox = document.getElementById('tasteStatsBox');
+    const tasteStatsToggle = document.getElementById('tasteStatsToggle');
+    const tasteStatsBody = document.getElementById('tasteStatsBody');
     const collectionContainer = document.getElementById('collectionContainer');
     const albumProgressText = document.getElementById('albumProgressText');
     const tradeCountText = document.getElementById('tradeCountText');
+
+    activeCardTotal.textContent = ACTIVE_CARDS.length;
 
     function setBossLine(text) {
       bossBubble.textContent = text;
@@ -1129,7 +1253,7 @@
     }
 
     function getAvailablePool() {
-      return INITIAL_CARDS.filter(card => !state.excludedIds.includes(card.id));
+      return ACTIVE_CARDS.filter(card => !state.excludedIds.includes(card.id));
     }
 
     function shuffleArray(arr) {
@@ -1139,10 +1263,6 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
-    }
-
-    function findCardById(id) {
-      return INITIAL_CARDS.find(c => c.id === id);
     }
 
     function renderCounterState() {
@@ -1164,7 +1284,7 @@
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
         doneTitle.textContent = '櫃檯清倉完畢';
-        doneDesc.textContent = '所有卡片都已集滿上限或移入無興趣交換區，去睇吓你嘅圖鑑啦！';
+        doneDesc.textContent = '目前已上線嘅卡片都被你集滿或移入無興趣區啦！';
         setBossLine(BOSS_LINES.soldOut);
         return;
       }
@@ -1228,8 +1348,8 @@
 
       setBossLine(randomLine());
 
-      modalTag.textContent = activeCard.category;
-      modalNo.textContent = formatCardNo(activeCard);
+      modalTag.textContent = activeCard.subCategory;
+      modalNo.textContent = activeCard.cardNo;
       modalTitle.textContent = activeCard.title;
       modalBody.textContent = activeCard.content;
       modalNotice.classList.remove('show');
@@ -1251,8 +1371,8 @@
       modalMode = 'inspect';
       activeCard = card;
 
-      modalTag.textContent = card.category;
-      modalNo.textContent = formatCardNo(card);
+      modalTag.textContent = card.subCategory;
+      modalNo.textContent = card.cardNo;
       modalTitle.textContent = card.title;
       modalBody.textContent = card.content;
 
@@ -1284,7 +1404,7 @@
 
       state.drawnTodayCount += 1;
       const existing = state.savedCards.find(item => item.id === activeCard.id);
-      let msg = `已收錄 ${formatCardNo(activeCard)} 進「已收藏」！`;
+      let msg = `已收錄 ${activeCard.cardNo} 進「${activeCard.subCategory}」！`;
 
       if (!existing) {
         state.savedCards.push({ id: activeCard.id, count: 1 });
@@ -1296,7 +1416,7 @@
         if (!state.excludedIds.includes(activeCard.id)) {
           state.excludedIds.push(activeCard.id);
         }
-        msg = '獲得重複卡，已放入可交換區！';
+        msg = '獲得重複卡，已放入交換籌碼！';
         modalNotice.textContent = msg;
         modalNotice.classList.add('show');
       }
@@ -1324,7 +1444,7 @@
       markSlotDrawn(activeSlotIndex);
       saveState();
       updateQuotaUI();
-      showPostAction(`已移入「無興趣」與交換籌碼，之後唔會再抽到 ${formatCardNo(activeCard)}。`);
+      showPostAction(`已移入「無興趣」，之後唔會再抽到 ${activeCard.cardNo}。`);
     }
 
     function showPostAction(message) {
@@ -1336,7 +1456,7 @@
       if (reachedLimit || allEmpty) {
         postActionMsg.textContent = reachedLimit
           ? `${message}（今日 5 張額度已滿）`
-          : `${message}（櫃檯所有卡片都已抽晒啦！）`;
+          : `${message}（目前已上線的卡片都抽完啦！）`;
         btnPickAnother.style.display = 'none';
         btnExitTable.textContent = '返回櫃檯';
       } else {
@@ -1357,12 +1477,67 @@
       }
     }
 
-    /*************************************************************************
-     * 7. 圖鑑（集卡冊網格 ＋ 無興趣清單）渲染
-     *************************************************************************/
+    /* 圖鑑：分類篩選列、口味統計、集卡冊渲染 */
+    function renderCategoryFilterBar() {
+      categoryFilterBar.innerHTML = '';
+      const names = ['全部', ...CATEGORIES.map(c => c.subCategory)];
+      names.forEach(name => {
+        const btn = document.createElement('button');
+        btn.className = `filter-pill${selectedSubCategory === name ? ' active' : ''}`;
+        btn.type = 'button';
+        btn.textContent = name;
+        btn.addEventListener('click', () => {
+          selectedSubCategory = name;
+          renderCategoryFilterBar();
+          renderCollection();
+        });
+        categoryFilterBar.appendChild(btn);
+      });
+    }
+
+    function renderTasteStats() {
+      const statsMap = {};
+      state.savedCards.forEach(item => {
+        const card = findCardById(item.id);
+        if (!card) return;
+        if (!statsMap[card.subCategory]) statsMap[card.subCategory] = { save: 0, skip: 0 };
+        statsMap[card.subCategory].save += 1;
+      });
+      state.dislikedIds.forEach(id => {
+        const card = findCardById(id);
+        if (!card) return;
+        if (!statsMap[card.subCategory]) statsMap[card.subCategory] = { save: 0, skip: 0 };
+        statsMap[card.subCategory].skip += 1;
+      });
+
+      const entries = Object.entries(statsMap);
+      if (entries.length === 0) {
+        tasteStatsBody.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding-top:8px;">仲未有互動紀錄，抽完幾張返嚟再睇吓你最鍾意邊類。</div>`;
+        return;
+      }
+
+      entries.sort((a, b) => (b[1].save + b[1].skip) - (a[1].save + a[1].skip));
+      tasteStatsBody.innerHTML = entries.map(([cat, count]) => {
+        const total = count.save + count.skip;
+        const savePct = total ? Math.round((count.save / total) * 100) : 0;
+        const skipPct = total ? 100 - savePct : 0;
+        return `
+          <div class="taste-row">
+            <div class="taste-row-text">
+              <span>${cat}</span>
+              <span class="taste-row-counts">收藏 ${count.save} / 無興趣 ${count.skip}</span>
+            </div>
+            <div class="taste-bar-track">
+              <div class="taste-bar-save" style="width:${savePct}%;"></div>
+              <div class="taste-bar-skip" style="width:${skipPct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function updateCollectionMeta() {
-      const unlockedCount = state.savedCards.length;
-      albumProgressText.textContent = `集卡進度：${unlockedCount} / ${INITIAL_CARDS.length}`;
+      albumProgressText.textContent = `集卡進度：${state.savedCards.length} / ${TOTAL_SLOTS}`;
       tradeCountText.textContent = `交換籌碼：${state.tradePile.length}`;
     }
 
@@ -1379,27 +1554,34 @@
 
     function renderCollection() {
       updateCollectionMeta();
+      renderTasteStats();
       collectionContainer.innerHTML = '';
 
       if (currentColSubTab === 'saved') {
         const grid = document.createElement('div');
         grid.className = 'album-grid';
 
-        INITIAL_CARDS.forEach(card => {
-          const savedItem = state.savedCards.find(s => s.id === card.id);
-          const cardNoStr = formatCardNo(card);
+        for (let num = 1; num <= TOTAL_SLOTS; num++) {
+          const catInfo = getCategoryBySlot(num);
+          if (selectedSubCategory !== '全部' && catInfo.subCategory !== selectedSubCategory) {
+            continue;
+          }
+
+          const cardNoStr = padNo(num);
+          const cardData = ACTIVE_CARDS.find(c => c.cardNo === cardNoStr);
+          const savedItem = cardData ? state.savedCards.find(s => s.id === cardData.id) : null;
           const slot = document.createElement('div');
 
-          if (savedItem) {
-            const hasDupTrade = state.tradePile.some(t => t.id === card.id && t.reason === 'duplicate');
+          if (cardData && savedItem) {
+            const hasDupTrade = state.tradePile.some(t => t.id === cardData.id && t.reason === 'duplicate');
             slot.className = 'album-slot';
             slot.innerHTML = `
               <div>
                 <div class="album-top">
-                  <span class="album-no">${cardNoStr}</span>
-                  <span class="album-cat">${card.category}</span>
+                  <span class="album-no">${cardData.cardNo}</span>
+                  <span class="album-cat">${cardData.subCategory}</span>
                 </div>
-                <h3 class="album-title">${card.title}</h3>
+                <h3 class="album-title">${cardData.title}</h3>
               </div>
               <div class="album-foot">
                 <span class="col-count-badge">×${savedItem.count}</span>
@@ -1408,27 +1590,33 @@
             `;
             slot.addEventListener('click', () => {
               const note = hasDupTrade ? '持有 ×2（含 1 張重複可交換籌碼）' : `持有 ×${savedItem.count}`;
-              openInspectCard(card, note);
+              openInspectCard(cardData, note);
             });
           } else {
             slot.className = 'album-slot locked';
             slot.innerHTML = `
               <div class="album-top">
                 <span class="album-no">${cardNoStr}</span>
+                <span class="album-cat">${catInfo.subCategory}</span>
               </div>
-              <div class="album-locked-label">${cardNoStr} · 未收錄</div>
-              <div style="height:18px;"></div>
+              <div class="album-locked-label">${cardData ? '未收錄' : '待新貨到'}</div>
+              <div style="height:12px;"></div>
             `;
           }
 
           grid.appendChild(slot);
-        });
+        }
 
         collectionContainer.appendChild(grid);
       } else {
-        const dislikeCards = INITIAL_CARDS.filter(c => state.dislikedIds.includes(c.id));
+        const dislikeCards = ACTIVE_CARDS.filter(c => {
+          if (!state.dislikedIds.includes(c.id)) return false;
+          if (selectedSubCategory !== '全部' && c.subCategory !== selectedSubCategory) return false;
+          return true;
+        });
+
         if (dislikeCards.length === 0) {
-          collectionContainer.innerHTML = `<div class="empty-state">目前沒有標記為「無興趣」的卡片。<br>抽卡時按「無興趣」會顯示喺度，並保留交換籌碼標記。</div>`;
+          collectionContainer.innerHTML = `<div class="empty-state">目前此分類沒有標記為「無興趣」的卡片。<br>抽卡時按「無興趣」會自動歸檔喺呢度。</div>`;
           return;
         }
 
@@ -1436,15 +1624,14 @@
         list.className = 'collection-list';
 
         dislikeCards.forEach(card => {
-          const cardNoStr = formatCardNo(card);
           const hasTradeChip = state.tradePile.some(t => t.id === card.id && t.reason === 'dislike');
           const el = document.createElement('article');
           el.className = 'col-card';
           el.innerHTML = `
             <div class="col-card-head">
               <div class="col-badges">
-                <span class="album-no">${cardNoStr}</span>
-                <span class="card-tag">${card.category}</span>
+                <span class="album-no">${card.cardNo}</span>
+                <span class="card-tag">${card.subCategory}</span>
               </div>
               ${hasTradeChip ? '<span class="col-trade-badge">交換籌碼</span>' : ''}
             </div>
@@ -1469,14 +1656,16 @@
       }
     }
 
-    /*************************************************************************
-     * 8. 事件綁定與初始化
-     *************************************************************************/
+    // 事件綁定
     bossAvatar.addEventListener('click', () => setBossLine(randomLine()));
     btnStartShuffle.addEventListener('click', startShuffle);
     btnSaveCard.addEventListener('click', handleSave);
     btnSkipCard.addEventListener('click', handleSkip);
     btnCloseInspect.addEventListener('click', closeModal);
+
+    tasteStatsToggle.addEventListener('click', () => {
+      tasteStatsBox.classList.toggle('open');
+    });
 
     btnPickAnother.addEventListener('click', () => {
       closeModal();
@@ -1508,6 +1697,7 @@
         viewCollection.classList.add('active');
         navCounter.classList.remove('active');
         navCollection.classList.add('active');
+        renderCategoryFilterBar();
         renderCollection();
       }
     }
