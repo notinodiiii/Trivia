@@ -269,12 +269,12 @@
       position: absolute;
       top: 5.5%;
       left: 50%;
-      width: 46%;
+      width: fit-content;      /* 個框自動跟住句字長度拉闊，唔會鎖死 44.5% */
       z-index: 6;
       background: #FAF3E8;              /* 溫潤奶油米白底 */
       border: 1.5px solid #D9BBAE;      /* 淡玫瑰啡幼邊 */
       border-radius: 14px;              /* 圓潤邊角（唔要原本右下 4px） */
-      padding: 6px 10px;
+      padding: 6px 14px;       /* 左右留少少呼吸位 */
       font-family: var(--font-serif);
       font-size: clamp(10.5px, 3cqw, 13.5px);
       line-height: 1.38;
@@ -287,6 +287,8 @@
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;     /* 強制唔準換行！ */      
+      max-width: 90%;          /* 保險起見：萬一第時有句超長對白都唔會衝出畫面 */      
     }
 
     /* 右下角小尖尾 */
