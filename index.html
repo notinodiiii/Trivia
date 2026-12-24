@@ -166,9 +166,9 @@
     /* 掛牌：絕對定位於 9:16 舞台左上角 */
     .signboard-quota-wrap {
       position: absolute;
-      top: 1.5%;
-      left: 3.5%;
-      width: 34%;
+      top: -1.5%;
+      left: -28.5%;
+      width: 88.5%;
       z-index: 5;
     }
 
@@ -195,9 +195,9 @@
 
     .quota-sign-text {
       position: absolute;
-      top: 53%;
-      left: 50%;
-      width: 82%;      
+      top: 55%;
+      left: -10%;
+      width: 120%;     
       display: flex;
       align-items: center;
       justify-content: center;
@@ -210,7 +210,7 @@
       mix-blend-mode: multiply;      /* 關鍵！令字體同下面水彩紙底紋融合 */
       opacity: 0.88;                 /* 略帶褪色墨水感 */
       letter-spacing: 0.08em;
-      transform: rotate(-1.5deg);    /* 微傾少少，更有隨手寫上去嘅感覺 */
+      transform: translate(-50%, -50%)    /* 微傾少少，更有隨手寫上去嘅感覺 */
       white-space: nowrap;
       pointer-events: none;
       text-align: center;
@@ -231,8 +231,7 @@
     }
 
     .boss-layer {
-      position: absolute;
-      width: 100%;
+      position: absolute;      
       height: auto;
       object-fit: contain;
       pointer-events: none;
@@ -243,34 +242,34 @@
     .boss-layer--body,
     .sloth-boss {
       z-index: 1;
-      top: -5%;
-      left: -12%;
-      width: 102.5%;
+      top: -1%;
+      left: -30%;
+      width: 120%;
       transform: rotate(0deg);
     }
 
     .boss-layer--scarf {
       z-index: 2;
-      top: 11.5%;
-      left: -10%;
-      width: 100%;
+      top: 19.5%;
+      left: -30%;
+      width: 120%;
       transform: rotate(0deg);
     }
 
     .boss-layer--glasses {
       z-index: 3;
-      top: -11%;
-      left: 26.5%;
-      width: 43%;
+      top: 23.5%;
+      left: 12%;
+      width: 57%;
       transform: rotate(11.5deg);
     }
 
     /* 對話氣泡：絕對定位於 9:16 舞台右上木枱上方 */
     .speech-bubble {
       position: absolute;
-      top: 23.5%;
-      right: 4%;
-      width: 44%;
+      top: 5.5%;
+      left: 50%;
+      width: 44.5%;
       z-index: 6;
       background: rgba(255, 251, 245, 0.92);
       border: 1.25px solid rgba(158, 71, 59, 0.75);
@@ -303,9 +302,9 @@
     /* 牌疊起點（Deck Anchor）：首頁即顯示於暗金預留牌框 */
     .deck-anchor {
       position: absolute;
-      left: var(--deck-center-x);
-      top: var(--deck-center-y);
-      width: var(--deck-width);
+      top: 49%;
+      left: 50%;
+      width: 13.5%;
       aspect-ratio: 2 / 3;
       transform: translate3d(-50%, -50%, 0);
       z-index: 3;
