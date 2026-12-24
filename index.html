@@ -162,14 +162,21 @@
       z-index: 4;
     }
 
-    .signboard-quota-wrap {
-      --sign-top: 6px;
-      --sign-left: 2px;
-      --sign-width: 177px; /* 118px * 1.5 */
+    .game-stage {
       position: relative;
-      top: var(--sign-top);
-      left: var(--sign-left);
-      width: var(--sign-width);
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .signboard-quota-wrap {
+      position: relative;
+      top: -13.5%;
+      left: 0%;
+      width: 40.5%;
+      transform: rotate(0deg);
       flex-shrink: 0;
       z-index: 5;
     }
@@ -256,26 +263,26 @@
 
     .boss-layer--body {
       z-index: 1;
-      top: 0;
-      left: 0;
-      width: 100%;
-      transform: scale(1) rotate(0deg);
+      top: -5%;
+      left: -12%;
+      width: 102.5%;
+      transform: rotate(0deg);
     }
 
     .boss-layer--scarf {
       z-index: 2;
-      top: 0;
-      left: 0;
+      top: 11.5%;
+      left: -10%;
       width: 100%;
-      transform: scale(1) rotate(0deg);
+      transform: rotate(0deg);
     }
 
     .boss-layer--glasses {
       z-index: 3;
-      top: 0;
-      left: 0;
-      width: 100%;
-      transform: scale(1) rotate(0deg);
+      top: -11%;
+      left: 26.5%;
+      width: 43%;
+      transform: rotate(11.5deg);
     }
 
     @media (max-width: 768px) {
@@ -2414,10 +2421,10 @@
       };
 
       const defaults = {
-        sign: { top: 0, left: 0, width: 34, rotate: 0 },
-        body: { top: 0, left: 0, width: 100, rotate: 0 },
-        scarf: { top: 0, left: 0, width: 100, rotate: 0 },
-        glasses: { top: 0, left: 0, width: 100, rotate: 0 }
+        sign: { top: -13.5, left: 0, width: 40.5, rotate: 0 },
+        body: { top: -5, left: -12, width: 102.5, rotate: 0 },
+        scarf: { top: 11.5, left: -10, width: 100, rotate: 0 },
+        glasses: { top: -11, left: 26.5, width: 43, rotate: 11.5 }
       };
 
       const statePos = JSON.parse(JSON.stringify(defaults));
@@ -2429,10 +2436,7 @@
         el.style.top = `${cfg.top}%`;
         el.style.left = `${cfg.left}%`;
         el.style.width = `${cfg.width}%`;
-        el.style.transform = `rotate(${cfg.rotate}deg)`;
-        if (key === 'sign') {
-          el.style.position = 'relative';
-        }
+        el.style.transform = `rotate(${cfg.rotate}deg)`;      
       }
 
       function renderOutput() {
