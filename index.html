@@ -139,7 +139,9 @@
 
     /* 抽卡櫃檯：外層置中，內層鎖死 9:16 舞台座標基準 */
     #viewCounter {
-      min-height: calc(100dvh - 60px - var(--safe-bottom));
+      height: calc(100dvh - 60px - var(--safe-bottom)); /* 由 min-height 改成 height，鎖死高度 */
+      overflow: hidden;                                 /* 超出範圍直接截走，唔準出現捲動條 */
+      touch-action: none;                               /* 手機版呢頁鎖死唔俾上下拉 */
       padding: calc(8px + var(--safe-top)) 0 12px;
       align-items: center;
       justify-content: center;
@@ -149,6 +151,7 @@
       position: relative;
       width: 100%;
       max-width: 560px;
+      max-height: 100%;
       aspect-ratio: 9 / 16;
       container-type: inline-size;
       margin: 0 auto;
@@ -268,7 +271,8 @@
     .speech-bubble {
       position: absolute;
       top: 5.5%;
-      left: 50%;
+      left: 77%;                         /* 呢個係「樹懶頭頂正中」嘅座標，覺得偏左/偏右就微調呢個數字 */
+      transform: translateX(-50%);       /* ★關鍵！令成個框以中心點對齊，向左右對稱伸展 */
       width: fit-content;      /* 個框自動跟住句字長度拉闊，唔會鎖死 44.5% */
       z-index: 6;
       background: #FAF3E8;              /* 溫潤奶油米白底 */
@@ -291,12 +295,12 @@
       max-width: 90%;          /* 保險起見：萬一第時有句超長對白都唔會衝出畫面 */      
     }
 
-    /* 右下角小尖尾 */
+    /* 角仔固定喺氣泡正中間 */
     .speech-bubble::after {
       content: "";
       position: absolute;
       bottom: -6px;
-      left: 60%;
+      left: 50%;
       transform: translateX(-50%) rotate(45deg);
       width: 10px;
       height: 10px;
