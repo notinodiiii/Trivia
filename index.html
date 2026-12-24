@@ -16,7 +16,7 @@
   <!-- Google Fonts: Noto Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -137,29 +137,12 @@
       display: flex;
     }
 
-    /* 抽卡櫃檯：整幅插畫背景 */
+    /* 抽卡櫃檯：外層置中，內層鎖死 9:16 舞台座標基準 */
     #viewCounter {
       min-height: calc(100dvh - 60px - var(--safe-bottom));
-      padding: calc(14px + var(--safe-top)) 14px 18px;
-      background-color: #3A221C;
-      background-image:
-        linear-gradient(180deg, rgba(28, 16, 12, 0.12) 0%, rgba(28, 16, 12, 0.06) 45%, rgba(28, 16, 12, 0.26) 100%),
-        url('table-bg.jpg');
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
-      justify-content: space-between;
-    }
-
-    /* 櫃檯頂列：左上方木掛牌額度 + 右側樹懶攤檔區 */
-    .counter-top-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 2px 0;
-      position: relative;
-      z-index: 4;
+      padding: calc(8px + var(--safe-top)) 0 12px;
+      align-items: center;
+      justify-content: center;
     }
 
     .game-stage {
@@ -167,17 +150,25 @@
       width: 100%;
       max-width: 560px;
       aspect-ratio: 9 / 16;
+      container-type: inline-size;
       margin: 0 auto;
       overflow: hidden;
+      background-color: #3A221C;
+      background-image:
+        linear-gradient(180deg, rgba(28, 16, 12, 0.12) 0%, rgba(28, 16, 12, 0.06) 45%, rgba(28, 16, 12, 0.26) 100%),
+        url('table-bg.jpg');
+      background-size: 100% 100%;
+      background-position: center top;
+      background-repeat: no-repeat;
+      box-shadow: 0 14px 36px rgba(24, 12, 8, 0.26);
     }
 
+    /* 掛牌：絕對定位於 9:16 舞台左上角 */
     .signboard-quota-wrap {
-      position: relative;
-      top: -6.5%;
-      left: -0.5%;
-      width: 48%;
-      transform: rotate(0deg);
-      flex-shrink: 0;
+      position: absolute;
+      top: 1.5%;
+      left: 3.5%;
+      width: 34%;
       z-index: 5;
     }
 
@@ -192,7 +183,6 @@
     }
 
     .quota-sign-img {
-      position: relative;
       width: 100%;
       height: auto;
       display: block;
@@ -204,71 +194,52 @@
 
     .quota-sign-text {
       position: absolute;
-      inset: 0;
+      top: 53%;
+      left: 50%;
+      width: 82%;      
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16% 10% 6%;
-      font-family: "LXGW WenKai TC", var(--font-serif), serif;
-      font-size: 16px;
+      font-family: 'LXGW WenKai TC', var(--font-serif);
+      font-size: clamp(10px, 3.3cqw, 16px);
       font-weight: 700;
+      line-height: 1.2;
       color: #4A2B1D;                /* 深焦糖啡墨水，唔好用白色 */
       text-shadow: none;             /* 刪走原本嗰層白色發光/陰影 */
       mix-blend-mode: multiply;      /* 關鍵！令字體同下面水彩紙底紋融合 */
       opacity: 0.88;                 /* 略帶褪色墨水感 */
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       transform: rotate(-1.5deg);    /* 微傾少少，更有隨手寫上去嘅感覺 */
       white-space: nowrap;
       pointer-events: none;
-      top: 7.5%;
-      left: 39%;
-      width: 0%;
+      text-align: center;
     }
 
-    .boss-counter {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      margin-left: auto;
-      max-width: 310px;
-      position: relative;
-      z-index: 4;
-    }
-
-    /* 樹懶老闆疊層容器：放大 2 倍，底邊貼住木枱面 */
+    /* 樹懶老闆疊層容器：絕對定位於書櫃前方，底邊貼住木枱面 */
     .boss-avatar-wrap {
-      --boss-top: 22px;
-      --boss-left: 0px;
-      --boss-width: 304px; /* 152px * 2 */
-      --boss-rotate: 0deg;
-
-      position: relative;
-      top: var(--boss-top);
-      left: var(--boss-left);
-      width: var(--boss-width);
+      position: absolute;
+      top: 4.5%;
+      left: 56%;
+      width: 42%;
       aspect-ratio: 1 / 1;
-      transform: rotate(var(--boss-rotate));
-      flex-shrink: 0;
+      z-index: 4;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
       overflow: visible;
-      transition: transform 0.2s ease;
     }
 
     .boss-layer {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      height: auto;
       object-fit: contain;
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
     }
 
-    .boss-layer--body {
+    .boss-layer--body,
+    .sloth-boss {
       z-index: 1;
       top: -5%;
       left: -12%;
@@ -292,52 +263,29 @@
       transform: rotate(11.5deg);
     }
 
-    @media (max-width: 768px) {
-      .signboard-quota-wrap {
-        --sign-top: 4px;
-        --sign-left: 0px;
-        --sign-width: clamp(138px, 36vw, 171px); /* 1.5x */
-      }
-
-      .quota-sign-text {
-        font-size: clamp(12px, 3.4vw, 15px);
-      }
-
-      .boss-counter {
-        max-width: 58vw;
-      }
-
-      .boss-avatar-wrap {
-        --boss-top: 18px;
-        --boss-left: 0px;
-        --boss-width: clamp(210px, 56vw, 288px); /* 2x */
-      }
-    }
-
-    .boss-avatar-wrap:active {
-      transform: scale(0.95);
-    }
-
+    /* 對話氣泡：絕對定位於 9:16 舞台右上木枱上方 */
     .speech-bubble {
-      position: relative;
-      width: 100%;
+      position: absolute;
+      top: 23.5%;
+      right: 4%;
+      width: 44%;
+      z-index: 6;
       background: rgba(255, 251, 245, 0.92);
       border: 1.25px solid rgba(158, 71, 59, 0.75);
       border-radius: 14px 14px 4px 14px;
-      padding: 7px 11px;
+      padding: 6px 10px;
       font-family: var(--font-serif);
-      font-size: 12.5px;
-      line-height: 1.42;
+      font-size: clamp(10.5px, 3cqw, 13.5px);
+      line-height: 1.38;
       color: var(--text-main);
       box-shadow: 0 4px 12px rgba(24, 12, 8, 0.24);
-      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;    
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .speech-bubble.pop {
@@ -417,15 +365,15 @@
       100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
     }
 
-    /* 桌布下半部主舞台 */
+    /* 桌布下半部主舞台：固定錨定於 9:16 舞台下半部 */
     .stage-area {
-      flex: 1;
+      position: absolute;
+      left: 3.5%;
+      right: 3.5%;
+      bottom: 2.2%;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding-top: 28px;
-      padding-bottom: 10px;
-      position: relative;
       z-index: 2;
     }
 
@@ -1332,7 +1280,7 @@
 
     <!-- 分頁 1：抽卡櫃檯 -->
     <main id="viewCounter" class="view-section active">
-      <section class="counter-top-row">
+      <div class="game-stage" id="gameStage">
         <div class="signboard-quota-wrap">
           <button class="quota-sign-btn" id="quotaSignBtn" type="button" aria-label="今日抽卡額度">
             <img class="quota-sign-img" src="quota-sign.png" alt="今日額度掛牌" draggable="false" />
@@ -1340,46 +1288,45 @@
           </button>
         </div>
 
-        <div class="boss-counter">
-          <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
-            <img class="boss-layer boss-layer--body" src="sloth-boss.png" alt="老闆樹懶本體" draggable="false" />
-            <img class="boss-layer boss-layer--scarf" src="sloth-scarf.png" alt="磚紅針織頸巾" draggable="false" />
-            <img class="boss-layer boss-layer--glasses" src="sloth-glasses.png" alt="金絲圓框眼鏡" draggable="false" />
-          </div>
-          <div class="speech-bubble" id="bossBubble">
-            今日又嚟聽冷知識呀？
-          </div>
+        <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
+          <img class="boss-layer sloth-boss boss-layer--body" src="sloth-boss.png" alt="老闆樹懶本體" draggable="false" />
+          <img class="boss-layer boss-layer--scarf" src="sloth-scarf.png" alt="磚紅針織頸巾" draggable="false" />
+          <img class="boss-layer boss-layer--glasses" src="sloth-glasses.png" alt="金絲圓框眼鏡" draggable="false" />
         </div>
-      </section>
 
-      <!-- 牌疊起點（Deck Anchor）：4 層卡背疊加於暗金預留牌框 -->
-      <div class="deck-anchor visible" id="deckAnchor" aria-hidden="true">
-        <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
-        <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
-        <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
-        <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+        <div class="speech-bubble" id="bossBubble">
+          今日又嚟聽冷知識呀？
+        </div>
+
+        <!-- 牌疊起點（Deck Anchor）：4 層卡背疊加於暗金預留牌框 -->
+        <div class="deck-anchor visible" id="deckAnchor" aria-hidden="true">
+          <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+        </div>
+
+        <section class="stage-area">
+          <div class="deck-toolbar" id="deckToolbar">
+            <span class="deck-hint">點選任一張翻牌</span>
+            <button class="btn-reshuffle" id="btnReshuffle" type="button">重新洗牌</button>
+          </div>
+
+          <div class="idle-panel" id="idlePanel">
+            <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text-main);">慢半拍 · 每日五張</div>
+            <p>洗好十張，慢慢揀。<br>已上線 <span id="activeCardTotal">50</span> 張，目標收齊 200 張。</p>
+            <button class="btn-primary" id="btnStartShuffle">開始洗牌</button>
+          </div>
+
+          <div class="card-grid" id="cardGrid" style="display:none;"></div>
+
+          <div class="done-panel" id="donePanel" style="display:none;">
+            <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--primary);" id="doneTitle">今日收舖</div>
+            <p id="doneDesc">五張額度已經用晒，聽日再嚟摸魚啦。</p>
+            <button class="btn-secondary" id="btnGoCollection">去睇我嘅圖鑑</button>
+          </div>
+        </section>
       </div>
-
-      <section class="stage-area">
-        <div class="deck-toolbar" id="deckToolbar">
-          <span class="deck-hint">點選任一張翻牌</span>
-          <button class="btn-reshuffle" id="btnReshuffle" type="button">重新洗牌</button>
-        </div>
-
-        <div class="idle-panel" id="idlePanel">
-          <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text-main);">慢半拍 · 每日五張</div>
-          <p>洗好十張，慢慢揀。<br>已上線 <span id="activeCardTotal">50</span> 張，目標收齊 200 張。</p>
-          <button class="btn-primary" id="btnStartShuffle">開始洗牌</button>
-        </div>
-
-        <div class="card-grid" id="cardGrid" style="display:none;"></div>
-
-        <div class="done-panel" id="donePanel" style="display:none;">
-          <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--primary);" id="doneTitle">今日收舖</div>
-          <p id="doneDesc">五張額度已經用晒，聽日再嚟摸魚啦。</p>
-          <button class="btn-secondary" id="btnGoCollection">去睇我嘅圖鑑</button>
-        </div>
-      </section>
     </main>
 
     <!-- 分頁 2：我的圖鑑 -->
@@ -1703,10 +1650,11 @@
           y: anchorRect.top + anchorRect.height / 2
         };
       }
-      const counterRect = viewCounter.getBoundingClientRect();
+      const stageEl = document.getElementById('gameStage') || viewCounter;
+      const stageRect = stageEl.getBoundingClientRect();
       return {
-        x: counterRect.left + counterRect.width * 0.5,
-        y: counterRect.top + counterRect.height * 0.536
+        x: stageRect.left + stageRect.width * 0.5,
+        y: stageRect.top + stageRect.height * 0.528
       };
     }
 
