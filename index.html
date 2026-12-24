@@ -270,8 +270,8 @@
     /* 對話氣泡：絕對定位於 9:16 舞台右上木枱上方 */
     .speech-bubble {
       position: absolute;
-      top: 5.5%;
-      left: 77%;                         /* 呢個係「樹懶頭頂正中」嘅座標，覺得偏左/偏右就微調呢個數字 */
+      top: 6%;
+      left: 73.5%;                         /* 呢個係「樹懶頭頂正中」嘅座標，覺得偏左/偏右就微調呢個數字 */
       transform: translateX(-50%);       /* ★關鍵！令成個框以中心點對齊，向左右對稱伸展 */
       width: fit-content;      /* 個框自動跟住句字長度拉闊，唔會鎖死 44.5% */
       z-index: 6;
@@ -314,9 +314,9 @@
     }
 
     @keyframes bubblePop {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      60% { transform: scale(1.02); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+      0% { transform: translateX(-50%) scale(0.95); opacity: 0.7; }
+      60% { transform: translateX(-50%) scale(1.02); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
     }
 
     /* 牌疊起點（Deck Anchor）：首頁即顯示於暗金預留牌框 */
