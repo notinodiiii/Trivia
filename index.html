@@ -1292,128 +1292,6 @@
       height: 22px;
     }
 
-    /* === 臨時 Debug 調位面板（調好後可整段移除） === */
-    .debug-toggle-btn {
-      position: fixed;
-      top: calc(10px + var(--safe-top));
-      right: 10px;
-      z-index: 9999;
-      background: rgba(44, 37, 34, 0.88);
-      color: #FAF7F2;
-      border: 1px solid rgba(235, 202, 168, 0.55);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-    }
-
-    .debug-panel {
-      position: fixed;
-      bottom: calc(68px + var(--safe-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(94vw, 420px);
-      max-height: 46dvh;
-      overflow-y: auto;
-      z-index: 9998;
-      background: rgba(34, 28, 25, 0.94);
-      color: #FAF7F2;
-      border: 1px solid rgba(235, 202, 168, 0.45);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-    }
-
-    .debug-panel.open {
-      display: block;
-    }
-
-    .debug-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .debug-row label {
-      width: 66px;
-      flex-shrink: 0;
-      color: #E8D5C2;
-      font-weight: 600;
-    }
-
-    .debug-row select {
-      flex: 1;
-      background: #221C19;
-      color: #FAF7F2;
-      border: 1px solid rgba(235, 202, 168, 0.4);
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 12px;
-    }
-
-    .debug-row input[type="range"] {
-      flex: 1;
-      accent-color: #9E473B;
-    }
-
-    .debug-val {
-      width: 48px;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      color: #FAF7F2;
-      flex-shrink: 0;
-    }
-
-    .debug-output {
-      width: 100%;
-      min-height: 92px;
-      background: #1B1614;
-      color: #F3E6E3;
-      border: 1px solid rgba(235, 202, 168, 0.3);
-      border-radius: 8px;
-      padding: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      line-height: 1.45;
-      margin-top: 6px;
-      resize: vertical;
-    }
-
-    .debug-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .debug-actions button {
-      flex: 1;
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: none;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .debug-btn-copy {
-      background: #9E473B;
-      color: #FAF7F2;
-    }
-
-    .debug-btn-reset {
-      background: rgba(250, 247, 242, 0.14);
-      color: #FAF7F2;
-      border: 1px solid rgba(235, 202, 168, 0.35) !important;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .flip-card, .grid-card, .speech-bubble, .idle-panel, .deck-anchor {
         transition: opacity 0.2s ease !important;
@@ -1574,45 +1452,6 @@
       </div>
     </div>
   </div>
-
-  <!-- === 臨時 Debug 調位面板 === -->
-  <button class="debug-toggle-btn" id="debugToggleBtn" type="button">🛠️ 調位</button>
-  <aside class="debug-panel" id="debugPanel" aria-label="圖層調位面板">
-    <div class="debug-row">
-      <label for="debugLayerSelect">目標圖層</label>
-      <select id="debugLayerSelect">
-        <option value="sign">掛牌（quota-sign + 文字）</option>
-        <option value="body">樹懶本體（sloth-boss）</option>
-        <option value="scarf">頸巾（sloth-scarf）</option>
-        <option value="glasses">眼鏡（sloth-glasses）</option>
-      </select>
-    </div>
-    <div class="debug-row">
-      <label for="debugTop">top %</label>
-      <input id="debugTop" type="range" min="-60" max="100" step="0.5" value="0" />
-      <span class="debug-val" id="debugTopVal">0%</span>
-    </div>
-    <div class="debug-row">
-      <label for="debugLeft">left %</label>
-      <input id="debugLeft" type="range" min="-60" max="100" step="0.5" value="0" />
-      <span class="debug-val" id="debugLeftVal">0%</span>
-    </div>
-    <div class="debug-row">
-      <label for="debugWidth">width %</label>
-      <input id="debugWidth" type="range" min="10" max="180" step="0.5" value="100" />
-      <span class="debug-val" id="debugWidthVal">100%</span>
-    </div>
-    <div class="debug-row">
-      <label for="debugRotate">rotate °</label>
-      <input id="debugRotate" type="range" min="-45" max="45" step="0.5" value="0" />
-      <span class="debug-val" id="debugRotateVal">0°</span>
-    </div>
-    <textarea class="debug-output" id="debugOutput" readonly></textarea>
-    <div class="debug-actions">
-      <button class="debug-btn-copy" id="debugCopyBtn" type="button">複製 CSS</button>
-      <button class="debug-btn-reset" id="debugResetBtn" type="button">重設</button>
-    </div>
-  </aside>
 
   <!-- 獨立資料檔 -->
   <script src="cards.js"></script>
@@ -2396,117 +2235,6 @@
       renderCollection();
     });
 
-    // === 臨時 Debug 調位面板邏輯 ===
-    (function initDebugPositioner() {
-      const toggleBtn = document.getElementById('debugToggleBtn');
-      const panel = document.getElementById('debugPanel');
-      const select = document.getElementById('debugLayerSelect');
-      const rTop = document.getElementById('debugTop');
-      const rLeft = document.getElementById('debugLeft');
-      const rWidth = document.getElementById('debugWidth');
-      const rRotate = document.getElementById('debugRotate');
-      const vTop = document.getElementById('debugTopVal');
-      const vLeft = document.getElementById('debugLeftVal');
-      const vWidth = document.getElementById('debugWidthVal');
-      const vRotate = document.getElementById('debugRotateVal');
-      const output = document.getElementById('debugOutput');
-      const copyBtn = document.getElementById('debugCopyBtn');
-      const resetBtn = document.getElementById('debugResetBtn');
-
-      const targets = {
-        sign: document.querySelector('.signboard-quota-wrap'),
-        body: document.querySelector('.boss-layer--body'),
-        scarf: document.querySelector('.boss-layer--scarf'),
-        glasses: document.querySelector('.boss-layer--glasses')
-      };
-
-      const defaults = {
-        sign: { top: -13.5, left: 0, width: 40.5, rotate: 0 },
-        body: { top: -5, left: -12, width: 102.5, rotate: 0 },
-        scarf: { top: 11.5, left: -10, width: 100, rotate: 0 },
-        glasses: { top: -11, left: 26.5, width: 43, rotate: 11.5 }
-      };
-
-      const statePos = JSON.parse(JSON.stringify(defaults));
-
-      function applyLayer(key) {
-        const el = targets[key];
-        const cfg = statePos[key];
-        if (!el || !cfg) return;
-        el.style.top = `${cfg.top}%`;
-        el.style.left = `${cfg.left}%`;
-        el.style.width = `${cfg.width}%`;
-        el.style.transform = `rotate(${cfg.rotate}deg)`;      
-      }
-
-      function renderOutput() {
-        output.value = [
-          `.signboard-quota-wrap { top: ${statePos.sign.top}%; left: ${statePos.sign.left}%; width: ${statePos.sign.width}%; transform: rotate(${statePos.sign.rotate}deg); }`,
-          `.boss-layer--body { top: ${statePos.body.top}%; left: ${statePos.body.left}%; width: ${statePos.body.width}%; transform: rotate(${statePos.body.rotate}deg); }`,
-          `.boss-layer--scarf { top: ${statePos.scarf.top}%; left: ${statePos.scarf.left}%; width: ${statePos.scarf.width}%; transform: rotate(${statePos.scarf.rotate}deg); }`,
-          `.boss-layer--glasses { top: ${statePos.glasses.top}%; left: ${statePos.glasses.left}%; width: ${statePos.glasses.width}%; transform: rotate(${statePos.glasses.rotate}deg); }`
-        ].join('\n');
-      }
-
-      function syncSliders() {
-        const cfg = statePos[select.value];
-        rTop.value = cfg.top;
-        rLeft.value = cfg.left;
-        rWidth.value = cfg.width;
-        rRotate.value = cfg.rotate;
-        vTop.textContent = `${cfg.top}%`;
-        vLeft.textContent = `${cfg.left}%`;
-        vWidth.textContent = `${cfg.width}%`;
-        vRotate.textContent = `${cfg.rotate}°`;
-      }
-
-      toggleBtn.addEventListener('click', () => {
-        panel.classList.toggle('open');
-      });
-
-      select.addEventListener('change', syncSliders);
-
-      [rTop, rLeft, rWidth, rRotate].forEach(input => {
-        input.addEventListener('input', () => {
-          const key = select.value;
-          statePos[key] = {
-            top: parseFloat(rTop.value),
-            left: parseFloat(rLeft.value),
-            width: parseFloat(rWidth.value),
-            rotate: parseFloat(rRotate.value)
-          };
-          applyLayer(key);
-          syncSliders();
-          renderOutput();
-        });
-      });
-
-      copyBtn.addEventListener('click', async () => {
-        output.select();
-        try {
-          await navigator.clipboard.writeText(output.value);
-          copyBtn.textContent = '已複製！';
-        } catch (e) {
-          document.execCommand('copy');
-          copyBtn.textContent = '已複製！';
-        }
-        setTimeout(() => { copyBtn.textContent = '複製 CSS'; }, 1200);
-      });
-
-      resetBtn.addEventListener('click', () => {
-        Object.keys(defaults).forEach(k => {
-          statePos[k] = { ...defaults[k] };
-          applyLayer(k);
-        });
-        syncSliders();
-        renderOutput();
-      });
-
-      Object.keys(defaults).forEach(applyLayer);
-      syncSliders();
-      renderOutput();
-    })();
-
     updateQuotaUI();
     updateCollectionMeta();
     if (state.drawnTodayCount >= DAILY_LIMIT || getAvailablePool().length === 0) {
@@ -2516,5 +2244,123 @@
       setBossLine(BOSS_LINES.enter);
     }
   </script>
+  <!-- === 萬用 Debug 調色＋定位面板（貼喺 </body> 前即可） === -->
+<style>
+  #universal-debug-toggle {
+    position: fixed; bottom: 16px; right: 16px; z-index: 99999;
+    padding: 8px 12px; border-radius: 999px; border: 1px solid #9E473B;
+    background: #FAF7F2; color: #9E473B; font-size: 13px; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  #universal-debug-panel {
+    position: fixed; bottom: 60px; right: 16px; z-index: 99999;
+    width: 260px; max-height: 70vh; overflow-y: auto;
+    padding: 14px; border-radius: 10px; border: 1px solid #d6c8be;
+    background: rgba(250, 247, 242, 0.96); color: #3a322c;
+    font-family: system-ui, sans-serif; font-size: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18); display: none;
+  }
+  #universal-debug-panel.open { display: block; }
+  .dbg-row { margin-bottom: 10px; }
+  .dbg-row label { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .dbg-row input[type="range"] { width: 100%; accent-color: #9E473B; }
+  .dbg-row input[type="color"] { width: 38px; height: 22px; border: none; padding: 0; cursor: pointer; }
+  .dbg-section { font-weight: bold; margin: 10px 0 6px; padding-top: 6px; border-top: 1px dashed #d6c8be; color: #9E473B; }
+  #dbg-copy {
+    width: 100%; padding: 7px; margin-top: 6px; border: none; border-radius: 6px;
+    background: #9E473B; color: #FAF7F2; cursor: pointer; font-weight: bold;
+  }
+</style>
+
+<button id="universal-debug-toggle">🛠 Debug</button>
+<div id="universal-debug-panel">
+  <div style="font-weight:bold; font-size:13px; margin-bottom:8px;">視覺微調面板</div>
+  <div id="dbg-colors"></div>
+  <div class="dbg-section">定位微調（可改目標 ID）</div>
+  <div class="dbg-row">
+    <label><span>目標 selector</span></label>
+    <input id="dbg-target" type="text" value="#sloth-boss" style="width:100%; padding:3px 6px; box-sizing:border-box;" />
+  </div>
+  <div class="dbg-row">
+    <label><span>Top</span><span id="val-top">50%</span></label>
+    <input id="dbg-top" type="range" min="0" max="100" step="0.5" value="50" />
+  </div>
+  <div class="dbg-row">
+    <label><span>Left</span><span id="val-left">50%</span></label>
+    <input id="dbg-left" type="range" min="0" max="100" step="0.5" value="50" />
+  </div>
+  <div class="dbg-row">
+    <label><span>Width</span><span id="val-width">40%</span></label>
+    <input id="dbg-width" type="range" min="5" max="120" step="0.5" value="40" />
+  </div>
+  <button id="dbg-copy">一鍵複製 CSS 數值</button>
+</div>
+
+<script>
+(() => {
+  // ★ 你只需喺度改你想調嘅 CSS 顏色變數（預設配好你常用嘅復古配色）
+  const COLOR_VARS = [
+    { name: '--bg-color',     label: '背景底色', default: '#FAF7F2' },
+    { name: '--accent-color', label: '主強調色', default: '#9E473B' },
+    { name: '--text-color',   label: '文字顏色', default: '#3A322C' }
+  ];
+
+  const toggleBtn = document.getElementById('universal-debug-toggle');
+  const panel = document.getElementById('universal-debug-panel');
+  const colorBox = document.getElementById('dbg-colors');
+  const root = document.documentElement;
+
+  toggleBtn.onclick = () => panel.classList.toggle('open');
+
+  // 產生顏色欄
+  COLOR_VARS.forEach(v => {
+    const current = getComputedStyle(root).getPropertyValue(v.name).trim() || v.default;
+    const row = document.createElement('div');
+    row.className = 'dbg-row';
+    row.innerHTML = `<label><span>${v.label} (${v.name})</span><code id="hex-${v.name}">${current}</code></label>
+                     <input type="color" value="${/^#/.test(current) ? current : v.default}" data-var="${v.name}" />`;
+    colorBox.appendChild(row);
+    const input = row.querySelector('input');
+    input.oninput = (e) => {
+      root.style.setProperty(v.name, e.target.value);
+      row.querySelector('code').textContent = e.target.value.toUpperCase();
+    };
+  });
+
+  // 定位滑桿
+  const tInput = document.getElementById('dbg-target');
+  const sTop = document.getElementById('dbg-top');
+  const sLeft = document.getElementById('dbg-left');
+  const sWidth = document.getElementById('dbg-width');
+
+  function applyPos() {
+    const el = document.querySelector(tInput.value);
+    document.getElementById('val-top').textContent = sTop.value + '%';
+    document.getElementById('val-left').textContent = sLeft.value + '%';
+    document.getElementById('val-width').textContent = sWidth.value + '%';
+    if (!el) return;
+    el.style.position = 'absolute';
+    el.style.top = sTop.value + '%';
+    el.style.left = sLeft.value + '%';
+    el.style.width = sWidth.value + '%';
+  }
+  [sTop, sLeft, sWidth].forEach(s => s.oninput = applyPos);
+
+  // 一鍵複製結果
+  document.getElementById('dbg-copy').onclick = () => {
+    const colorsCss = COLOR_VARS.map(v => {
+      const val = getComputedStyle(root).getPropertyValue(v.name).trim() || v.default;
+      return `  ${v.name}: ${val};`;
+    }).join('\n');
+    const out = `:root {\n${colorsCss}\n}\n\n${tInput.value} {\n  position: absolute;\n  top: ${sTop.value}%;\n  left: ${sLeft.value}%;\n  width: ${sWidth.value}%;\n}`;
+    navigator.clipboard.writeText(out).then(() => {
+      const btn = document.getElementById('dbg-copy');
+      btn.textContent = '✅ 已複製！去貼入 CSS 啦';
+      setTimeout(() => btn.textContent = '一鍵複製 CSS 數值', 1800);
+    });
+  };
+})();
+</script>
+
 </body>
 </html>
