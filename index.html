@@ -271,15 +271,15 @@
       left: 50%;
       width: 44.5%;
       z-index: 6;
-      background: rgba(255, 251, 245, 0.92);
-      border: 1.25px solid rgba(158, 71, 59, 0.75);
-      border-radius: 14px 14px 4px 14px;
+      background: #FAF3E8;              /* 溫潤奶油米白底 */
+      border: 1.5px solid #D9BBAE;      /* 淡玫瑰啡幼邊 */
+      border-radius: 14px;              /* 圓潤邊角（唔要原本右下 4px） */
       padding: 6px 10px;
       font-family: var(--font-serif);
       font-size: clamp(10.5px, 3cqw, 13.5px);
       line-height: 1.38;
-      color: var(--text-main);
-      box-shadow: 0 4px 12px rgba(24, 12, 8, 0.24);
+      color: #4A372F;                   /* 溫柔深啡字 */
+      box-shadow: 0 4px 12px rgba(74, 55, 47, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -287,6 +287,20 @@
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* 右下角小尖尾 */
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      right: 28px;                      /* 想尖尾移左移右就改呢個數字 */
+      width: 10px;
+      height: 10px;
+      background: #FAF3E8;
+      border-right: 1.5px solid #D9BBAE;
+      border-bottom: 1.5px solid #D9BBAE;
+      transform: rotate(45deg);
     }
 
     .speech-bubble.pop {
