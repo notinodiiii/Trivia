@@ -1731,10 +1731,6 @@
     </div>
 
     <div class="post-action-bar" id="postActionBar">
-      </div>
-    </div>
-
-    <div class="post-action-bar" id="postActionBar">
       <p class="post-action-msg" id="postActionMsg">已處理！</p>
       <div class="post-action-btns">
         <button class="btn-primary" id="btnPickAnother">再揀一張</button>
@@ -1861,12 +1857,40 @@
       mind:    { src: './sloth-cat-mind.png',    varName: '--icon-scale-mind',    label: '現代運作與心智' }
     };
 
-    function resolveCategoryKey(subCategory = '') {
-      if (subCategory.includes('歷史') || subCategory.includes('社會') || subCategory.includes('制度')) return 'history';
-      if (subCategory.includes('自然') || subCategory.includes('身體')) return 'nature';
-      if (subCategory.includes('空間') || subCategory.includes('物質')) return 'space';
-      if (subCategory.includes('文化') || subCategory.includes('語言') || subCategory.includes('飲食')) return 'culture';
-      if (subCategory.includes('現代') || subCategory.includes('運作') || subCategory.includes('心智')) return 'mind';
+    const CATEGORY_KEYS = ['history', 'nature', 'space', 'culture', 'mind'];
+
+    function resolveCategoryKey(cardOrSub = '') {
+      const card = typeof cardOrSub === 'object' && cardOrSub !== null ? cardOrSub : null;
+      const subCategory = card ? (card.subCategory || '') : String(cardOrSub || '');
+      const mainCategory = card ? (card.mainCategory || card.category || '') : '';
+      const combined = `${mainCategory} ${subCategory}`;
+
+      if (/歷史|社會|制度|法律|漏洞|政治|經濟|軍事|皇室|戰爭/.test(combined)) return 'history';
+      if (/自然|身體|生物|動物|植物|醫學|健康|氣候|生態/.test(combined)) return 'nature';
+      if (/空間|物質|建築|基建|地理|天文|物理|化學|材料|海洋/.test(combined)) return 'space';
+      if (/文化|語言|飲食|神話|禁忌|奇人|奇事|民俗|藝術|文字|宗教/.test(combined)) return 'culture';
+      if (/現代|運作|心智|心理|科技|商業|金融|邏輯|教育|職場/.test(combined)) return 'mind';
+
+      // 若 cards.js 有 TRIVIA_CATEGORIES 順序，按 subCategory 位置對應
+      if (subCategory && CATEGORIES.length > 0) {
+        const catIdx = CATEGORIES.findIndex(c => c.subCategory === subCategory);
+        if (catIdx >= 0) {
+          const mappedMain = CATEGORIES[catIdx].mainCategory || '';
+          const byMain = resolveCategoryKey(mappedMain);
+          if (mappedMain) return byMain;
+          return CATEGORY_KEYS[Math.floor(catIdx / Math.max(1, Math.ceil(CATEGORIES.length / 5))) % 5];
+        }
+      }
+
+      // 最後保底：按 NO.001–NO.200 每 40 張分一組
+      const numMatch = card && String(card.cardNo || '').match(/(\d+)/);
+      if (numMatch) {
+        const num = parseInt(numMatch[1], 10);
+        if (num >= 1 && num <= 200) {
+          return CATEGORY_KEYS[Math.floor((num - 1) / 40)];
+        }
+      }
+
       return 'history';
     }
 
@@ -2144,8 +2168,8 @@
       animTimers.push(tAfterFade);
     }
 
-    function applyCardCategoryBadge(subCategory) {
-      const key = resolveCategoryKey(subCategory);
+    function applyCardCategoryBadge(cardOrSub) {
+      const key = resolveCategoryKey(cardOrSub);
       const cfg = CATEGORY_ICON_MAP[key] || CATEGORY_ICON_MAP.history;
       if (flipFront) flipFront.dataset.catKey = key;
       if (cardCategoryIcon) {
@@ -2170,7 +2194,7 @@
 
       setBossLine(randomLine());
 
-      applyCardCategoryBadge(activeCard.subCategory);
+      applyCardCategoryBadge(activeCard);
       modalTag.textContent = activeCard.subCategory;
       modalNo.textContent = activeCard.cardNo;
       modalTitle.textContent = activeCard.title;
@@ -2194,7 +2218,7 @@
       modalMode = 'inspect';
       activeCard = card;
 
-      applyCardCategoryBadge(card.subCategory);
+      applyCardCategoryBadge(card);
       modalTag.textContent = card.subCategory;
       modalNo.textContent = card.cardNo;
       modalTitle.textContent = card.title;
