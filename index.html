@@ -174,14 +174,14 @@
 
     /* 掛牌：絕對定位於 9:16 舞台左上角 */
     .signboard-quota-wrap {
-      position: absolute;
-      top: calc(var(--safe-top) - 4px);
-      left: 1.5%;
-      width: 49%;
-      max-width: 240px;
-      z-index: 5;
-      container-type: inline-size;
-    }
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  left: 12px;
+  width: 49%;
+  max-width: 240px;
+  z-index: 30;
+  container-type: inline-size;
+}
 
     .quota-sign-btn {
       position: relative;
