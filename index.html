@@ -145,6 +145,13 @@
       padding: calc(8px + var(--safe-top)) 0 12px;
       align-items: center;
       justify-content: center;
+      
+      /* 補呢幾行：外層全框延伸底圖 */
+      background-color: #3A221C;
+      background-image: url('table-bg-extended.jpg'); /* 換成你嗰張帶枱腳＋垂布嘅延伸版 */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     .game-stage {
@@ -159,8 +166,7 @@
       background-color: #3A221C;
       background-image:
         linear-gradient(180deg, rgba(28, 16, 12, 0.12) 0%, rgba(28, 16, 12, 0.06) 45%, rgba(28, 16, 12, 0.26) 100%),
-        url('table-bg.jpg');
-      background-size: 100% 100%;
+      background-size: auto
       background-position: center top;
       background-repeat: no-repeat;
       box-shadow: 0 14px 36px rgba(24, 12, 8, 0.26);
