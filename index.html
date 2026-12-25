@@ -59,6 +59,29 @@
       --stage-bottom: 6.5%;
     }
 
+    /* Standalone PWA 專屬微調（加到主畫面開啟時，可用高度變高，獨立對齊木枱與書櫃） */
+    @media all and (display-mode: standalone) {
+      :root {
+        --sign-top: 1.5%;
+        --sign-left: 8.5%;
+        --sign-w: 37.5%;
+
+        --boss-top: 6.5%;
+        --boss-left: 56%;
+        --boss-w: 42%;
+
+        --bubble-top: 3%;
+        --bubble-left: 74.5%;
+
+        --deck-top: 51%;
+        --deck-left: 50%;
+        --deck-w: 15%;
+
+        --stage-side: 7%;
+        --stage-bottom: 5.5%;
+      }
+    }
+
     /* 檔位 0：超修長／摺機外芒（寬高比 <= 0.44，如 Galaxy Z Fold 6 412x968） */
     @media (max-aspect-ratio: 44/100) {
       :root {
