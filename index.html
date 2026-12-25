@@ -153,23 +153,20 @@
       background-repeat: no-repeat;
     }
 
-    /* 遊戲舞台：以高度為優先鎖死 9:16，背景與全部 PNG 同步縮放 */
+    /* 遊戲舞台：明確計算 9:16 寬高，避免 flex + aspect-ratio 塌縮 */
     .game-stage {
       position: relative;
       flex: 0 0 auto;
-      height: 100%;
-      width: auto;
-      max-width: 100%;
+      --stage-max-h: calc(100dvh - 60px - var(--safe-bottom));
+      width: min(100vw, calc(var(--stage-max-h) * 9 / 16));
+      height: min(var(--stage-max-h), calc(100vw * 16 / 9));
       aspect-ratio: 9 / 16;
       container-type: inline-size;
       margin: auto;
       overflow: hidden;
-      background-color: #3A221C;
-      background-image: url('table-bg-extended.jpg');
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
-      box-shadow: 0 14px 36px rgba(24, 12, 8, 0.24);
+      background-color: transparent;
+      background-image: none;
+      box-shadow: none;
     }
 
     /* 掛牌：絕對定位於 9:16 舞台左上角 */
