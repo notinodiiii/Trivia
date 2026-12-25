@@ -176,19 +176,28 @@
       }
     }
 
-    /* 方法 A：整塊 9:16 舞台以單一比例縮放，所有 PNG 與牌陣等比放大 */
+    /* 方法 A：整塊 9:16 舞台以單一比例縮放＋等比平移，所有 PNG 與牌陣同步 */
     .game-stage {
+      --stage-shift-x: 0px;
+      --stage-shift-y: 0px;
       position: relative;
       flex: 0 0 auto;
       width: var(--stage-base-w);
       height: var(--stage-base-h);
       container-type: inline-size;
-      transform: scale(var(--stage-scale));
+      transform: translate3d(var(--stage-shift-x), var(--stage-shift-y), 0) scale(var(--stage-scale));
       transform-origin: center center;
       overflow: hidden;
       background-color: transparent;
       background-image: none;
       box-shadow: none;
+    }
+
+    @media (min-aspect-ratio: 3/4) {
+      .game-stage {
+        --stage-shift-x: 0px;
+        --stage-shift-y: calc(var(--stage-base-h) * -0.012 * var(--stage-scale));
+      }
     }
 
     /* 掛牌：絕對定位於 9:16 舞台左上角 */
