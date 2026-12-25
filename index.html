@@ -57,6 +57,17 @@
 
       --stage-side: 7%;
       --stage-bottom: 6.5%;
+
+      /* 卡面頂部花環徽章與 5 分類樹懶倍率（可在本機預覽微調後寫死） */
+      --card-front-bg: url('./card-front.jpg'); /* 若實際檔名唔同，請改此處 */
+      --badge-top: 7.2%;
+      --badge-size: 18%;
+      --icon-scale-history: 1;
+      --icon-scale-nature: 1;
+      --icon-scale-space: 1;
+      --icon-scale-culture: 1;
+      --icon-scale-mind: 1;
+      --icon-scale-default: 1;
     }
 
     /* Standalone PWA 專屬微調（加到主畫面開啟時，可用高度變高，獨立對齊木枱與書櫃） */
@@ -844,12 +855,30 @@
     }
 
     .flip-front {
-      background: #FFFDF9;
+      aspect-ratio: 2 / 3;
+      background-color: #FAF7F2;
+      background-image: var(--card-front-bg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       border: 2px solid var(--primary);
       transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
       padding: 20px 18px 16px;
+    }
+
+    .flip-front-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      z-index: 0;
     }
 
     .flip-front::before {
@@ -859,15 +888,81 @@
       border: 1px solid rgba(158, 71, 59, 0.25);
       border-radius: 8px;
       pointer-events: none;
+      z-index: 1;
     }
+
+    /* 卡面頂部月桂花環留白位：純 CSS 置中徽章疊層 */
+    .card-category-badge {
+      position: absolute;
+      left: 50%;
+      top: var(--badge-top);
+      transform: translateX(-50%);
+      width: var(--badge-size);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card-category-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transform: scale(var(--icon-scale, var(--icon-scale-default)));
+      transform-origin: center center;
+      mix-blend-mode: multiply; /* 透明底或淺色底融合；若出現白邊可改為 normal 或加 filter */
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .flip-front[data-cat-key="history"] { --icon-scale: var(--icon-scale-history); }
+    .flip-front[data-cat-key="nature"]  { --icon-scale: var(--icon-scale-nature); }
+    .flip-front[data-cat-key="space"]   { --icon-scale: var(--icon-scale-space); }
+    .flip-front[data-cat-key="culture"] { --icon-scale: var(--icon-scale-culture); }
+    .flip-front[data-cat-key="mind"]    { --icon-scale: var(--icon-scale-mind); }
+
+    /* 本機預覽用：花環微調列（可一鍵隱藏，上線前可移除） */
+    .badge-tuner-bar {
+      display: none;
+      margin-top: 10px;
+      width: min(300px, 82vw);
+      background: rgba(250, 247, 242, 0.96);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+    }
+    .badge-tuner-bar.open { display: block; }
+    .badge-tuner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .badge-tuner-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+    }
+    .badge-tuner-row span { width: 84px; flex-shrink: 0; }
+    .badge-tuner-row input[type="range"] { flex: 1; accent-color: var(--primary); }
 
     .card-tag-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-top: 52px; /* 預留頂部花環徽章空間，避免遮住樹懶 */
       margin-bottom: 12px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     .card-tag {
@@ -1536,7 +1631,11 @@
         <div class="flip-face flip-back">
           <img class="flip-back-img" src="card-back.jpg" alt="慢半拍卡背" draggable="false" />
         </div>
-        <div class="flip-face flip-front">
+        <div class="flip-face flip-front" id="flipFront" data-cat-key="history">
+          <img class="flip-front-bg-img" src="./card-front.jpg" alt="" draggable="false" />
+          <div class="card-category-badge" aria-hidden="true">
+            <img id="cardCategoryIcon" src="./sloth-cat-history.png" alt="" draggable="false" />
+          </div>
           <div class="card-tag-row">
             <span class="card-tag" id="modalTag">制度與權力</span>
             <span class="card-no" id="modalNo">NO.001</span>
@@ -1552,6 +1651,30 @@
             <button class="btn-close-modal" id="btnCloseInspect">關閉卡面</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- 本機預覽用：微調 --badge-top 與目前分類 --icon-scale -->
+    <div class="badge-tuner-bar" id="badgeTunerBar">
+      <div class="badge-tuner-head">
+        <span>花環徽章微調（本機）</span>
+        <button type="button" class="btn-text-action" id="btnToggleBadgeTuner">隱藏</button>
+      </div>
+      <div class="badge-tuner-row">
+        <span>Top (<code id="tunerTopVal">7.2%</code>)</span>
+        <input id="tunerTopRange" type="range" min="0" max="24" step="0.2" value="7.2" />
+      </div>
+      <div class="badge-tuner-row">
+        <span>Scale (<code id="tunerScaleVal">1.00</code>)</span>
+        <input id="tunerScaleRange" type="range" min="0.6" max="1.6" step="0.02" value="1" />
+      </div>
+      <div class="badge-tuner-row" style="justify-content:space-between;margin-top:8px;">
+        <code id="tunerKeyLabel">history</code>
+        <button type="button" class="btn-text-action" id="btnCopyBadgeCss">複製 CSS</button>
+      </div>
+    </div>
+
+    <div class="post-action-bar" id="postActionBar">
       </div>
     </div>
 
@@ -1674,8 +1797,27 @@
     const btnStartShuffle = document.getElementById('btnStartShuffle');
     const btnGoCollection = document.getElementById('btnGoCollection');
 
+    const CATEGORY_ICON_MAP = {
+      history: { src: './sloth-cat-history.png', varName: '--icon-scale-history', label: '歷史與社會' },
+      nature:  { src: './sloth-cat-nature.png',  varName: '--icon-scale-nature',  label: '自然與身體' },
+      space:   { src: './sloth-cat-space.png',   varName: '--icon-scale-space',   label: '空間與物質' },
+      culture: { src: './sloth-cat-culture.png', varName: '--icon-scale-culture', label: '文化、語言與飲食' },
+      mind:    { src: './sloth-cat-mind.png',    varName: '--icon-scale-mind',    label: '現代運作與心智' }
+    };
+
+    function resolveCategoryKey(subCategory = '') {
+      if (subCategory.includes('歷史') || subCategory.includes('社會') || subCategory.includes('制度')) return 'history';
+      if (subCategory.includes('自然') || subCategory.includes('身體')) return 'nature';
+      if (subCategory.includes('空間') || subCategory.includes('物質')) return 'space';
+      if (subCategory.includes('文化') || subCategory.includes('語言') || subCategory.includes('飲食')) return 'culture';
+      if (subCategory.includes('現代') || subCategory.includes('運作') || subCategory.includes('心智')) return 'mind';
+      return 'history';
+    }
+
     const cardModal = document.getElementById('cardModal');
     const flipCard = document.getElementById('flipCard');
+    const flipFront = document.getElementById('flipFront');
+    const cardCategoryIcon = document.getElementById('cardCategoryIcon');
     const flipScene = document.getElementById('flipScene');
     const modalTag = document.getElementById('modalTag');
     const modalNo = document.getElementById('modalNo');
@@ -1946,6 +2088,23 @@
       animTimers.push(tAfterFade);
     }
 
+    function applyCardCategoryBadge(subCategory) {
+      const key = resolveCategoryKey(subCategory);
+      const cfg = CATEGORY_ICON_MAP[key] || CATEGORY_ICON_MAP.history;
+      if (flipFront) flipFront.dataset.catKey = key;
+      if (cardCategoryIcon) {
+        cardCategoryIcon.src = cfg.src;
+        cardCategoryIcon.alt = cfg.label;
+      }
+      const keyLabel = document.getElementById('tunerKeyLabel');
+      const scaleRange = document.getElementById('tunerScaleRange');
+      const scaleVal = document.getElementById('tunerScaleVal');
+      const currentScale = getComputedStyle(document.documentElement).getPropertyValue(cfg.varName).trim() || '1';
+      if (keyLabel) keyLabel.textContent = `${key} (${cfg.varName})`;
+      if (scaleRange) scaleRange.value = parseFloat(currentScale) || 1;
+      if (scaleVal) scaleVal.textContent = (parseFloat(currentScale) || 1).toFixed(2);
+    }
+
     function openDrawCard(slotIdx) {
       if (isShufflingDeck || drawnSlotIndexes.has(slotIdx) || state.drawnTodayCount >= DAILY_LIMIT) return;
 
@@ -1955,6 +2114,7 @@
 
       setBossLine(randomLine());
 
+      applyCardCategoryBadge(activeCard.subCategory);
       modalTag.textContent = activeCard.subCategory;
       modalNo.textContent = activeCard.cardNo;
       modalTitle.textContent = activeCard.title;
@@ -1978,6 +2138,7 @@
       modalMode = 'inspect';
       activeCard = card;
 
+      applyCardCategoryBadge(card.subCategory);
       modalTag.textContent = card.subCategory;
       modalNo.textContent = card.cardNo;
       modalTitle.textContent = card.title;
@@ -2346,6 +2507,54 @@
       tabSavedBtn.classList.remove('active');
       renderCollection();
     });
+
+    const isLocalhost = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const badgeTunerBar = document.getElementById('badgeTunerBar');
+    const tunerTopRange = document.getElementById('tunerTopRange');
+    const tunerScaleRange = document.getElementById('tunerScaleRange');
+    const tunerTopVal = document.getElementById('tunerTopVal');
+    const tunerScaleVal = document.getElementById('tunerScaleVal');
+    const btnToggleBadgeTuner = document.getElementById('btnToggleBadgeTuner');
+    const btnCopyBadgeCss = document.getElementById('btnCopyBadgeCss');
+
+    if (badgeTunerBar && isLocalhost) {
+      badgeTunerBar.classList.add('open');
+    }
+    if (tunerTopRange) {
+      tunerTopRange.addEventListener('input', () => {
+        const val = `${tunerTopRange.value}%`;
+        document.documentElement.style.setProperty('--badge-top', val);
+        if (tunerTopVal) tunerTopVal.textContent = val;
+      });
+    }
+    if (tunerScaleRange) {
+      tunerScaleRange.addEventListener('input', () => {
+        const key = (flipFront && flipFront.dataset.catKey) || 'history';
+        const cfg = CATEGORY_ICON_MAP[key] || CATEGORY_ICON_MAP.history;
+        const val = Number(tunerScaleRange.value).toFixed(2);
+        document.documentElement.style.setProperty(cfg.varName, val);
+        if (tunerScaleVal) tunerScaleVal.textContent = val;
+      });
+    }
+    if (btnToggleBadgeTuner && badgeTunerBar) {
+      btnToggleBadgeTuner.addEventListener('click', () => {
+        badgeTunerBar.classList.toggle('open');
+      });
+    }
+    if (btnCopyBadgeCss) {
+      btnCopyBadgeCss.addEventListener('click', () => {
+        const rootStyle = getComputedStyle(document.documentElement);
+        const cssText = [
+          `--badge-top: ${rootStyle.getPropertyValue('--badge-top').trim()};`,
+          `--icon-scale-history: ${rootStyle.getPropertyValue('--icon-scale-history').trim()};`,
+          `--icon-scale-nature: ${rootStyle.getPropertyValue('--icon-scale-nature').trim()};`,
+          `--icon-scale-space: ${rootStyle.getPropertyValue('--icon-scale-space').trim()};`,
+          `--icon-scale-culture: ${rootStyle.getPropertyValue('--icon-scale-culture').trim()};`,
+          `--icon-scale-mind: ${rootStyle.getPropertyValue('--icon-scale-mind').trim()};`
+        ].join('\n');
+        navigator.clipboard?.writeText(cssText).catch(() => {});
+      });
+    }
 
     updateQuotaUI();
     updateCollectionMeta();
