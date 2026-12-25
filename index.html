@@ -217,7 +217,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'LXGW WenKai TC', var(--font-serif);
-      font-size: clamp(10px, 2.8cqw, 16px);
+      font-size: clamp(10px, 2.8cqw, 26px);
       font-weight: 700;
       line-height: 1.2;
       color: #4A2B1D;                /* 深焦糖啡墨水，唔好用白色 */
@@ -225,7 +225,7 @@
       mix-blend-mode: multiply;      /* 關鍵！令字體同下面水彩紙底紋融合 */
       opacity: 0.88;                 /* 略帶褪色墨水感 */
       letter-spacing: 0.08em;
-      transform: translate(-50%, -50%)    /* 微傾少少，更有隨手寫上去嘅感覺 */
+      transform: translate(-50%, -50%);    /* 微傾少少，更有隨手寫上去嘅感覺 */
       white-space: nowrap;
       pointer-events: none;
       text-align: center;
@@ -398,12 +398,12 @@
       100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
     }
 
-    /* 桌布下半部主舞台：固定錨定於 9:16 舞台下半部 */
+    /* 桌布下半部主舞台：調高 bottom，令十張牌與按鈕穩穩入返枱布框 */
     .stage-area {
       position: absolute;
-      left: 3.5%;
-      right: 3.5%;
-      bottom: 2.2%;
+      left: 4%;
+      right: 4%;
+      bottom: 6.5%;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -414,8 +414,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 4px 4px;
+      gap: 2cqw;
+      padding: 2.2cqw 1cqw 0;
     }
 
     .deck-toolbar.show {
@@ -530,12 +530,12 @@
       background: var(--surface-alt);
     }
 
-    /* 桌布 2x5 牌陣（直向塔羅牌比例 2:3，無外框） */
+    /* 桌布 2x5 牌陣（改用 cqw 間距，手機與 iPad 比例一致） */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px 7px;
-      padding: 4px 2px 6px;
+      gap: 2.2cqw 1.6cqw;
+      padding: 0 0.5cqw 1cqw;
       align-content: end;
       width: 100%;
     }
