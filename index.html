@@ -140,16 +140,16 @@
     /* 抽卡櫃檯：外層置中，內層鎖死 9:16 舞台座標基準 */
     #viewCounter {
       position: relative;
-      height: calc(100dvh - 60px - var(--safe-bottom)); /* 由 min-height 改成 height，鎖死高度 */
-      overflow: hidden;                                 /* 超出範圍直接截走，唔準出現捲動條 */
-      touch-action: none;                               /* 手機版呢頁鎖死唔俾上下拉 */
-      padding: calc(8px + var(--safe-top)) 0 12px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      
-      /* 補呢幾行：外層全框延伸底圖 */
+      height: calc(100dvh - 60px - var(--safe-bottom, 0px));
+      overflow: hidden;
+      touch-action: none;
+      padding: calc(8px + var(--safe-top, 0px)) 12px 12px;
+
       background-color: #3A221C;
-      background-image: url('table-bg-extended.jpg'); /* 換成你嗰張帶枱腳＋垂布嘅延伸版 */
+      background-image: url('table-bg.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -166,22 +166,22 @@
       overflow: hidden;
       background-color: transparent;
       background-image: linear-gradient(180deg, rgba(28, 16, 12, 0.12) 0%, rgba(28, 16, 12, 0.06) 45%, rgba(28, 16, 12, 0.26) 100%);
-      background-size: auto;
+      background-size: 100% 100%;
       background-position: center top;
       background-repeat: no-repeat;
       box-shadow: 0 14px 36px rgba(24, 12, 8, 0.26);
-}}
+    }
 
-    /* 掛牌：絕對定位於 9:16 舞台左上角 */
+    /* 掛牌：放喺 #viewCounter 頂部安全區 */
     .signboard-quota-wrap {
-  position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 6px);
-  left: 12px;
-  width: 49%;
-  max-width: 240px;
-  z-index: 30;
-  container-type: inline-size;
-}
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 6px);
+      left: 12px;
+      width: 49%;
+      max-width: 240px;
+      z-index: 30;
+      container-type: inline-size;
+    }
 
     .quota-sign-btn {
       position: relative;
