@@ -139,6 +139,7 @@
 
     /* 抽卡櫃檯：外層置中，內層鎖死 9:16 舞台座標基準 */
     #viewCounter {
+      position: relative;
       height: calc(100dvh - 60px - var(--safe-bottom)); /* 由 min-height 改成 height，鎖死高度 */
       overflow: hidden;                                 /* 超出範圍直接截走，唔準出現捲動條 */
       touch-action: none;                               /* 手機版呢頁鎖死唔俾上下拉 */
@@ -174,10 +175,12 @@
     /* 掛牌：絕對定位於 9:16 舞台左上角 */
     .signboard-quota-wrap {
       position: absolute;
-      top: -1%;
+      top: calc(var(--safe-top) - 4px);
       left: 1.5%;
       width: 49%;
+      max-width: 240px;
       z-index: 5;
+      container-type: inline-size;
     }
 
     .quota-sign-btn {
@@ -1302,8 +1305,8 @@
 
     <!-- 分頁 1：抽卡櫃檯 -->
     <main id="viewCounter" class="view-section active">
-      <div class="game-stage" id="gameStage">
-        <div class="signboard-quota-wrap">
+      <div class="signboard-quota-wrap"><div>
+      <div class="game-stage" id="gameStage">        
           <button class="quota-sign-btn" id="quotaSignBtn" type="button" aria-label="今日抽卡額度">
             <img class="quota-sign-img" src="quota-sign.png" alt="今日額度掛牌" draggable="false" />
             <span class="quota-sign-text" id="quotaBadge">今日額度：0 / 5</span>
