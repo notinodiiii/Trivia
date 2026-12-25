@@ -176,10 +176,10 @@
       }
     }
 
-    /* 方法 A：整塊 9:16 舞台以單一比例縮放＋等比平移，所有 PNG 與牌陣同步 */
+    /* 方法 A：整塊 9:16 舞台以單一比例縮放＋等比百分比平移 */
     .game-stage {
-      --stage-shift-x: 0px;
-      --stage-shift-y: 0px;
+      --stage-shift-x: 0%;
+      --stage-shift-y: 0%;
       position: relative;
       flex: 0 0 auto;
       width: var(--stage-base-w);
@@ -195,8 +195,8 @@
 
     @media (min-aspect-ratio: 3/4) {
       .game-stage {
-        --stage-shift-x: 0px;
-        --stage-shift-y: calc(var(--stage-base-h) * -0.012 * var(--stage-scale));
+        --stage-shift-x: 0%;
+        --stage-shift-y: 4.5%;
       }
     }
 
@@ -2305,12 +2305,12 @@
   </div>
   <div class="dbg-section">舞台整體位移（.game-stage）</div>
   <div class="dbg-row">
-    <label><span>Stage Shift X</span><span id="val-stage-x">0px</span></label>
-    <input id="dbg-stage-x" type="range" min="-150" max="150" step="1" value="0" />
+    <label><span>Stage Shift X</span><span id="val-stage-x">0%</span></label>
+    <input id="dbg-stage-x" type="range" min="-30" max="30" step="0.5" value="0" />
   </div>
   <div class="dbg-row">
-    <label><span>Stage Shift Y</span><span id="val-stage-y">0px</span></label>
-    <input id="dbg-stage-y" type="range" min="-150" max="150" step="1" value="0" />
+    <label><span>Stage Shift Y</span><span id="val-stage-y">0%</span></label>
+    <input id="dbg-stage-y" type="range" min="-30" max="30" step="0.5" value="0" />
   </div>
   <button id="dbg-copy">一鍵複製 CSS 數值</button>
 </div>
@@ -2357,11 +2357,11 @@
   const gameStageEl = document.getElementById('gameStage');
 
   function applyStageShift() {
-    document.getElementById('val-stage-x').textContent = sStageX.value + 'px';
-    document.getElementById('val-stage-y').textContent = sStageY.value + 'px';
+    document.getElementById('val-stage-x').textContent = sStageX.value + '%';
+    document.getElementById('val-stage-y').textContent = sStageY.value + '%';
     if (!gameStageEl) return;
-    gameStageEl.style.setProperty('--stage-shift-x', sStageX.value + 'px');
-    gameStageEl.style.setProperty('--stage-shift-y', sStageY.value + 'px');
+    gameStageEl.style.setProperty('--stage-shift-x', sStageX.value + '%');
+    gameStageEl.style.setProperty('--stage-shift-y', sStageY.value + '%');
   }
   [sStageX, sStageY].forEach(s => s.oninput = applyStageShift);
 
@@ -2398,7 +2398,7 @@
     const posCss = tInput.value.trim() === '.stage-area'
       ? `  left: ${sLeft.value}%;\n  right: ${sLeft.value}%;\n  bottom: ${sBottom.value}%;`
       : `  top: ${sTop.value}%;\n  left: ${sLeft.value}%;\n  width: ${sWidth.value}%;`;
-    const stageShiftCss = `\n\n.game-stage {\n  --stage-shift-x: ${sStageX.value}px;\n  --stage-shift-y: ${sStageY.value}px;\n}`;
+    const stageShiftCss = `\n\n.game-stage {\n  --stage-shift-x: ${sStageX.value}%;\n  --stage-shift-y: ${sStageY.value}%;\n}`;
     const out = `:root {\n${colorsCss}\n}\n\n${tInput.value} {\n  position: absolute;\n${posCss}\n}${stageShiftCss}`;
     navigator.clipboard.writeText(out).then(() => {
       const btn = document.getElementById('dbg-copy');
