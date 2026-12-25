@@ -38,6 +38,71 @@
       --deck-center-x: 50%;
       --deck-center-y: 53.8%;
       --deck-width: clamp(54px, 12vw, 76px);
+
+      /* ===== 按比例分檔座標：預設（修長手機，如 iPhone 14 390x844）===== */
+      --sign-top: -0.5%;
+      --sign-left: 8.5%;
+      --sign-w: 37.5%;
+
+      --boss-top: 4.5%;
+      --boss-left: 56%;
+      --boss-w: 42%;
+
+      --bubble-top: 1%;
+      --bubble-left: 74.5%;
+
+      --deck-top: 49%;
+      --deck-left: 50%;
+      --deck-w: 15%;
+
+      --stage-side: 7%;
+      --stage-bottom: 6.5%;
+    }
+
+    /* 檔位 2：方正平板直向（寬高比約 0.65 ~ 0.85，如 iPad Mini 768x1024、iPad Pro 13 1032x1376） */
+    @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 85/100) {
+      :root {
+        --sign-top: -0.5%;
+        --sign-left: 8.5%;
+        --sign-w: 37.5%;
+
+        --boss-top: 4.5%;
+        --boss-left: 56%;
+        --boss-w: 42%;
+
+        --bubble-top: 1%;
+        --bubble-left: 74.5%;
+
+        --deck-top: 49%;
+        --deck-left: 50%;
+        --deck-w: 15%;
+
+        --stage-side: 7%;
+        --stage-bottom: 6.5%;
+      }
+    }
+
+    /* 檔位 3：超闊／摺疊展開態／橫向平板（寬高比 > 0.85，如 Z Fold 展開、橫向 iPad） */
+    @media (min-aspect-ratio: 86/100) {
+      :root {
+        --sign-top: -0.5%;
+        --sign-left: 8.5%;
+        --sign-w: 37.5%;
+
+        --boss-top: 4.5%;
+        --boss-left: 56%;
+        --boss-w: 42%;
+
+        --bubble-top: 1%;
+        --bubble-left: 74.5%;
+
+        --deck-top: 49%;
+        --deck-left: 50%;
+        --deck-w: 15%;
+
+        --stage-side: 7%;
+        --stage-bottom: 6.5%;
+      }
     }
 
     @media (max-width: 420px) {
@@ -194,9 +259,9 @@
     /* 掛牌：絕對定位於 9:16 舞台左上角 */
     .signboard-quota-wrap {
       position: absolute;
-      top: -0.5%;
-      left: 8.5%;
-      width: 37.5%;
+      top: var(--sign-top);
+      left: var(--sign-left);
+      width: var(--sign-w);
       z-index: 5;
     }
 
@@ -247,9 +312,9 @@
     /* 樹懶老闆疊層容器：絕對定位於書櫃前方，底邊貼住木枱面 */
     .boss-avatar-wrap {
       position: absolute;
-      top: 4.5%;
-      left: 56%;
-      width: 42%;
+      top: var(--boss-top);
+      left: var(--boss-left);
+      width: var(--boss-w);
       aspect-ratio: 1 / 1;
       z-index: 4;
       cursor: pointer;
@@ -295,8 +360,8 @@
     /* 對話氣泡：絕對定位於 9:16 舞台右上木枱上方 */
     .speech-bubble {
       position: absolute;
-      top: 1%;
-      left: 74.5%;                         /* 呢個係「樹懶頭頂正中」嘅座標，覺得偏左/偏右就微調呢個數字 */
+      top: var(--bubble-top);
+      left: var(--bubble-left);            /* 呢個係「樹懶頭頂正中」嘅座標，覺得偏左/偏右就微調呢個數字 */
       transform: translateX(-50%);       /* ★關鍵！令成個框以中心點對齊，向左右對稱伸展 */
       width: fit-content;      /* 個框自動跟住句字長度拉闊，唔會鎖死 44.5% */
       z-index: 6;
@@ -347,9 +412,9 @@
     /* 牌疊起點（Deck Anchor）：首頁即顯示於暗金預留牌框 */
     .deck-anchor {
       position: absolute;
-      top: 49%;
-      left: 50%;
-      width: 15%;
+      top: var(--deck-top);
+      left: var(--deck-left);
+      width: var(--deck-w);
       aspect-ratio: 2 / 3;
       transform: translate3d(-50%, -50%, 0);
       z-index: 3;
@@ -414,9 +479,9 @@
     /* 桌布下半部主舞台：調高 bottom，令十張牌與按鈕穩穩入返枱布框 */
     .stage-area {
       position: absolute;
-      left: 7%;
-      right: 7%;
-      bottom: 6.5%;
+      left: var(--stage-side);
+      right: var(--stage-side);
+      bottom: var(--stage-bottom);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
