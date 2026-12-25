@@ -2303,6 +2303,15 @@
     <label><span>Bottom</span><span id="val-bottom">6.5%</span></label>
     <input id="dbg-bottom" type="range" min="-20" max="60" step="0.5" value="6.5" />
   </div>
+  <div class="dbg-section">舞台整體位移（.game-stage）</div>
+  <div class="dbg-row">
+    <label><span>Stage Shift X</span><span id="val-stage-x">0px</span></label>
+    <input id="dbg-stage-x" type="range" min="-150" max="150" step="1" value="0" />
+  </div>
+  <div class="dbg-row">
+    <label><span>Stage Shift Y</span><span id="val-stage-y">0px</span></label>
+    <input id="dbg-stage-y" type="range" min="-150" max="150" step="1" value="0" />
+  </div>
   <button id="dbg-copy">一鍵複製 CSS 數值</button>
 </div>
 
@@ -2343,6 +2352,18 @@
   const sLeft = document.getElementById('dbg-left');
   const sWidth = document.getElementById('dbg-width');
   const sBottom = document.getElementById('dbg-bottom');
+  const sStageX = document.getElementById('dbg-stage-x');
+  const sStageY = document.getElementById('dbg-stage-y');
+  const gameStageEl = document.getElementById('gameStage');
+
+  function applyStageShift() {
+    document.getElementById('val-stage-x').textContent = sStageX.value + 'px';
+    document.getElementById('val-stage-y').textContent = sStageY.value + 'px';
+    if (!gameStageEl) return;
+    gameStageEl.style.setProperty('--stage-shift-x', sStageX.value + 'px');
+    gameStageEl.style.setProperty('--stage-shift-y', sStageY.value + 'px');
+  }
+  [sStageX, sStageY].forEach(s => s.oninput = applyStageShift);
 
   function applyPos() {
     const el = document.querySelector(tInput.value);
@@ -2377,7 +2398,8 @@
     const posCss = tInput.value.trim() === '.stage-area'
       ? `  left: ${sLeft.value}%;\n  right: ${sLeft.value}%;\n  bottom: ${sBottom.value}%;`
       : `  top: ${sTop.value}%;\n  left: ${sLeft.value}%;\n  width: ${sWidth.value}%;`;
-    const out = `:root {\n${colorsCss}\n}\n\n${tInput.value} {\n  position: absolute;\n${posCss}\n}`;
+    const stageShiftCss = `\n\n.game-stage {\n  --stage-shift-x: ${sStageX.value}px;\n  --stage-shift-y: ${sStageY.value}px;\n}`;
+    const out = `:root {\n${colorsCss}\n}\n\n${tInput.value} {\n  position: absolute;\n${posCss}\n}${stageShiftCss}`;
     navigator.clipboard.writeText(out).then(() => {
       const btn = document.getElementById('dbg-copy');
       btn.textContent = '✅ 已複製！去貼入 CSS 啦';
