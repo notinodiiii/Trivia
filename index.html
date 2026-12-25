@@ -75,16 +75,6 @@
       overflow-x: hidden;
     }
 
-    @media (min-width: 600px) {
-      .app-shell:not(.collection-mode) {
-        max-width: 100%;
-      }
-
-      .app-shell:not(.collection-mode) .bottom-nav {
-        max-width: 100%;
-      }
-    }
-
     /* 頂部標題列（僅在我的圖鑑頁顯示） */
     .top-bar {
       display: none;
@@ -147,7 +137,7 @@
       display: flex;
     }
 
-    /* 抽卡櫃檯：全區鋪 table-bg-extended.jpg 並置中，大螢幕自然看到延伸邊界 */
+    /* 抽卡櫃檯：外層用延伸背景做無縫底色，舞台本體鎖死同比例底圖 */
     #viewCounter {
       height: calc(100dvh - 60px - var(--safe-bottom));
       overflow: hidden;
@@ -163,18 +153,23 @@
       background-repeat: no-repeat;
     }
 
-    /* 遊戲舞台：嚴格置中鎖死 9:16 比例，掛牌／樹懶／氣泡／#deckAnchor 全部相對此框 */
+    /* 遊戲舞台：以高度為優先鎖死 9:16，背景與全部 PNG 同步縮放 */
     .game-stage {
       position: relative;
       flex: 0 0 auto;
-      width: min(100vw, calc((100dvh - 60px - var(--safe-bottom)) * 9 / 16));
-      height: min(calc(100dvh - 60px - var(--safe-bottom)), calc(100vw * 16 / 9));
+      height: 100%;
+      width: auto;
+      max-width: 100%;
       aspect-ratio: 9 / 16;
       container-type: inline-size;
       margin: auto;
       overflow: hidden;
-      background: transparent;
-      box-shadow: none;
+      background-color: #3A221C;
+      background-image: url('table-bg-extended.jpg');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 14px 36px rgba(24, 12, 8, 0.24);
     }
 
     /* 掛牌：絕對定位於 9:16 舞台左上角 */
