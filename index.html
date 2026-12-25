@@ -865,8 +865,8 @@
       transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
-      /* 避開外框金邊與頂底花環留白，騰出更多中間閱讀空間 */
-      padding: 18% 13.5% 17%;
+      /* 頂部避開花環，左右收窄避開金邊，底部留位畀分類同 NO. */
+      padding: 25% 15.5% 19%;
     }
 
     .flip-front-bg-img {
@@ -958,18 +958,18 @@
 
     .card-title {
       font-family: var(--font-serif);
-      font-size: clamp(16px, 4.4vw, 20px);
+      font-size: clamp(15.5px, 4.2vw, 19px);
       font-weight: 700;
-      line-height: 1.36;
+      line-height: 1.35;
       color: var(--text-main);
-      margin: 4px 0 10px;
+      margin: 6px 0 12px;
       text-align: center;
       position: relative;
       z-index: 2;
     }
 
     .card-body {
-      font-size: clamp(13px, 3.6vw, 15px);
+      font-size: clamp(12.5px, 3.4vw, 14.5px);
       line-height: 1.68;
       color: #463E39;
       margin: 0;
