@@ -75,6 +75,16 @@
       overflow-x: hidden;
     }
 
+    @media (min-width: 600px) {
+      .app-shell:not(.collection-mode) {
+        max-width: 100%;
+      }
+
+      .app-shell:not(.collection-mode) .bottom-nav {
+        max-width: 100%;
+      }
+    }
+
     /* 頂部標題列（僅在我的圖鑑頁顯示） */
     .top-bar {
       display: none;
@@ -137,40 +147,34 @@
       display: flex;
     }
 
-    /* 抽卡櫃檯：外層鋪延伸背景填滿不同螢幕比例，內層鎖死 9:16 舞台座標基準 */
+    /* 抽卡櫃檯：全區鋪 table-bg-extended.jpg 並置中，大螢幕自然看到延伸邊界 */
     #viewCounter {
-      height: calc(100dvh - 60px - var(--safe-bottom)); /* 由 min-height 改成 height，鎖死高度 */
-      overflow: hidden;                                 /* 超出範圍直接截走，唔準出現捲動條 */
-      touch-action: none;                               /* 手機版呢頁鎖死唔俾上下拉 */
-      padding: calc(8px + var(--safe-top)) 0 12px;
+      height: calc(100dvh - 60px - var(--safe-bottom));
+      overflow: hidden;
+      touch-action: none;
+      padding: 0;
+      display: flex;
       align-items: center;
       justify-content: center;
       background-color: #3A221C;
-      background-image:
-        linear-gradient(180deg, rgba(28, 16, 12, 0.14) 0%, rgba(28, 16, 12, 0.08) 50%, rgba(28, 16, 12, 0.28) 100%),
-        url('table-bg-extended.jpg');
+      background-image: url('table-bg-extended.jpg');
       background-size: cover;
-      background-position: center;
+      background-position: 50% 50%;
       background-repeat: no-repeat;
     }
 
+    /* 遊戲舞台：嚴格置中鎖死 9:16 比例，掛牌／樹懶／氣泡／#deckAnchor 全部相對此框 */
     .game-stage {
       position: relative;
-      width: 100%;
-      max-width: 560px;
-      max-height: 100%;
+      flex: 0 0 auto;
+      width: min(100vw, calc((100dvh - 60px - var(--safe-bottom)) * 9 / 16));
+      height: min(calc(100dvh - 60px - var(--safe-bottom)), calc(100vw * 16 / 9));
       aspect-ratio: 9 / 16;
       container-type: inline-size;
-      margin: 0 auto;
+      margin: auto;
       overflow: hidden;
-      background-color: transparent;
-      background-image:
-        linear-gradient(180deg, rgba(28, 16, 12, 0.12) 0%, rgba(28, 16, 12, 0.06) 45%, rgba(28, 16, 12, 0.26) 100%),
-        url('table-bg.jpg');
-      background-size: 100% 100%;
-      background-position: center top;
-      background-repeat: no-repeat;
-      box-shadow: 0 14px 36px rgba(24, 12, 8, 0.26);
+      background: transparent;
+      box-shadow: none;
     }
 
     /* 掛牌：絕對定位於 9:16 舞台左上角 */
