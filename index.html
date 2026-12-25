@@ -865,8 +865,16 @@
       transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
-      /* 頂部避開花環，左右收窄避開金邊，底部留位畀分類同 NO. */
+      /* 維持 Standalone 基準 */
       padding: 45% 13.3% 16%;
+    }
+
+    /* 只針對非 standalone 瀏覽器（例如 Safari）微調上下留白 */
+    @media not all and (display-mode: standalone) {
+      .flip-front {
+        padding-top: 41%;
+        padding-bottom: 18%;
+      }
     }
 
     .flip-front-bg-img {
