@@ -59,6 +59,29 @@
       --stage-bottom: 6.5%;
     }
 
+    /* 檔位 0：超修長／摺機外芒（寬高比 <= 0.44，如 Galaxy Z Fold 6 412x968） */
+    @media (max-aspect-ratio: 44/100) {
+      :root {
+        --sign-top: -0.5%;
+        --sign-left: 6.5%;
+        --sign-w: 37.5%;
+
+        --boss-top: 2.5%;
+        --boss-left: 56%;
+        --boss-w: 41%;
+
+        --bubble-top: 0%;
+        --bubble-left: 74.5%;
+
+        --deck-top: 49%;
+        --deck-left: 50%;
+        --deck-w: 17%;
+
+        --stage-side: 7%;
+        --stage-bottom: 6.5%;
+      }
+    }
+
     /* 檔位 2：方正平板直向（寬高比約 0.65 ~ 0.85，如 iPad Mini 768x1024、iPad Pro 13 1032x1376） */
     @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 85/100) {
       :root {
