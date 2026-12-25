@@ -801,9 +801,9 @@
     }
 
     .flip-scene {
-      width: min(300px, 82vw);
+      width: min(380px, 92vw);
       aspect-ratio: 2 / 3;
-      max-height: 70dvh;
+      max-height: 76dvh;
       perspective: 1200px;
     }
 
@@ -865,7 +865,8 @@
       transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
-      padding: 20px 18px 16px;
+      /* 避開外框金邊與頂底花環留白，騰出更多中間閱讀空間 */
+      padding: 18% 13.5% 17%;
     }
 
     .flip-front-bg-img {
@@ -955,54 +956,101 @@
     .badge-tuner-row span { width: 84px; flex-shrink: 0; }
     .badge-tuner-row input[type="range"] { flex: 1; accent-color: var(--primary); }
 
-    .card-tag-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 52px; /* 預留頂部花環徽章空間，避免遮住樹懶 */
-      margin-bottom: 12px;
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 4.4vw, 20px);
+      font-weight: 700;
+      line-height: 1.36;
+      color: var(--text-main);
+      margin: 4px 0 10px;
+      text-align: center;
       position: relative;
       z-index: 2;
     }
 
-    .card-tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--primary);
-      background: var(--surface-alt);
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-    }
-
-    .card-no {
-      font-family: var(--font-serif);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.06em;
-    }
-
-    .card-title {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.38;
-      color: var(--text-main);
-      margin: 0 0 12px;
-      position: relative;
-      z-index: 1;
-    }
-
     .card-body {
-      font-size: 14.5px;
-      line-height: 1.72;
+      font-size: clamp(13px, 3.6vw, 15px);
+      line-height: 1.68;
       color: #463E39;
       margin: 0;
       flex: 1;
       overflow-y: auto;
       position: relative;
-      z-index: 1;
+      z-index: 2;
+    }
+
+    /* 分類（上）＋ NO.（下）：純文字置中於卡面下方中間 */
+    .card-footer-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card-tag {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: #5C3A2B;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .card-no {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 600;
+      color: #855A44;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    /* 卡外下方操作列：收藏／無興趣、檢視關閉按鈕 */
+    .modal-outer-actions {
+      display: flex;
+      gap: 12px;
+      width: min(380px, 92vw);
+      margin-top: 14px;
+      z-index: 2;
+    }
+
+    .modal-outer-actions button {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .modal-outer-actions .btn-save {
+      background: var(--primary);
+      color: #FAF7F2;
+      border: 1.5px solid var(--primary);
+    }
+
+    .modal-outer-actions .btn-skip {
+      background: #FAF7F2;
+      color: var(--text-main);
+      border: 1.5px solid rgba(235, 202, 168, 0.85);
+    }
+
+    .modal-outer-actions .btn-close-modal {
+      width: 100%;
+      background: var(--primary);
+      color: #FAF7F2;
+      border: none;
     }
 
     .card-notice {
@@ -1073,11 +1121,11 @@
 
     .post-action-bar {
       display: none;
-      margin-top: 18px;
+      margin-top: 14px;
       background: var(--bg);
       border-radius: 14px;
       padding: 14px 16px;
-      width: min(300px, 82vw);
+      width: min(380px, 92vw);
       text-align: center;
       box-shadow: var(--shadow-elevated);
       border: 1px solid var(--border-soft);
@@ -1636,22 +1684,23 @@
           <div class="card-category-badge" aria-hidden="true">
             <img id="cardCategoryIcon" src="./sloth-cat-history.png" alt="" draggable="false" />
           </div>
-          <div class="card-tag-row">
-            <span class="card-tag" id="modalTag">制度與權力</span>
-            <span class="card-no" id="modalNo">NO.001</span>
-          </div>
           <h2 class="card-title" id="modalTitle">標題</h2>
           <p class="card-body" id="modalBody">內容</p>
           <div class="card-notice" id="modalNotice"></div>
-          <div class="card-actions" id="modalActions">
-            <button class="btn-save" id="btnSaveCard">收藏</button>
-            <button class="btn-skip" id="btnSkipCard">無興趣</button>
-          </div>
-          <div class="card-actions" id="modalInspectActions" style="display:none;">
-            <button class="btn-close-modal" id="btnCloseInspect">關閉卡面</button>
+          <div class="card-footer-meta">
+            <span class="card-tag" id="modalTag">法律與漏洞</span>
+            <span class="card-no" id="modalNo">NO.001</span>
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="modal-outer-actions" id="modalActions">
+      <button class="btn-save" id="btnSaveCard">收藏</button>
+      <button class="btn-skip" id="btnSkipCard">無興趣</button>
+    </div>
+    <div class="modal-outer-actions" id="modalInspectActions" style="display:none;">
+      <button class="btn-close-modal" id="btnCloseInspect">關閉卡面</button>
     </div>
 
     <!-- 本機預覽用：微調 --badge-top 與目前分類 --icon-scale -->
@@ -2217,6 +2266,7 @@
 
     function showPostAction(message) {
       modalActions.style.display = 'none';
+      modalInspectActions.style.display = 'none';
       const remainingPool = getAvailablePool();
       const reachedLimit = state.drawnTodayCount >= DAILY_LIMIT;
       const allEmpty = remainingPool.length === 0;
