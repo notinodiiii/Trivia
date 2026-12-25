@@ -281,10 +281,14 @@
     }
 
     @media (min-aspect-ratio: 3/4) {
-      #viewCounter {
+      .app-shell:not(.collection-mode) #viewCounter.active {
         background-size: auto 100%;
         background-position: center center;
       }
+    }
+
+    .app-shell.collection-mode #viewCounter {
+      display: none !important;
     }
 
     /* 方法 A：整塊 9:16 舞台以單一比例縮放，所有 PNG 與牌陣等比放大 */
