@@ -907,14 +907,16 @@
       pointer-events: none;
     }
 
-    /* 只喺 Safari WebKit 觸發嘅極細微調（唔影響 Chrome / 桌面） */
+    /* 只針對 iOS Safari 瀏覽器分頁（避開已調準嘅 PWA standalone 模式） */
     @supports (-webkit-touch-callout: none) {
-      .card-category-badge {
-        transform: translate3d(-50%, 1.5px, 0);
-      }
+      @media (display-mode: browser) {
+        .card-category-badge {
+          transform: translate3d(-50%, -1.5px, 0);
+        }
 
-      .card-category-badge img {
-        transform: scale(calc(var(--icon-scale, var(--icon-scale-default)) * 0.96));
+        .card-category-badge img {
+          transform: scale(calc(var(--icon-scale, var(--icon-scale-default)) * 0.96));
+        }
       }
     }
 
