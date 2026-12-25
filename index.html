@@ -873,7 +873,15 @@
     @media not all and (display-mode: standalone) {
       .flip-front {
         padding-top: 41%;
-        padding-bottom: 18%;
+        padding-bottom: 12%;
+      }
+    }
+
+    .card-category-badge {
+        flex-shrink: 0;
+        width: calc(var(--badge-size) * 1.15);
+        height: calc(var(--badge-size) * 1.15);
+        aspect-ratio: 1 / 1;
       }
     }
 
@@ -913,19 +921,6 @@
       overflow: hidden;
       z-index: 2;
       pointer-events: none;
-    }
-
-    /* 只針對 iOS Safari 瀏覽器分頁（避開已調準嘅 PWA standalone 模式） */
-    @supports (-webkit-touch-callout: none) {
-      @media (display-mode: browser) {
-        .card-category-badge {
-          transform: translate3d(-50%, -1.5px, 0);
-        }
-
-        .card-category-badge img {
-          transform: scale(calc(var(--icon-scale, var(--icon-scale-default)) * 0.96));
-        }
-      }
     }
 
     .card-category-badge img {
