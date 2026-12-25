@@ -413,9 +413,9 @@
     .deck-toolbar {
       display: none;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 8px;
-      padding: 0 4px 10px;
+      padding: 8px 4px 4px;
     }
 
     .deck-toolbar.show {
@@ -1336,11 +1336,6 @@
         </div>
 
         <section class="stage-area">
-          <div class="deck-toolbar" id="deckToolbar">
-            <span class="deck-hint">點選任一張翻牌</span>
-            <button class="btn-reshuffle" id="btnReshuffle" type="button">重新洗牌</button>
-          </div>
-
           <div class="idle-panel" id="idlePanel">
             <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text-main);">慢半拍 · 每日五張</div>
             <p>洗好十張，慢慢揀。<br>已上線 <span id="activeCardTotal">50</span> 張，目標收齊 200 張。</p>
@@ -1348,6 +1343,10 @@
           </div>
 
           <div class="card-grid" id="cardGrid" style="display:none;"></div>
+
+          <div class="deck-toolbar" id="deckToolbar">
+            <button class="btn-reshuffle" id="btnReshuffle" type="button">重新洗牌</button>
+          </div>
 
           <div class="done-panel" id="donePanel" style="display:none;">
             <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--primary);" id="doneTitle">今日收舖</div>
