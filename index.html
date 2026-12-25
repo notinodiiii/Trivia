@@ -139,20 +139,12 @@
 
     /* 抽卡櫃檯：外層置中，內層鎖死 9:16 舞台座標基準 */
     #viewCounter {
-      position: relative;
-      display: flex;
+      height: calc(100dvh - 60px - var(--safe-bottom)); /* 由 min-height 改成 height，鎖死高度 */
+      overflow: hidden;                                 /* 超出範圍直接截走，唔準出現捲動條 */
+      touch-action: none;                               /* 手機版呢頁鎖死唔俾上下拉 */
+      padding: calc(8px + var(--safe-top)) 0 12px;
       align-items: center;
       justify-content: center;
-      height: calc(100dvh - 60px - var(--safe-bottom, 0px));
-      overflow: hidden;
-      touch-action: none;
-      padding: calc(8px + var(--safe-top, 0px)) 12px 12px;
-
-      background-color: #3A221C;
-      background-image: url('table-bg.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
     }
 
     .game-stage {
@@ -164,23 +156,23 @@
       container-type: inline-size;
       margin: 0 auto;
       overflow: hidden;
-      background-color: transparent;
-      background-image: linear-gradient(180deg, rgba(28, 16, 12, 0.12) 0%, rgba(28, 16, 12, 0.06) 45%, rgba(28, 16, 12, 0.26) 100%);
+      background-color: #3A221C;
+      background-image:
+        linear-gradient(180deg, rgba(28, 16, 12, 0.12) 0%, rgba(28, 16, 12, 0.06) 45%, rgba(28, 16, 12, 0.26) 100%),
+        url('table-bg.jpg');
       background-size: 100% 100%;
       background-position: center top;
       background-repeat: no-repeat;
       box-shadow: 0 14px 36px rgba(24, 12, 8, 0.26);
     }
 
-    /* 掛牌：放喺 #viewCounter 頂部安全區 */
+    /* 掛牌：絕對定位於 9:16 舞台左上角 */
     .signboard-quota-wrap {
       position: absolute;
-      top: -1.5%
-      left: 0.5%;
-      width: 43%;
-      max-width: 280px;
-      z-index: 30;
-      container-type: inline-size;
+      top: -1%;
+      left: 1.5%;
+      width: 49%;
+      z-index: 5;
     }
 
     .quota-sign-btn {
@@ -213,7 +205,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'LXGW WenKai TC', var(--font-serif);
-      font-size: clamp(16px, 7.5cqi, 28px);
+      font-size: clamp(10px, 3.3cqw, 16px);
       font-weight: 700;
       line-height: 1.2;
       color: #4A2B1D;                /* 深焦糖啡墨水，唔好用白色 */
@@ -1305,14 +1297,14 @@
 
     <!-- 分頁 1：抽卡櫃檯 -->
     <main id="viewCounter" class="view-section active">
-      <div class="signboard-quota-wrap">
-        <button class="quota-sign-btn" id="quotaSignBtn" type="button" aria-label="今日抽卡額度">
+      <div class="game-stage" id="gameStage">
+        <div class="signboard-quota-wrap">
+          <button class="quota-sign-btn" id="quotaSignBtn" type="button" aria-label="今日抽卡額度">
             <img class="quota-sign-img" src="quota-sign.png" alt="今日額度掛牌" draggable="false" />
             <span class="quota-sign-text" id="quotaBadge">今日額度：0 / 5</span>
           </button>
         </div>
-     
-      <div class="game-stage" id="gameStage">                  
+
         <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
           <img class="boss-layer sloth-boss boss-layer--body" src="sloth-boss.png" alt="老闆樹懶本體" draggable="false" />
           <img class="boss-layer boss-layer--scarf" src="sloth-scarf.png" alt="磚紅針織頸巾" draggable="false" />
