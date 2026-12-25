@@ -75,6 +75,15 @@
       overflow-x: hidden;
     }
 
+    @media (min-width: 600px) {
+      .app-shell:not(.collection-mode) {
+        max-width: 100%;
+      }
+      .app-shell:not(.collection-mode) .bottom-nav {
+        max-width: 100%;
+      }
+    }
+
     /* 頂部標題列（僅在我的圖鑑頁顯示） */
     .top-bar {
       display: none;
@@ -208,7 +217,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'LXGW WenKai TC', var(--font-serif);
-      font-size: clamp(10px, 3cqw, 16px);
+      font-size: clamp(10px, 2.8cqw, 16px);
       font-weight: 700;
       line-height: 1.2;
       color: #4A2B1D;                /* 深焦糖啡墨水，唔好用白色 */
