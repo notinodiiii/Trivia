@@ -146,9 +146,16 @@
       display: flex;
     }
 
-    /* 抽卡櫃檯：外層用延伸背景做無縫底色，舞台本體鎖死同比例底圖 */
+    /* 抽卡櫃檯：延伸底圖鋪滿全區，大螢幕自然看到紅框外邊界 */
     #viewCounter {
-      height: calc(100dvh - 60px - var(--safe-bottom));
+      --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
+      --stage-base-w: 390px;
+      --stage-base-h: 693.333px; /* 390 * 16 / 9 */
+      --stage-scale: min(
+        calc(100vw / var(--stage-base-w)),
+        calc(var(--stage-avail-h) / var(--stage-base-h))
+      );
+      height: var(--stage-avail-h);
       overflow: hidden;
       touch-action: none;
       padding: 0;
@@ -162,16 +169,15 @@
       background-repeat: no-repeat;
     }
 
-    /* 遊戲舞台：明確計算 9:16 寬高，避免 flex + aspect-ratio 塌縮 */
+    /* 方法 A：整塊 9:16 舞台以單一比例縮放，所有 PNG 與牌陣等比放大 */
     .game-stage {
       position: relative;
       flex: 0 0 auto;
-      --stage-max-h: calc(100dvh - 60px - var(--safe-bottom));
-      width: min(100vw, calc(var(--stage-max-h) * 9 / 16));
-      height: min(var(--stage-max-h), calc(100vw * 16 / 9));
-      aspect-ratio: 9 / 16;
+      width: var(--stage-base-w);
+      height: var(--stage-base-h);
       container-type: inline-size;
-      margin: auto;
+      transform: scale(var(--stage-scale));
+      transform-origin: center center;
       overflow: hidden;
       background-color: transparent;
       background-image: none;
@@ -211,8 +217,8 @@
     .quota-sign-text {
       position: absolute;
       top: 55%;
-      left: -10%;
-      width: 120%;     
+      left: 50%;
+      width: 88%;     
       display: flex;
       align-items: center;
       justify-content: center;
