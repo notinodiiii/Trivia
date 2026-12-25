@@ -914,7 +914,9 @@
       object-position: center;
       transform: scale(var(--icon-scale, var(--icon-scale-default)));
       transform-origin: center center;
-      mix-blend-mode: multiply; /* 透明底或淺色底融合；若出現白邊可改為 normal 或加 filter */
+      /* 加深線條與對比，並補上貼近墨水色嘅柔和陰影 */
+      filter: contrast(1.45) brightness(0.76) drop-shadow(0 1px 1.5px rgba(74, 43, 29, 0.45));
+      mix-blend-mode: multiply; /* 若透明底 PNG 邊緣仲有白邊，可改為 normal */
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
