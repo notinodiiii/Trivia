@@ -700,30 +700,44 @@
     .post-action-btns { display: flex; gap: 10px; }
     .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
 
-    /* ===== 重構：我的圖鑑／藏書閣（鎖死一屏、固定 9:16 背景 + 動態書脊 + 廢紙簍） ===== */
+    /* ===== 重構：我的圖鑑／藏書閣（完全比照 #viewCounter 抽卡櫃檯畫面設定） ===== */
     #viewCollection {
-      height: calc(100dvh - 60px - var(--safe-bottom));
-      max-height: calc(100dvh - 60px - var(--safe-bottom));
+      --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
+      --stage-base-w: 390px;
+      --stage-base-h: 693.333px;
+      --stage-scale: min(
+        calc(100vw / var(--stage-base-w)),
+        calc(var(--stage-avail-h) / var(--stage-base-h))
+      );
+      height: var(--stage-avail-h);
+      max-height: var(--stage-avail-h);
       padding: 0;
       margin: 0;
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       background-color: var(--bg);
     }
 
+    .app-shell.collection-mode #viewCollection:not(.active) {
+      display: none !important;
+    }
+
     .bookcase-stage {
       position: relative;
-      height: 100%;
-      aspect-ratio: 9 / 16;
-      max-width: 100%;
-      margin: 0 auto;
-      overflow: hidden;
+      flex: 0 0 auto;
+      width: var(--stage-base-w);
+      height: var(--stage-base-h);
       container-type: inline-size;
+      transform: scale(var(--stage-scale));
+      transform-origin: center center;
+      margin: 0;
+      overflow: hidden;
       background-color: var(--bg);
-      box-shadow: 0 10px 30px rgba(44, 37, 34, 0.14);
+      box-shadow: none;
     }
 
     .bookcase-bg-img {
