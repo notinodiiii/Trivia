@@ -700,7 +700,7 @@
     .post-action-btns { display: flex; gap: 10px; }
     .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
 
-    /* ===== 重構：我的圖鑑／藏書閣（只喺 .active 時顯示，避免同抽卡櫃檯重疊） ===== */
+    /* ===== 我的圖鑑／藏書閣：100% 比照 #viewCounter 舞台縮放與 full-bleed 背景 ===== */
     #viewCollection {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
       --stage-base-w: 390px;
@@ -719,6 +719,10 @@
       align-items: center;
       justify-content: center;
       background-color: var(--bg);
+      background-image: url('bookcase-bg.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
     }
 
     #viewCollection.active {
@@ -727,6 +731,13 @@
 
     .app-shell:not(.collection-mode) #viewCollection {
       display: none !important;
+    }
+
+    @media (min-aspect-ratio: 3/4) {
+      .app-shell.collection-mode #viewCollection.active {
+        background-size: auto 100%;
+        background-position: center bottom;
+      }
     }
 
     .bookcase-stage {
@@ -739,7 +750,8 @@
       transform-origin: center center;
       margin: 0;
       overflow: hidden;
-      background-color: var(--bg);
+      background-color: transparent;
+      background-image: none;
       box-shadow: none;
     }
 
@@ -1109,7 +1121,6 @@
     <!-- 分頁 2：我的圖鑑／藏書閣（固定比例背景 + 動態書脊 + 廢紙簍） -->
     <main id="viewCollection" class="view-section">
       <div class="bookcase-stage" id="bookcaseStage">
-        <img class="bookcase-bg-img" src="bookcase-bg.jpg" alt="藏書閣書架" draggable="false" />
         <div class="bookcase-top-plaque" id="albumProgressText">已收錄 0 / 200</div>
 
         <div class="shelf-layer" data-shelf="1">
