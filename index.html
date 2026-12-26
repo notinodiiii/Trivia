@@ -1306,59 +1306,114 @@
       z-index: 2;
     }
 
-    .spine-book {
+    .book-spine {
       position: relative;
       flex: 0 0 auto;
-      width: 25px; /* 24px–28px 精裝書脊闊度 */
-      height: 88%; /* 略低於層架內高 */
-      border-radius: 2px 3px 1px 1px;
-      border: 1px solid rgba(42, 23, 12, 0.55);
-      box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.28), 1px 0 2px rgba(20, 10, 5, 0.25);
+      width: 28px; /* 約 26px–30px，貼合 spine-base.png 比例 */
+      height: 90%; /* 略低於層架內高，踩穩木板 */
+      border: none;
+      padding: 0;
+      background: transparent;
+      overflow: hidden;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 2px;
-      color: #F2D79A;
-      font-family: var(--font-serif);
+      box-shadow: 1px 2px 4px rgba(20, 10, 5, 0.35);
       transition: transform 0.18s ease, filter 0.18s ease;
       user-select: none;
     }
 
-    .spine-book:hover,
-    .spine-book:active {
-      filter: brightness(1.12);
+    .book-spine:hover,
+    .book-spine:active {
+      filter: brightness(1.08);
       z-index: 3;
     }
 
-    .spine-book.is-leaning-a {
+    .book-spine.is-leaning-a {
       transform-origin: bottom center;
       transform: rotate(8deg);
+      margin-left: 4px;
+    }
+
+    .book-spine.is-leaning-b {
+      transform-origin: bottom center;
+      transform: rotate(-6deg);
       margin-left: 3px;
     }
 
-    .spine-book.is-leaning-b {
-      transform-origin: bottom center;
-      transform: rotate(-6deg);
-      margin-left: 2px;
+    /* 底層：皮革光影底圖 */
+    .spine-base-img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
     }
 
-    .spine-gold-band {
-      width: 76%;
-      height: 2px;
-      background: rgba(235, 198, 124, 0.85);
-      border-radius: 1px;
+    /* 染色層：保留皮革紋理與左右圓弧陰影，不變平坦色塊 */
+    .spine-tint {
+      position: absolute;
+      inset: 0;
+      background-color: var(--spine-color, #9E473B);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .spine-no {
+    /* 頂層：燙金花紋，永遠統一亮金色、不受底色變暗影響 */
+    .spine-gold-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 最頂層：直排細分類名 + 底部圓形框預留小圖示位 */
+    .spine-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18% 2px 9%; /* 可微調上下留白避開頂底金邊 */
+    }
+
+    .spine-title {
       writing-mode: vertical-rl;
-      text-orientation: mixed;
+      text-orientation: upright;
+      font-family: var(--font-serif);
       font-size: 7.5px;
+      font-weight: 700;
+      line-height: 1.05;
       letter-spacing: 0.04em;
-      line-height: 1;
+      color: #F6E8CE; /* 淺暖金／米白，確保與深色書脊有對比 */
+      text-shadow: 0 1px 1.5px rgba(24, 12, 6, 0.85);
+      max-height: 66%;
       overflow: hidden;
-      max-height: 68%;
+      margin: auto 0;
+    }
+
+    .spine-badge-slot {
+      width: 16px; /* 底部圓形框位置居中預留位 */
+      height: 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(250, 247, 242, 0.14);
+      border: 1px solid rgba(246, 232, 206, 0.55);
+    }
+
+    .spine-badge-slot img {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      display: block;
     }
 
     .spine-empty-hint {
@@ -2684,12 +2739,66 @@
     let isDrawerOpen = false;
 
     const BOOKCASE_TIERS = [
-      { key: 'history', label: '歷史與社會', palette: ['#6E352C', '#4B2822', '#7D4B32'] },
-      { key: 'nature',  label: '自然與身體', palette: ['#3E5C45', '#2F4A38', '#526D47'] },
-      { key: 'space',   label: '空間與物質', palette: ['#3A4E63', '#2B3B4D', '#4D5D6E'] },
-      { key: 'culture', label: '文化、語言與飲食', palette: ['#7A4A2A', '#5C3822', '#8C5B33'] },
-      { key: 'mind',    label: '現代運作與心智', palette: ['#5A4463', '#43334B', '#6D546B'] }
+      { key: 'history', label: '歷史與社會' },
+      { key: 'nature',  label: '自然與身體' },
+      { key: 'space',   label: '空間與物質' },
+      { key: 'culture', label: '文化、語言與飲食' },
+      { key: 'mind',    label: '現代運作與心智' }
     ];
+
+    /* 5 大類主色系 × 4 階深淺微調（約 6%–10% 明度層次） */
+    const SUBCATEGORY_SPINE_COLORS = {
+      // 1. 硃砂磚紅（歷史與社會）
+      '歷史與制度': '#8E3E34',
+      '法律與漏洞': '#9E473B',
+      '戰爭與諜報': '#AD5245',
+      '皇室與權謀': '#BC5D4F',
+
+      // 2. 苔蘚橄欖綠（自然與身體）
+      '自然與生態': '#465F4C',
+      '動物與演化': '#526D58',
+      '植物與菌類': '#5F7B65',
+      '人體與感官': '#6D8A72',
+
+      // 3. 普魯士灰藍（空間與物質）
+      '建築與基建': '#3B5268',
+      '地理與地貌': '#476078',
+      '物理與天文': '#546F88',
+      '材料與工藝': '#627E98',
+
+      // 4. 暖胡桃啡（文化、語言與飲食）
+      '文化與民俗': '#7C5338',
+      '語言與文字': '#8B5F41',
+      '飲食與香料': '#9B6C4C',
+      '神話與禁忌': '#AB7B58',
+
+      // 5. 煙燻梅啡（現代運作與心智）
+      '心理與偏誤': '#674B5A',
+      '商業與金融': '#765767',
+      '科技與日常': '#866475',
+      '奇人與怪事': '#967284'
+    };
+
+    function resolveSpineColor(card, tierKey) {
+      const sub = (card && card.subCategory) || '';
+      if (SUBCATEGORY_SPINE_COLORS[sub]) return SUBCATEGORY_SPINE_COLORS[sub];
+
+      // 若 cards.js 細分類名稱略有不同，按該大類 4 階色票保底
+      const fallbackGroups = {
+        history: ['#8E3E34', '#9E473B', '#AD5245', '#BC5D4F'],
+        nature:  ['#465F4C', '#526D58', '#5F7B65', '#6D8A72'],
+        space:   ['#3B5268', '#476078', '#546F88', '#627E98'],
+        culture: ['#7C5338', '#8B5F41', '#9B6C4C', '#AB7B58'],
+        mind:    ['#674B5A', '#765767', '#866475', '#967284']
+      };
+      const group = fallbackGroups[tierKey] || fallbackGroups.history;
+      const idx = CATEGORIES.findIndex(c => c.subCategory === sub);
+      if (idx >= 0) return group[idx % 4];
+
+      const numMatch = card && String(card.cardNo || '').match(/(\d+)/);
+      const num = numMatch ? parseInt(numMatch[1], 10) : 1;
+      return group[Math.floor((num - 1) / 10) % 4];
+    }
 
     function buildDislikeListElement(dislikeCards) {
       if (dislikeCards.length === 0) {
@@ -2783,12 +2892,16 @@
           hint.textContent = tierCards.length > 0 ? `已存 ${tierCards.length}/3 張成書` : '空架';
           booksRow.appendChild(hint);
         } else {
+          const iconCfg = CATEGORY_ICON_MAP[tier.key] || CATEGORY_ICON_MAP.history;
           for (let b = 0; b < bookCount; b++) {
             const sample = tierCards[b * 3].card;
+            const spineColor = resolveSpineColor(sample, tier.key);
+            const shortSub = (sample.subCategory || tier.label).slice(0, 5);
+
             const spine = document.createElement('button');
             spine.type = 'button';
-            spine.className = 'spine-book';
-            spine.style.background = tier.palette[b % tier.palette.length];
+            spine.className = 'book-spine';
+            spine.style.setProperty('--spine-color', spineColor);
 
             if (shouldLean && b === bookCount - 1) {
               spine.classList.add('is-leaning-a');
@@ -2796,14 +2909,20 @@
               spine.classList.add('is-leaning-b');
             }
 
-            spine.title = `${sample.cardNo} · ${sample.title}`;
+            spine.title = `${sample.cardNo} · ${sample.subCategory || tier.label} · ${sample.title}`;
             spine.innerHTML = `
-              <span class="spine-gold-band"></span>
-              <span class="spine-no">${sample.cardNo}</span>
-              <span class="spine-gold-band"></span>
+              <img class="spine-base-img" src="spine-base.png" alt="" draggable="false" />
+              <span class="spine-tint" aria-hidden="true"></span>
+              <img class="spine-gold-img" src="spine-gold.png" alt="" draggable="false" />
+              <div class="spine-overlay">
+                <span class="spine-title">${shortSub}</span>
+                <span class="spine-badge-slot" aria-hidden="true">
+                  <img src="${iconCfg.src}" alt="" draggable="false" />
+                </span>
+              </div>
             `;
             spine.addEventListener('click', () => {
-              openInspectCard(sample, `${tier.label} · 精裝書脊代表`);
+              openInspectCard(sample, `${sample.subCategory || tier.label} · 精裝書脊代表`);
             });
             booksRow.appendChild(spine);
           }
