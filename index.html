@@ -1208,19 +1208,25 @@
       font-size: 14px;
     }
 
-    /* 我的圖鑑頁：復古水彩藏書閣（去啡邊、緊貼螢幕） */
+    /* 我的圖鑑頁：寬度 100% 左右貼邊，底端對齊導覽欄且不被遮擋 */
     #viewCollection {
-      padding: 0;
+      padding: 0 0 calc(60px + var(--safe-bottom)) 0;
       margin: 0;
       width: 100%;
-      min-height: calc(100dvh - 60px - var(--safe-bottom));
+      max-width: none;
+      min-height: 100dvh;
+      box-sizing: border-box;
       background: var(--bg);
     }
 
     #collectionContainer {
       width: 100%;
+      max-width: none;
+      padding: 0;
+      margin: 0;
       flex: 1;
       display: flex;
+      flex-direction: column;
     }
 
     .collection-header-meta {
@@ -1243,10 +1249,25 @@
       width: 100%;
       max-width: none;
       margin: 0;
+      padding: 0;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
       position: relative;
+    }
+
+    .bookcase-stack {
+      width: 100%;
+      max-width: none;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0;
+      border: none;
+      background: transparent;
+      overflow: hidden;
     }
 
     /* 櫃頂極窄復古小銅牌（浮貼書櫃頂緣，唔撐開額外啡邊） */
@@ -1298,11 +1319,25 @@
 
     .shelf-cubby-img {
       width: 100%;
-      margin-left: 0;
+      max-width: none;
+      height: auto;
+      margin: 0;
       display: block;
+      object-fit: fill;
       user-select: none;
       -webkit-user-drag: none;
       pointer-events: none;
+    }
+
+    .drawer-img {
+      width: 100%;
+      max-width: none;
+      height: auto;
+      margin: 0;
+      display: block;
+      object-fit: fill;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     /* 書脊容器：配合負重疊後的內格高度 */
