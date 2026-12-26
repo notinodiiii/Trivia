@@ -730,24 +730,100 @@
     }
 
     .grid-card.drawn {
-      opacity: 0.42;
-      border: 1.5px dashed rgba(246, 224, 198, 0.65);
-      background: rgba(54, 24, 18, 0.42);
-      box-shadow: none;
-      cursor: default;
-      pointer-events: none;
+      opacity: 1;
+      border: 1.5px solid rgba(235, 202, 168, 0.85);
+      background: #FAF7F2;
+      box-shadow: 0 4px 10px rgba(24, 10, 6, 0.35);
+      cursor: pointer;
+      pointer-events: auto;
     }
 
     .grid-card.drawn .grid-card-img {
       display: none;
     }
 
-    .grid-card.drawn::after {
-      content: "已翻開";
+    .grid-mini-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 28% 8% 14%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: #5C3A2B;
+      background: #FAF7F2;
+    }
+
+    .grid-mini-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .grid-mini-badge {
+      position: absolute;
+      top: 7%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28%;
+      aspect-ratio: 1 / 1;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .grid-mini-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .grid-mini-title {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-serif);
-      font-size: 10px;
-      color: #F6ECE2;
+      font-size: clamp(7px, 1.8cqw, 10px);
+      font-weight: 700;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: auto 0;
+    }
+
+    .grid-mini-no {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-serif);
+      font-size: clamp(6.5px, 1.5cqw, 8.5px);
+      color: #855A44;
       letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .grid-mini-stamp {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      z-index: 2;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(158, 71, 59, 0.88);
+      color: #FAF7F2;
+      pointer-events: none;
+    }
+
+    .grid-mini-stamp.is-skip {
+      background: rgba(120, 113, 106, 0.88);
     }
 
     /* 發牌飛出動畫（由牌疊起點逐張落位至 2x5 格子） */
@@ -1823,6 +1899,7 @@
     let state = loadState();
     let currentDeck = [];
     let drawnSlotIndexes = new Set();
+    let drawnSlotMeta = new Map(); // slotIdx -> { card, status: 'saved' | 'duplicate' | 'dislike' }
     let activeCard = null;
     let activeSlotIndex = null;
     let modalMode = 'draw';
@@ -2044,7 +2121,20 @@
         const tilt = ((Math.random() - 0.5) * 2.4).toFixed(2);
         el.style.setProperty('--tilt', `${tilt}deg`);
         el.innerHTML = `<img class="grid-card-img" src="card-back.jpg" alt="冷知識卡背" draggable="false" />`;
-        el.addEventListener('click', () => openDrawCard(idx));
+        el.addEventListener('click', () => {
+          if (drawnSlotIndexes.has(idx)) {
+            const meta = drawnSlotMeta.get(idx);
+            if (meta && meta.card) {
+              const notice =
+                meta.status === 'duplicate' ? '已翻開 · 重複卡已放入交換籌碼' :
+                meta.status === 'dislike'   ? '已翻開 · 已標記無興趣' :
+                                              '已翻開 · 已收錄進圖鑑';
+              openInspectCard(meta.card, notice);
+            }
+            return;
+          }
+          openDrawCard(idx);
+        });
         cardGrid.appendChild(el);
         return el;
       });
@@ -2143,6 +2233,7 @@
 
         currentDeck = shuffleArray(pool).slice(0, 10);
         drawnSlotIndexes.clear();
+        drawnSlotMeta.clear();
 
         cardGrid.style.display = 'grid';
         const cards = buildGridCards();
@@ -2241,10 +2332,30 @@
       cardModal.classList.add('open');
     }
 
-    function markSlotDrawn(idx) {
+    function markSlotDrawn(idx, card, status = 'saved') {
       drawnSlotIndexes.add(idx);
+      drawnSlotMeta.set(idx, { card, status });
       const cards = cardGrid.querySelectorAll('.grid-card');
-      if (cards[idx]) cards[idx].classList.add('drawn');
+      const el = cards[idx];
+      if (!el) return;
+      el.classList.add('drawn');
+
+      const catKey = resolveCategoryKey(card);
+      const iconSrc = (CATEGORY_ICON_MAP[catKey] || CATEGORY_ICON_MAP.history).src;
+      const stampText = status === 'dislike' ? '無興趣' : (status === 'duplicate' ? '重複' : '已收藏');
+      const stampCls = status === 'dislike' ? 'grid-mini-stamp is-skip' : 'grid-mini-stamp';
+
+      el.innerHTML = `
+        <div class="grid-mini-face">
+          <img class="grid-mini-bg" src="./card-front.jpg" alt="" draggable="false" />
+          <div class="grid-mini-badge" aria-hidden="true">
+            <img src="${iconSrc}" alt="" draggable="false" />
+          </div>
+          <div class="${stampCls}">${stampText}</div>
+          <div class="grid-mini-title">${card.title}</div>
+          <div class="grid-mini-no">${card.cardNo}</div>
+        </div>
+      `;
     }
 
     function handleSave() {
@@ -2253,10 +2364,12 @@
       state.drawnTodayCount += 1;
       const existing = state.savedCards.find(item => item.id === activeCard.id);
       let msg = `已收錄 ${activeCard.cardNo} 進「${activeCard.subCategory}」！`;
+      let slotStatus = 'saved';
 
       if (!existing) {
         state.savedCards.push({ id: activeCard.id, count: 1 });
       } else {
+        slotStatus = 'duplicate';
         existing.count = 2;
         if (!state.tradePile.some(t => t.id === activeCard.id && t.reason === 'duplicate')) {
           state.tradePile.push({ id: activeCard.id, reason: 'duplicate' });
@@ -2269,7 +2382,7 @@
         modalNotice.classList.add('show');
       }
 
-      markSlotDrawn(activeSlotIndex);
+      markSlotDrawn(activeSlotIndex, activeCard, slotStatus);
       saveState();
       updateQuotaUI();
       showPostAction(msg);
@@ -2289,7 +2402,7 @@
         state.tradePile.push({ id: activeCard.id, reason: 'dislike' });
       }
 
-      markSlotDrawn(activeSlotIndex);
+      markSlotDrawn(activeSlotIndex, activeCard, 'dislike');
       saveState();
       updateQuotaUI();
       showPostAction(`已移入「無興趣」，之後唔會再抽到 ${activeCard.cardNo}。`);
