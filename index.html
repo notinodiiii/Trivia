@@ -1232,8 +1232,8 @@
 
     .bookcase-wrap {
       width: 100%;
-      max-width: 420px;
-      margin: 0 auto 14px;
+      max-width: none;
+      margin: 0 0 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1263,29 +1263,49 @@
       gap: 0; /* 上下緊密無縫堆疊 */
     }
 
+    .bookcase-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-left: 4px solid #5A371E;
+      border-right: 4px solid #5A371E;
+      border-top: 4px solid #5A371E;
+      background: #4B2E1A;
+      overflow: hidden;
+    }
+
     .shelf-tier {
       position: relative;
       width: 100%;
-      margin-top: -2px; /* 消除 shelf-cubby.png 上下透明邊緣空隙，可微調 -1px ~ -4px */
+      margin-top: -11.5%; /* 壓疊上下層厚木邊，令 5 格連成一體；可按 PNG 留白微調 */
+      z-index: 1;
     }
 
     .shelf-tier:first-child {
       margin-top: 0;
+      z-index: 5;
     }
 
+    .shelf-tier:nth-child(2) { z-index: 4; }
+    .shelf-tier:nth-child(3) { z-index: 3; }
+    .shelf-tier:nth-child(4) { z-index: 2; }
+    .shelf-tier:nth-child(5) { z-index: 1; }
+
     .shelf-cubby-img {
-      width: 100%;
+      width: 104%;
+      margin-left: -2%; /* 撐盡左右側柱，避免露白邊 */
       display: block;
       user-select: none;
       -webkit-user-drag: none;
       pointer-events: none;
     }
 
-    /* 書脊容器：百分比 padding 避開左右木柱與頂底木板，Flexbox 貼底 */
+    /* 書脊容器：配合負重疊後的內格高度 */
     .books-row {
       position: absolute;
       inset: 0;
-      padding: 12% 8% 10% 8%; /* 微調：上 右 下 左（避開左右木柱與層板厚度） */
+      padding: 14% 5.5% 18% 5.5%; /* 可微調：上 右 下 左 */
       display: flex;
       align-items: flex-end;
       gap: 2px;
@@ -1380,16 +1400,18 @@
       pointer-events: none;
     }
 
-    /* 底部木抽屜：完全貼合第 5 層書架 */
+    /* 底部木抽屜：直接貼合第 5 層底板 */
     .drawer-tier {
       position: relative;
       width: 100%;
-      margin-top: -2px; /* 消除與書架底板空隙 */
+      margin-top: -10%; /* 貼實第 5 層底邊，可微調 -6% ~ -14% */
+      z-index: 6;
       cursor: pointer;
     }
 
     .drawer-img {
-      width: 100%;
+      width: 104%;
+      margin-left: -2%;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
