@@ -59,7 +59,7 @@
       --stage-bottom: 6.5%;
 
       /* 卡面頂部花環徽章與 5 分類樹懶倍率（可在本機預覽微調後寫死） */
-      --card-front-bg: url('./card-front.jpg'); /* 若實際檔名唔同，請改此處 */
+      --card-front-bg: url('./card-front.jpg');
       --badge-top: 12.5%;
       --badge-size: 18%;
       --icon-scale-history: 1;
@@ -68,95 +68,93 @@
       --icon-scale-culture: 1;
       --icon-scale-mind: 1;
       --icon-scale-default: 1;
+
+      /* ===== 藏書閣 5 層書架內籠與廢紙簍座標（相對 bookcase-bg.jpg %） ===== */
+      --shelf-left: 24%;
+      --shelf-width: 52%;
+      --shelf-height: 9.2%;
+      --shelf-1-top: 23.5%;
+      --shelf-2-top: 34.8%;
+      --shelf-3-top: 46.1%;
+      --shelf-4-top: 57.4%;
+      --shelf-5-top: 68.7%;
+
+      --trash-right: 4%;
+      --trash-bottom: 5.5%;
+      --trash-width: 22%;
     }
 
-    /* Standalone PWA 專屬微調（加到主畫面開啟時，可用高度變高，獨立對齊木枱與書櫃） */
+    /* Standalone PWA 專屬微調 */
     @media all and (display-mode: standalone) {
       :root {
         --sign-top: 1.5%;
         --sign-left: 8.5%;
         --sign-w: 37.5%;
-
         --boss-top: 6.5%;
         --boss-left: 56%;
         --boss-w: 42%;
-
         --bubble-top: 3%;
         --bubble-left: 74.5%;
-
         --deck-top: 49%;
         --deck-left: 50%;
         --deck-w: 15%;
-
         --stage-side: 7%;
         --stage-bottom: 6.5%;
       }
     }
 
-    /* 檔位 0：超修長／摺機外芒（寬高比 <= 0.44，如 Galaxy Z Fold 6 412x968） */
+    /* 檔位 0：超修長／摺機外芒 */
     @media (max-aspect-ratio: 44/100) {
       :root {
         --sign-top: -0.5%;
         --sign-left: 6.5%;
         --sign-w: 37.5%;
-
         --boss-top: 2.5%;
         --boss-left: 56%;
         --boss-w: 41%;
-
         --bubble-top: 0%;
         --bubble-left: 74.5%;
-
         --deck-top: 49%;
         --deck-left: 50%;
         --deck-w: 17%;
-
         --stage-side: 7%;
         --stage-bottom: 6.5%;
       }
     }
 
-    /* 檔位 2：方正平板直向（寬高比約 0.65 ~ 0.85，如 iPad Mini 768x1024、iPad Pro 13 1032x1376） */
+    /* 檔位 2：方正平板直向 */
     @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 85/100) {
       :root {
         --sign-top: 2%;
         --sign-left: 4.5%;
         --sign-w: 40%;
-
         --boss-top: 9.5%;
         --boss-left: 55%;
         --boss-w: 39%;
-
         --bubble-top: 6%;
         --bubble-left: 72%;
-
         --deck-top: 49%;
         --deck-left: 50%;
         --deck-w: 15%;
-
         --stage-side: 8.5%;
         --stage-bottom: 9%;
       }
     }
 
-    /* 檔位 3：超闊／摺疊展開態／橫向平板（寬高比 > 0.85，如 Z Fold 展開、橫向 iPad） */
+    /* 檔位 3：超闊／摺疊展開態／橫向平板 */
     @media (min-aspect-ratio: 86/100) {
       :root {
         --sign-top: -0.5%;
         --sign-left: 8.5%;
         --sign-w: 37.5%;
-
         --boss-top: 4.5%;
         --boss-left: 56%;
         --boss-w: 42%;
-
         --bubble-top: 1%;
         --bubble-left: 74.5%;
-
         --deck-top: 49%;
         --deck-left: 50%;
         --deck-w: 15%;
-
         --stage-side: 7%;
         --stage-bottom: 6.5%;
       }
@@ -200,27 +198,27 @@
     }
 
     @media (min-width: 600px) {
-      .app-shell:not(.collection-mode),
-      .app-shell.collection-mode {
+      .app-shell:not(.collection-mode) {
         max-width: 100%;
       }
-      .app-shell:not(.collection-mode) .bottom-nav,
-      .app-shell.collection-mode .bottom-nav {
+      .app-shell:not(.collection-mode) .bottom-nav {
         max-width: 100%;
       }
     }
 
-    /* 藏書閣模式：隱藏頂部標題列與圖 1 控件，容器大小與抽卡櫃檯 9:16 舞台保持一致 */
+    /* 頂部標題列（僅在我的圖鑑頁顯示） */
     .top-bar {
-      display: none !important;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(10px + var(--safe-top)) 16px 8px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-soft);
+      z-index: 20;
     }
 
-    .app-shell.collection-mode {
-      max-width: 100%;
-    }
-
-    .collection-legacy-chrome {
-      display: none !important;
+    .app-shell.collection-mode .top-bar {
+      display: none;
     }
 
     .brand-title {
@@ -264,17 +262,18 @@
       flex: 1;
       flex-direction: column;
       position: relative;
+      overflow: hidden;
     }
 
     .view-section.active {
       display: flex;
     }
 
-    /* 抽卡櫃檯：預設保持延伸滿版；矮闊螢幕改以高度鎖定，寧願左右留邊唔截上下 */
+    /* 抽卡櫃檯（保留原有邏輯） */
     #viewCounter {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
       --stage-base-w: 390px;
-      --stage-base-h: 693.333px; /* 390 * 16 / 9 */
+      --stage-base-h: 693.333px;
       --stage-scale: min(
         calc(100vw / var(--stage-base-w)),
         calc(var(--stage-avail-h) / var(--stage-base-h))
@@ -304,7 +303,6 @@
       display: none !important;
     }
 
-    /* 方法 A：整塊 9:16 舞台以單一比例縮放，所有 PNG 與牌陣等比放大 */
     .game-stage {
       position: relative;
       flex: 0 0 auto;
@@ -319,7 +317,6 @@
       box-shadow: none;
     }
 
-    /* 掛牌：絕對定位於 9:16 舞台左上角 */
     .signboard-quota-wrap {
       position: absolute;
       top: var(--sign-top);
@@ -353,7 +350,7 @@
       position: absolute;
       top: 61.5%;
       left: 50%;
-      width: 88%;     
+      width: 88%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -361,18 +358,16 @@
       font-size: clamp(10px, 2.8cqw, 26px);
       font-weight: 700;
       line-height: 1.2;
-      color: #4A2B1D;                /* 深焦糖啡墨水，唔好用白色 */
-      text-shadow: none;             /* 刪走原本嗰層白色發光/陰影 */
-      mix-blend-mode: multiply;      /* 關鍵！令字體同下面水彩紙底紋融合 */
-      opacity: 0.88;                 /* 略帶褪色墨水感 */
+      color: #4A2B1D;
+      mix-blend-mode: multiply;
+      opacity: 0.88;
       letter-spacing: 0.08em;
-      transform: translate(-50%, -50%);    /* 微傾少少，更有隨手寫上去嘅感覺 */
+      transform: translate(-50%, -50%);
       white-space: nowrap;
       pointer-events: none;
       text-align: center;
     }
 
-    /* 樹懶老闆疊層容器：絕對定位於書櫃前方，底邊貼住木枱面 */
     .boss-avatar-wrap {
       position: absolute;
       top: var(--boss-top);
@@ -387,7 +382,7 @@
     }
 
     .boss-layer {
-      position: absolute;      
+      position: absolute;
       height: auto;
       object-fit: contain;
       pointer-events: none;
@@ -395,47 +390,25 @@
       -webkit-user-drag: none;
     }
 
-    .boss-layer--body,
-    .sloth-boss {
-      z-index: 1;
-      top: -15%;
-      left: -30%;
-      width: 120%;
-      transform: rotate(0deg);
-    }
+    .boss-layer--body, .sloth-boss { z-index: 1; top: -15%; left: -30%; width: 120%; }
+    .boss-layer--scarf { z-index: 2; top: 6%; left: -30%; width: 120%; }
+    .boss-layer--glasses { z-index: 3; top: 7.5%; left: 12.5%; width: 57%; transform: rotate(11.5deg); }
 
-    .boss-layer--scarf {
-      z-index: 2;
-      top: 6%;
-      left: -30%;
-      width: 120%;
-      transform: rotate(0deg);
-    }
-
-    .boss-layer--glasses {
-      z-index: 3;
-      top: 7.5%;
-      left: 12.5%;
-      width: 57%;
-      transform: rotate(11.5deg);
-    }
-
-    /* 對話氣泡：絕對定位於 9:16 舞台右上木枱上方 */
     .speech-bubble {
       position: absolute;
       top: var(--bubble-top);
-      left: var(--bubble-left);            /* 呢個係「樹懶頭頂正中」嘅座標，覺得偏左/偏右就微調呢個數字 */
-      transform: translateX(-50%);       /* ★關鍵！令成個框以中心點對齊，向左右對稱伸展 */
-      width: fit-content;      /* 個框自動跟住句字長度拉闊，唔會鎖死 44.5% */
+      left: var(--bubble-left);
+      transform: translateX(-50%);
+      width: fit-content;
       z-index: 6;
-      background: #FAF3E8;              /* 溫潤奶油米白底 */
-      border: 1.5px solid #D9BBAE;      /* 淡玫瑰啡幼邊 */
-      border-radius: 14px;              /* 圓潤邊角（唔要原本右下 4px） */
-      padding: 6px 14px;       /* 左右留少少呼吸位 */
+      background: #FAF3E8;
+      border: 1.5px solid #D9BBAE;
+      border-radius: 14px;
+      padding: 6px 14px;
       font-family: var(--font-serif);
       font-size: clamp(10.5px, 3cqw, 13.5px);
       line-height: 1.38;
-      color: #4A372F;                   /* 溫柔深啡字 */
+      color: #4A372F;
       box-shadow: 0 4px 12px rgba(74, 55, 47, 0.12);
       display: flex;
       align-items: center;
@@ -444,11 +417,10 @@
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       transition: opacity 0.2s ease, transform 0.2s ease;
-      white-space: nowrap;     /* 強制唔準換行！ */      
-      max-width: 90%;          /* 保險起見：萬一第時有句超長對白都唔會衝出畫面 */      
+      white-space: nowrap;
+      max-width: 90%;
     }
 
-    /* 角仔固定喺氣泡正中間 */
     .speech-bubble::after {
       content: "";
       position: absolute;
@@ -462,9 +434,7 @@
       border-bottom: 1.5px solid #D9BBAE;
     }
 
-    .speech-bubble.pop {
-      animation: bubblePop 0.28s ease;
-    }
+    .speech-bubble.pop { animation: bubblePop 0.28s ease; }
 
     @keyframes bubblePop {
       0% { transform: translateX(-50%) scale(0.95); opacity: 0.7; }
@@ -472,7 +442,6 @@
       100% { transform: translateX(-50%) scale(1); opacity: 1; }
     }
 
-    /* 牌疊起點（Deck Anchor）：首頁即顯示於暗金預留牌框 */
     .deck-anchor {
       position: absolute;
       top: var(--deck-top);
@@ -486,9 +455,7 @@
       transition: opacity 0.26s ease, transform 0.3s ease;
     }
 
-    .deck-anchor.visible {
-      opacity: 1;
-    }
+    .deck-anchor.visible { opacity: 1; }
 
     .deck-layer {
       position: absolute;
@@ -505,10 +472,8 @@
       height: 100%;
       display: block;
       object-fit: cover;
-      object-position: center;
       pointer-events: none;
       user-select: none;
-      -webkit-user-select: none;
       -webkit-user-drag: none;
     }
 
@@ -520,7 +485,6 @@
     .deck-anchor.is-riffing .deck-layer:nth-child(odd) {
       animation: riffleLeft 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 3 both;
     }
-
     .deck-anchor.is-riffing .deck-layer:nth-child(even) {
       animation: riffleRight 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 3 both;
     }
@@ -539,7 +503,6 @@
       100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
     }
 
-    /* 桌布下半部主舞台：調高 bottom，令十張牌與按鈕穩穩入返枱布框 */
     .stage-area {
       position: absolute;
       left: var(--stage-side);
@@ -558,24 +521,7 @@
       gap: 2cqw;
       padding: 2.2cqw 1cqw 0;
     }
-
-    .deck-toolbar.show {
-      display: flex;
-    }
-
-    .deck-hint {
-      font-size: 12px;
-      font-weight: 600;
-      color: #F6ECE2;
-      font-family: var(--font-serif);
-      background: rgba(58, 30, 22, 0.62);
-      border: 1px solid rgba(235, 202, 168, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      text-shadow: 0 1px 2px rgba(20, 10, 6, 0.55);
-    }
+    .deck-toolbar.show { display: flex; }
 
     .btn-reshuffle {
       appearance: none;
@@ -588,20 +534,6 @@
       padding: 5px 14px;
       border-radius: 999px;
       cursor: pointer;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      box-shadow: 0 2px 8px rgba(20, 10, 6, 0.28);
-      transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-reshuffle:active:not(:disabled) {
-      background: rgba(126, 56, 44, 0.9);
-      transform: scale(0.97);
-    }
-
-    .btn-reshuffle:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
     }
 
     .idle-panel, .done-panel {
@@ -612,25 +544,11 @@
       border-radius: 16px;
       margin-bottom: 12px;
       box-shadow: 0 10px 26px rgba(24, 12, 8, 0.28);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
       transition: opacity 0.24s ease, transform 0.24s ease;
     }
 
-    .idle-panel.fading-out {
-      opacity: 0;
-      transform: translate3d(0, 8px, 0);
-      pointer-events: none;
-    }
-
-    .idle-panel p, .done-panel p {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin: 8px 0 18px;
-    }
+    .idle-panel.fading-out { opacity: 0; transform: translate3d(0, 8px, 0); pointer-events: none; }
+    .idle-panel p, .done-panel p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin: 8px 0 18px; }
 
     .btn-primary {
       appearance: none;
@@ -644,13 +562,6 @@
       padding: 12px 28px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(158, 71, 59, 0.25);
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-primary:hover, .btn-primary:active {
-      background: var(--primary-hover);
-      transform: translateY(1px);
     }
 
     .btn-secondary {
@@ -664,14 +575,8 @@
       padding: 10px 20px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
 
-    .btn-secondary:active {
-      background: var(--surface-alt);
-    }
-
-    /* 桌布 2x5 牌陣（改用 cqw 間距，手機與 iPad 比例一致） */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -680,20 +585,7 @@
       align-content: end;
       width: 100%;
     }
-
-    .card-grid.is-shuffling {
-      pointer-events: none;
-    }
-
-    @media (max-width: 420px) {
-      .card-grid {
-        gap: 8px 5px;
-        padding: 2px 0 6px;
-      }      
-      .boss-counter {
-        max-width: 196px;
-      }
-    }
+    .card-grid.is-shuffling { pointer-events: none; }
 
     .grid-card {
       position: relative;
@@ -707,42 +599,12 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.2s ease;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
       transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg));
     }
 
-    .grid-card-img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 10px;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .grid-card:active:not(.drawn):not(.deal-staged):not(.deal-flying) {
-      transform: translate3d(0, 0, 0) scale(0.96) rotate(0deg);
-    }
-
-    .grid-card.drawn {
-      opacity: 1;
-      border: 1.5px solid rgba(235, 202, 168, 0.85);
-      background: #FAF7F2;
-      box-shadow: 0 4px 10px rgba(24, 10, 6, 0.35);
-      cursor: pointer;
-      pointer-events: auto;
-    }
-
-    .grid-card.drawn .grid-card-img {
-      display: none;
-    }
+    .grid-card-img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; pointer-events: none; }
+    .grid-card.drawn { border: 1.5px solid rgba(235, 202, 168, 0.85); background: #FAF7F2; }
+    .grid-card.drawn .grid-card-img { display: none; }
 
     .grid-mini-face {
       position: relative;
@@ -752,79 +614,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-top: 12%; /* 令成組「樹懶＋NO.」一齊低返少少 */
+      padding-top: 12%;
       gap: 2px;
       text-align: center;
       color: #5C3A2B;
       background: #FAF7F2;
     }
+    .grid-mini-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }
+    .grid-mini-badge { position: relative; width: 56%; aspect-ratio: 1 / 1; display: grid; place-items: center; z-index: 1; }
+    .grid-mini-badge img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0.7) sepia(0.55) saturate(1.7) contrast(1.15); mix-blend-mode: multiply; }
+    .grid-mini-no { position: relative; z-index: 1; margin-top: -6px; font-family: var(--font-serif); font-size: clamp(6.5px, 1.5cqw, 8.5px); color: #855A44; }
 
-    .grid-mini-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .grid-mini-badge {
-      position: relative;
-      width: 56%;
-      aspect-ratio: 1 / 1;
-      display: grid;
-      place-items: center;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .grid-mini-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 0.55px #9A6B3F);
-      mix-blend-mode: multiply;
-    }
-
-    .grid-mini-no {
-      position: relative;
-      z-index: 1;
-      margin-top: -6px; /* 貼返近樹懶下巴（覺得仲開可改 -8px，太貼改 -4px） */
-      font-family: var(--font-serif);
-      font-size: clamp(6.5px, 1.5cqw, 8.5px);
-      color: #855A44;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-
-    /* 發牌飛出動畫（由牌疊起點逐張落位至 2x5 格子） */
-    .grid-card.deal-staged {
-      will-change: transform, opacity;
-      transition: none;
-      transform: translate3d(var(--from-x, 0px), var(--from-y, 0px), 0) rotate(var(--from-r, -4deg)) scale(0.72);
-      opacity: 0;
-      z-index: 7;
-    }
-
-    .grid-card.deal-flying {
-      will-change: transform, opacity;
-      transition:
-        transform 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--deal-delay, 0ms),
-        opacity 220ms ease-out var(--deal-delay, 0ms);
-      transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)) scale(1);
-      opacity: 1;
-      z-index: 5;
-    }
-
-    .grid-card.deal-fade {
-      animation: dealFadeIn 240ms ease both;
-    }
-
-    @keyframes dealFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes dealFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     /* 3D 翻牌 / 圖鑑詳情浮層 */
     .modal-backdrop {
@@ -842,1009 +643,365 @@
       opacity: 0;
       transition: opacity 0.25s ease;
     }
+    .modal-backdrop.open { display: flex; opacity: 1; }
 
-    .modal-backdrop.open {
-      display: flex;
-      opacity: 1;
-    }
-
-    .flip-scene {
-      width: min(380px, 92vw);
-      aspect-ratio: 2 / 3;
-      max-height: 76dvh;
-      perspective: 1200px;
-    }
-
-    .flip-card {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .flip-card.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 12px;
-      box-shadow: var(--shadow-elevated);
-      overflow: hidden;
-    }
-
-    .flip-back {
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    .flip-back-img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 12px;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-user-drag: none;
-    }
-
+    .flip-scene { width: min(380px, 92vw); aspect-ratio: 2 / 3; max-height: 76dvh; perspective: 1200px; }
+    .flip-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; box-shadow: var(--shadow-elevated); overflow: hidden; }
+    .flip-back { background: var(--bg); display: flex; align-items: center; justify-content: center; }
+    .flip-back-img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
     .flip-front {
       aspect-ratio: 2 / 3;
       background-color: #FAF7F2;
       background-image: var(--card-front-bg);
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
       border: 2px solid var(--primary);
       transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
-      /* 頂部避開花環，左右收窄避開金邊，底部留位畀分類同 NO. */
       padding: 45% 13.3% 16%;
     }
-
-    .flip-front-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-      z-index: 0;
-    }
-
-    .flip-front::before {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px solid rgba(158, 71, 59, 0.25);
-      border-radius: 8px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* 卡面頂部月桂花環留白位：純 CSS 置中徽章疊層 */
-    .card-category-badge {
-      position: absolute;
-      left: 50%;
-      top: var(--badge-top);
-      transform: translateX(-50%);
-      width: var(--badge-size);
-      aspect-ratio: 1 / 1;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .card-category-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      transform: scale(var(--icon-scale, var(--icon-scale-default)));
-      transform-origin: center center;
-      /* 加深線條與對比，並補上貼近墨水色嘅柔和陰影 */
-      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 0.55px #9A6B3F);
-      mix-blend-mode: multiply; /* 若透明底 PNG 邊緣仲有白邊，可改為 normal */
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
+    .flip-front-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+    .card-category-badge { position: absolute; left: 50%; top: var(--badge-top); transform: translateX(-50%); width: var(--badge-size); aspect-ratio: 1 / 1; display: grid; place-items: center; z-index: 2; pointer-events: none; }
+    .card-category-badge img { width: 100%; height: 100%; object-fit: contain; transform: scale(var(--icon-scale, var(--icon-scale-default))); mix-blend-mode: multiply; }
     .flip-front[data-cat-key="history"] { --icon-scale: var(--icon-scale-history); }
     .flip-front[data-cat-key="nature"]  { --icon-scale: var(--icon-scale-nature); }
     .flip-front[data-cat-key="space"]   { --icon-scale: var(--icon-scale-space); }
     .flip-front[data-cat-key="culture"] { --icon-scale: var(--icon-scale-culture); }
     .flip-front[data-cat-key="mind"]    { --icon-scale: var(--icon-scale-mind); }
 
-    /* 本機預覽用：花環微調列（可一鍵隱藏，上線前可移除） */
-    .badge-tuner-bar {
-      display: none;
-      margin-top: 10px;
-      width: min(300px, 82vw);
-      background: rgba(250, 247, 242, 0.96);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 11.5px;
-      color: var(--text-main);
-      box-shadow: var(--shadow-card);
-    }
+    .badge-tuner-bar { display: none; margin-top: 10px; width: min(300px, 82vw); background: rgba(250, 247, 242, 0.96); border: 1px solid var(--border-soft); border-radius: 12px; padding: 10px 12px; font-size: 11.5px; }
     .badge-tuner-bar.open { display: block; }
-    .badge-tuner-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .badge-tuner-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 5px;
-    }
+    .badge-tuner-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+    .badge-tuner-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
     .badge-tuner-row span { width: 84px; flex-shrink: 0; }
     .badge-tuner-row input[type="range"] { flex: 1; accent-color: var(--primary); }
 
-    .card-title {
-      font-family: var(--font-serif);
-      /* 標題獨立字級與左右收窄，避免長標題撞到花環／金邊 */
-      font-size: clamp(13.5px, 3.5vw, 16.5px);
-      font-weight: 700;
-      line-height: 1.34;
-      color: #5C3A2B;
-      width: 88%;
-      margin: 15px auto 10px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
+    .card-title { font-family: var(--font-serif); font-size: clamp(13.5px, 3.5vw, 16.5px); font-weight: 700; line-height: 1.34; color: #5C3A2B; width: 88%; margin: 15px auto 10px; text-align: center; position: relative; z-index: 2; }
+    .card-body { font-size: clamp(12.5px, 3.4vw, 14.5px); line-height: 1.68; color: #855A44; width: 100%; margin: 0; padding-left: 8px; flex: 1; overflow-y: auto; position: relative; z-index: 2; }
+    .card-footer-meta { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; z-index: 2; }
+    .card-tag { font-family: var(--font-serif); font-size: 12px; font-weight: 700; color: #5C3A2B; }
+    .card-no { font-family: var(--font-serif); font-size: 11px; color: #855A44; }
 
-    .card-body {
-      /* 內文獨立設定，保持原有閱讀大小 */
-      font-size: clamp(12.5px, 3.4vw, 14.5px);
-      line-height: 1.68;
-      color: #855A44;
-      width: 100%;
-      margin: 0;
-      padding-left: 8px; /* 想再右啲就加大，例如 12px */
-      flex: 1;
-      overflow-y: auto;
-      position: relative;
-      z-index: 2;
-    }
+    .modal-outer-actions { display: flex; gap: 12px; width: min(380px, 92vw); margin-top: 14px; z-index: 2; }
+    .modal-outer-actions button { flex: 1; padding: 12px 14px; border-radius: 12px; font-family: var(--font-serif); font-size: 15px; font-weight: 700; cursor: pointer; }
+    .modal-outer-actions .btn-save { background: var(--primary); color: #FAF7F2; border: 1.5px solid var(--primary); }
+    .modal-outer-actions .btn-skip { background: #FAF7F2; color: var(--text-main); border: 1.5px solid rgba(235, 202, 168, 0.85); }
+    .modal-outer-actions .btn-close-modal { width: 100%; background: var(--primary); color: #FAF7F2; border: none; }
 
-    /* 分類（上）＋ NO.（下）：純文字置中於卡面下方中間 */
-    .card-footer-meta {
-      margin-top: auto;
-      padding-top: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      position: relative;
-      z-index: 2;
-      pointer-events: none;
-    }
+    .card-notice { font-size: 12px; color: var(--primary); background: var(--surface-alt); border-radius: 8px; padding: 6px 10px; margin-top: 8px; text-align: center; font-weight: 600; display: none; position: relative; z-index: 1; }
+    .card-notice.show { display: block; }
 
-    .card-tag {
-      font-family: var(--font-serif);
-      font-size: 12px;
-      font-weight: 700;
-      color: #5C3A2B;
-      background: transparent;
-      padding: 0;
-      border-radius: 0;
-      letter-spacing: 0.08em;
-      text-align: center;
-    }
+    .post-action-bar { display: none; margin-top: 14px; background: var(--bg); border-radius: 14px; padding: 14px 16px; width: min(380px, 92vw); text-align: center; border: 1px solid var(--border-soft); }
+    .post-action-bar.show { display: block; }
+    .post-action-msg { font-family: var(--font-serif); font-size: 14px; color: var(--text-main); margin: 0 0 12px; }
+    .post-action-btns { display: flex; gap: 10px; }
+    .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
 
-    .card-no {
-      font-family: var(--font-serif);
-      font-size: 11px;
-      font-weight: 600;
-      color: #855A44;
-      letter-spacing: 0.1em;
-      text-align: center;
-    }
-
-    /* 卡外下方操作列：收藏／無興趣、檢視關閉按鈕 */
-    .modal-outer-actions {
-      display: flex;
-      gap: 12px;
-      width: min(380px, 92vw);
-      margin-top: 14px;
-      z-index: 2;
-    }
-
-    .modal-outer-actions button {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-family: var(--font-serif);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-card);
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .modal-outer-actions .btn-save {
-      background: var(--primary);
-      color: #FAF7F2;
-      border: 1.5px solid var(--primary);
-    }
-
-    .modal-outer-actions .btn-skip {
-      background: #FAF7F2;
-      color: var(--text-main);
-      border: 1.5px solid rgba(235, 202, 168, 0.85);
-    }
-
-    .modal-outer-actions .btn-close-modal {
-      width: 100%;
-      background: var(--primary);
-      color: #FAF7F2;
-      border: none;
-    }
-
-    .card-notice {
-      font-size: 12px;
-      color: var(--primary);
-      background: var(--surface-alt);
-      border-radius: 8px;
-      padding: 6px 10px;
-      margin-top: 8px;
-      text-align: center;
-      font-weight: 600;
-      display: none;
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-notice.show {
-      display: block;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-actions button {
-      flex: 1;
-      padding: 11px 10px;
-      border-radius: 10px;
-      font-family: var(--font-serif);
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-save {
-      background: var(--primary);
-      color: #FAF7F2;
-      border: 1.5px solid var(--primary);
-    }
-
-    .btn-save:active {
-      background: var(--primary-hover);
-      transform: scale(0.98);
-    }
-
-    .btn-skip {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1.5px solid rgba(120, 113, 106, 0.45);
-    }
-
-    .btn-skip:active {
-      background: rgba(120, 113, 106, 0.1);
-      transform: scale(0.98);
-    }
-
-    .btn-close-modal {
-      width: 100%;
-      background: var(--primary);
-      color: #FAF7F2;
-      border: none;
-    }
-
-    .post-action-bar {
-      display: none;
-      margin-top: 14px;
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 14px 16px;
-      width: min(380px, 92vw);
-      text-align: center;
-      box-shadow: var(--shadow-elevated);
-      border: 1px solid var(--border-soft);
-    }
-
-    .post-action-bar.show {
-      display: block;
-    }
-
-    .post-action-msg {
-      font-family: var(--font-serif);
-      font-size: 14px;
-      color: var(--text-main);
-      margin: 0 0 12px;
-      line-height: 1.5;
-    }
-
-    .post-action-btns {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .post-action-btns button {
-      flex: 1;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
-    /* 我的圖鑑頁：100% 鎖死一屏、零滑動 */
+    /* ===== 重構：我的圖鑑／藏書閣（鎖死一屏、固定 9:16 背景 + 動態書脊 + 廢紙簍） ===== */
     #viewCollection {
-      --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
+      height: calc(100dvh - 60px - var(--safe-bottom));
+      max-height: calc(100dvh - 60px - var(--safe-bottom));
       padding: 0;
       margin: 0;
-      width: 100%;
-      height: var(--stage-avail-h);
-      max-height: var(--stage-avail-h);
-      box-sizing: border-box;
-      background: var(--bg);
-      align-items: center;
-      justify-content: flex-end;
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
-    }
-
-    #collectionContainer {
-      width: 100%;
-      /* 同抽卡櫃檯 9:16 舞台一致：手機滿寬，電腦／闊螢幕依可用高度鎖定 9:16 闊度 */
-      max-width: min(100vw, calc(var(--stage-avail-h) * 9 / 16));
-      min-height: var(--stage-avail-h);
-      padding: 0;
-      margin: 0 auto;
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .collection-header-meta {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-      padding: 2px 14px 8px;
+      justify-content: center;
+      background-color: var(--bg);
     }
 
-    #viewCollection .taste-stats-box,
-    #viewCollection .filter-scroll,
-    #viewCollection .sub-tabs {
-      margin-left: 12px;
-      margin-right: 12px;
-    }
-
-    .bookcase-wrap {
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      padding: 0;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
+    .bookcase-stage {
       position: relative;
-      overflow-x: hidden;
-    }
-
-    .bookcase-stack {
-      width: 100%;
-      max-width: none;
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 0;
-      border: none;
-      background: transparent;
+      height: 100%;
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      margin: 0 auto;
       overflow: hidden;
-      transform: scaleX(1.13);
-      transform-origin: center top;
+      container-type: inline-size;
+      background-color: var(--bg);
+      box-shadow: 0 10px 30px rgba(44, 37, 34, 0.14);
     }
 
-    /* 櫃頂極窄復古小銅牌（浮貼書櫃頂緣，唔撐開額外啡邊） */
-    .bookcase-top-plaque {
-      position: absolute;
-      top: calc(4px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-serif);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #3A2514;
-      background: linear-gradient(180deg, #E3C484 0%, #B48A42 58%, #8B6323 100%);
-      border: 1px solid rgba(62, 38, 14, 0.65);
-      border-radius: 5px;
-      padding: 2px 12px;
-      line-height: 1.35;
-      box-shadow: 0 2px 5px rgba(24, 12, 6, 0.25);
-      z-index: 10;
-    }
-
-    .bookcase-stack {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      border: none;
-      background: transparent;
-      overflow: hidden;
-    }
-
-    .shelf-tier {
-      position: relative;
-      width: 100%;
-      margin-top: -11.5%;
-      z-index: 1;
-    }
-
-    .shelf-tier:first-child {
-      margin-top: 0;
-      z-index: 5;
-    }
-
-    .shelf-tier:nth-child(2) { z-index: 4; }
-    .shelf-tier:nth-child(3) { z-index: 3; }
-    .shelf-tier:nth-child(4) { z-index: 2; }
-    .shelf-tier:nth-child(5) { z-index: 1; }
-
-    .shelf-cubby-img {
-      width: 100%;
-      max-width: none;
-      height: auto;
-      margin: 0;
-      display: block;
-      object-fit: fill;
-      user-select: none;
-      -webkit-user-drag: none;
-      pointer-events: none;
-    }
-
-    .drawer-img {
-      width: 100%;
-      max-width: none;
-      height: auto;
-      margin: 0;
-      display: block;
-      object-fit: fill;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    /* 書脊容器：配合負重疊後的內格高度 */
-    .books-row {
+    .bookcase-bg-img {
       position: absolute;
       inset: 0;
-      padding: 14% 5.5% 18% 5.5%; /* 可微調：上 右 下 左 */
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    /* 每層黃銅色大類別銘牌：可改 bottom / top 壓在木板邊緣 */
-    .shelf-brass-plaque {
-      position: absolute;
-      left: 50%;
-      bottom: 3.5%; /* 微調銘牌上下位置 */
-      transform: translateX(-50%);
-      z-index: 4;
-      font-family: var(--font-serif);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #3A2514;
-      background: linear-gradient(180deg, #DFBE7D 0%, #B2883F 60%, #8A6222 100%);
-      border: 1px solid rgba(66, 40, 14, 0.65);
-      border-radius: 3px;
-      padding: 1px 8px;
-      line-height: 1.3;
-      box-shadow: 0 1px 3px rgba(24, 12, 6, 0.35);
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    /* 精裝燙金風書脊佔位（每 3 張已收藏卡 = 1 本） */
-    .spine-book {
-      position: relative;
-      flex: 0 0 auto;
-      width: 26px; /* 24px–28px */
-      height: 88%; /* 略低於層架內高 */
-      border: 1px solid rgba(48, 26, 14, 0.65);
-      border-radius: 2px 3px 1px 1px;
-      padding: 4px 2px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      color: #F3D99E;
-      font-family: var(--font-serif);
-      box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.32), 1px 0 2px rgba(20, 10, 5, 0.25);
-      transition: transform 0.18s ease, filter 0.18s ease;
-      user-select: none;
-    }
-
-    .spine-book:hover,
-    .spine-book:active {
-      filter: brightness(1.1);
-      z-index: 3;
-    }
-
-    .spine-book.is-leaning-a {
-      transform-origin: bottom center;
-      transform: rotate(8deg);
-      margin-left: 3px;
-    }
-
-    .spine-book.is-leaning-b {
-      transform-origin: bottom center;
-      transform: rotate(-6deg);
-      margin-left: 2px;
-    }
-
-    .spine-gold-band {
-      width: 78%;
-      height: 2px;
-      background: linear-gradient(90deg, #B68A3E, #F3D99E, #B68A3E);
-      border-radius: 1px;
-    }
-
-    .spine-no {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      font-size: 7.5px;
-      letter-spacing: 0.04em;
-      line-height: 1;
-      overflow: hidden;
-      max-height: 66%;
-    }
-
-    .spine-empty-hint {
-      font-family: var(--font-serif);
-      font-size: 10px;
-      color: rgba(247, 236, 226, 0.5);
-      margin: auto auto 4px;
-      letter-spacing: 0.08em;
-      pointer-events: none;
-    }
-
-    /* 底部木抽屜：直接貼合第 5 層底板 */
-    .drawer-tier {
-      position: relative;
       width: 100%;
-      margin-top: -10%; /* 貼實第 5 層底邊，可微調 -6% ~ -14% */
-      z-index: 6;
-      cursor: pointer;
-    }
-
-    .drawer-img {
-      width: 100%;
-      margin-left: 0;
+      height: 100%;
+      object-fit: cover;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
+      pointer-events: none;
     }
 
-    .drawer-label-badge {
+    .bookcase-top-plaque {
       position: absolute;
+      top: 2.2%;
       left: 50%;
-      bottom: 7%;
       transform: translateX(-50%);
+      z-index: 6;
       font-family: var(--font-serif);
-      font-size: 10px;
+      font-size: clamp(10px, 3cqw, 13px);
       font-weight: 700;
+      letter-spacing: 0.08em;
       color: #3A2514;
-      background: linear-gradient(180deg, #DFBE7D 0%, #B2883F 60%, #8A6222 100%);
-      border: 1px solid rgba(66, 40, 14, 0.65);
-      border-radius: 3px;
-      padding: 1.5px 10px;
+      background: linear-gradient(180deg, #E3C484 0%, #B48A42 58%, #8B6323 100%);
+      border: 1px solid rgba(62, 38, 14, 0.72);
+      border-radius: 6px;
+      padding: 3px 12px;
+      box-shadow: 0 3px 8px rgba(24, 12, 6, 0.35);
       white-space: nowrap;
       pointer-events: none;
     }
 
-    .drawer-panel {
-      width: 100%;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      background: #EFE3D3;
-      border-left: 3px solid #7A4F2B;
-      border-right: 3px solid #7A4F2B;
-      border-bottom: 3px solid #5B381D;
-      border-radius: 0 0 10px 10px;
-      transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-    }
-
-    .drawer-panel.open {
-      max-height: 240px;
-      opacity: 1;
-      overflow: hidden;
-    }
-
-    .drawer-panel-inner {
-      padding: 10px;
+    .shelf-layer {
+      position: absolute;
+      left: var(--shelf-left);
+      width: var(--shelf-width);
+      height: var(--shelf-height);
+      z-index: 3;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 2px;
+      padding: 0 1.2% 2%;
+      overflow: visible;
     }
 
-    .taste-stats-box {
-      background: #FFFDF9;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      margin-bottom: 10px;
+    .shelf-layer[data-shelf="1"] { top: var(--shelf-1-top); }
+    .shelf-layer[data-shelf="2"] { top: var(--shelf-2-top); }
+    .shelf-layer[data-shelf="3"] { top: var(--shelf-3-top); }
+    .shelf-layer[data-shelf="4"] { top: var(--shelf-4-top); }
+    .shelf-layer[data-shelf="5"] { top: var(--shelf-5-top); }
+
+    .shelf-brass-plaque {
+      position: absolute;
+      top: -16%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-family: var(--font-serif);
+      font-size: clamp(7.5px, 2.2cqw, 10px);
+      font-weight: 700;
+      color: #3A2514;
+      background: linear-gradient(180deg, #DFBE7D 0%, #B2883F 60%, #8A6222 100%);
+      border: 1px solid rgba(66, 40, 14, 0.7);
+      border-radius: 3px;
+      padding: 1px 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .book-spine {
+      position: relative;
+      flex: 0 0 auto;
+      width: clamp(13px, 3.6cqw, 19px);
+      height: 88%;
+      border-radius: 2px 3px 1px 1px;
       overflow: hidden;
-    }
-
-    .taste-stats-toggle {
-      width: 100%;
-      border: none;
-      background: transparent;
-      padding: 10px 12px;
+      cursor: pointer;
+      border: 1px solid rgba(46, 26, 15, 0.55);
+      box-shadow: 1px 0 2px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, filter 0.16s ease;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-serif);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
+      justify-content: center;
     }
 
-    .taste-stats-toggle span.arrow {
-      font-size: 11px;
-      color: var(--text-muted);
+    .book-spine:hover,
+    .book-spine:active {
+      filter: brightness(1.08);
+      z-index: 4;
+    }
+
+    .book-spine.lean-last {
+      transform: rotate(7deg);
+      transform-origin: bottom left;
+    }
+
+    .book-spine.lean-prev {
+      transform: rotate(3.5deg);
+      transform-origin: bottom left;
+    }
+
+    .spine-base-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .spine-tint-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0.24;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .spine-gold-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .spine-title-text {
+      position: relative;
+      z-index: 2;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: var(--font-serif);
+      font-size: clamp(6.5px, 1.9cqw, 8.5px);
+      font-weight: 700;
+      line-height: 1;
+      color: #2E1D12;
+      max-height: 74%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      text-shadow: 0 0 1px rgba(250, 247, 242, 0.55);
+    }
+
+    /* 獨立廢紙簍按鈕 */
+    .trash-bin-btn {
+      position: absolute;
+      right: var(--trash-right);
+      bottom: var(--trash-bottom);
+      width: var(--trash-width);
+      aspect-ratio: 1 / 1;
+      z-index: 7;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(0 6px 12px rgba(20, 10, 5, 0.4));
       transition: transform 0.2s ease;
     }
 
-    .taste-stats-box.open .taste-stats-toggle span.arrow {
-      transform: rotate(180deg);
-    }
-
-    .taste-stats-body {
-      display: none;
-      padding: 0 12px 12px;
-      border-top: 1px dashed var(--border-soft);
-    }
-
-    .taste-stats-box.open .taste-stats-body {
-      display: block;
-    }
-
-    .taste-row {
-      margin-top: 9px;
-    }
-
-    .taste-row-text {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .taste-row-counts {
-      color: var(--text-muted);
-      font-size: 11.5px;
-    }
-
-    .taste-bar-track {
-      height: 6px;
-      background: #ECE6DF;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-    }
-
-    .taste-bar-save {
-      background: var(--primary);
+    .trash-bin-btn img {
+      width: 100%;
       height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    .taste-bar-skip {
-      background: #B9B0A6;
-      height: 100%;
-    }
-
-    .filter-scroll {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 2px 2px 10px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    .filter-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-pill {
-      flex-shrink: 0;
-      border: 1px solid var(--border-soft);
-      background: #FFFDF9;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
+    .trash-count-badge {
+      position: absolute;
+      top: 4%;
+      right: 6%;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
       border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-pill.active {
       background: var(--primary);
-      border-color: var(--primary);
       color: #FAF7F2;
-    }
-
-    .sub-tabs {
-      display: flex;
-      background: var(--surface-alt);
-      border-radius: 10px;
-      padding: 3px;
-      margin: 0 0 12px;
-    }
-
-    .sub-tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
       font-family: var(--font-serif);
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .sub-tab-btn.active {
-      background: #FFFDF9;
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(44, 37, 34, 0.08);
-    }
-
-    .album-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding-bottom: 16px;
-    }
-
-    .album-slot {
-      background: #FFFDF9;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 11px 11px 10px;
-      min-height: 122px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(44, 37, 34, 0.04);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .album-slot:active {
-      transform: scale(0.97);
-    }
-
-    .album-slot.locked {
-      background: rgba(243, 230, 227, 0.42);
-      border-style: dashed;
-      border-color: rgba(120, 113, 106, 0.3);
-      cursor: default;
-      box-shadow: none;
-      min-height: 88px;
-    }
-
-    .album-slot.locked:active {
-      transform: none;
-    }
-
-    .album-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      margin-bottom: 6px;
-    }
-
-    .album-no {
-      font-family: var(--font-serif);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.04em;
-    }
-
-    .album-slot.locked .album-no {
-      color: var(--text-muted);
-    }
-
-    .album-cat {
       font-size: 10px;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      padding: 1.5px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 90px;
-    }
-
-    .album-title {
-      font-family: var(--font-serif);
-      font-size: 13px;
       font-weight: 700;
-      line-height: 1.38;
-      color: var(--text-main);
-      margin: 0 0 8px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      line-height: 18px;
+      text-align: center;
+      border: 1px solid #FAF7F2;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .trash-bin-btn.bounce {
+      animation: trashBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes trashBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12) translateY(-4px); }
+      70% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
+    /* 廢紙簍清單 Modal（僅內部可捲動） */
+    .trash-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 37, 34, 0.62);
+      backdrop-filter: blur(3px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .trash-modal-backdrop.open { display: flex; }
+
+    .trash-modal-card {
+      width: min(420px, 92vw);
+      max-height: 76dvh;
+      background: var(--bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
     }
 
-    .album-locked-label {
-      font-family: var(--font-serif);
-      font-size: 11.5px;
-      color: var(--text-muted);
-      text-align: center;
-      margin: auto 0;
-      letter-spacing: 0.04em;
-    }
-
-    .album-foot {
+    .trash-modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .col-count-badge {
-      font-size: 10.5px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      font-family: var(--font-serif);
       font-weight: 700;
-      color: var(--bg);
-      background: var(--primary);
-      padding: 2px 7px;
-      border-radius: 999px;
+      color: var(--text-main);
     }
 
-    .col-trade-badge {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--primary);
+    .trash-modal-close {
+      border: none;
       background: var(--surface-alt);
-      border: 1px solid var(--border-soft);
-      padding: 1.5px 7px;
-      border-radius: 999px;
+      color: var(--primary);
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
     }
 
-    .collection-list {
+    .trash-modal-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding-bottom: 16px;
     }
 
     .col-card {
       background: #FFFDF9;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 13px 14px 11px;
-      box-shadow: 0 2px 8px rgba(44, 37, 34, 0.04);
+      padding: 11px 12px;
       cursor: pointer;
     }
-
-    .col-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      gap: 8px;
-    }
-
-    .col-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .col-card-title {
-      font-family: var(--font-serif);
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 5px;
-      color: var(--text-main);
-    }
-
-    .col-card-body {
-      font-size: 13px;
-      line-height: 1.58;
-      color: #4F4742;
-      margin: 0 0 8px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .col-card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .btn-text-action {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 2px 4px;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13.5px;
-      padding: 36px 20px;
-      line-height: 1.6;
-    }
+    .col-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .album-no { font-family: var(--font-serif); font-size: 11px; font-weight: 700; color: var(--primary); }
+    .col-card-title { font-family: var(--font-serif); font-size: 14px; font-weight: 700; margin: 0 0 4px; color: var(--text-main); }
+    .col-card-body { font-size: 12.5px; line-height: 1.5; color: #4F4742; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .col-card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); }
+    .btn-text-action { background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 2px 4px; }
+    .empty-state { text-align: center; color: var(--text-muted); font-size: 13px; padding: 28px 16px; line-height: 1.6; }
 
     /* 底部雙 Tab 導覽列 */
     .bottom-nav {
@@ -1878,49 +1035,14 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: color 0.15s ease;
     }
-
-    .nav-item.active {
-      color: var(--primary);
-    }
-
-    .nav-icon {
-      width: 22px;
-      height: 22px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .flip-card, .grid-card, .speech-bubble, .idle-panel, .deck-anchor {
-        transition: opacity 0.2s ease !important;
-        animation: none !important;
-      }
-      .deck-anchor.is-riffing .deck-layer {
-        animation: none !important;
-      }
-      .grid-card.deal-staged,
-      .grid-card.deal-flying {
-        transition: opacity 0.2s ease !important;
-        transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)) !important;
-      }
-      .grid-card.deal-fade {
-        animation: dealFadeIn 0.2s ease both !important;
-      }
-    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { width: 22px; height: 22px; }
   </style>
 </head>
 <body>
   <div class="app-shell" id="appShell">
-    <!-- 頂部狀態列（我的圖鑑頁顯示） -->
-    <header class="top-bar">
-      <div class="brand-title">
-        <span class="brand-dot"></span>
-        <span>慢半拍冷知識</span>
-      </div>
-      <div class="quota-badge" id="topQuotaBadge">今日額度：0 / 5</div>
-    </header>
-
-    <!-- 分頁 1：抽卡櫃檯 -->
+    <!-- 分頁 1：抽卡櫃檯（維持原有邏輯） -->
     <main id="viewCounter" class="view-section active">
       <div class="game-stage" id="gameStage">
         <div class="signboard-quota-wrap">
@@ -1936,11 +1058,8 @@
           <img class="boss-layer boss-layer--glasses" src="sloth-glasses.png" alt="金絲圓框眼鏡" draggable="false" />
         </div>
 
-        <div class="speech-bubble" id="bossBubble">
-          今日又嚟聽冷知識呀？
-        </div>
+        <div class="speech-bubble" id="bossBubble">今日又嚟聽冷知識呀？</div>
 
-        <!-- 牌疊起點（Deck Anchor）：4 層卡背疊加於暗金預留牌框 -->
         <div class="deck-anchor visible" id="deckAnchor" aria-hidden="true">
           <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
           <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
@@ -1970,31 +1089,33 @@
       </div>
     </main>
 
-    <!-- 分頁 2：我的圖鑑（藏書閣滿版模式） -->
+    <!-- 分頁 2：我的圖鑑／藏書閣（固定比例背景 + 動態書脊 + 廢紙簍） -->
     <main id="viewCollection" class="view-section">
-      <div class="collection-legacy-chrome" aria-hidden="true">
-        <div class="collection-header-meta">
-          <span id="albumProgressText">集卡進度：0 / 200</span>
-          <span id="tradeCountText">交換籌碼：0</span>
+      <div class="bookcase-stage" id="bookcaseStage">
+        <img class="bookcase-bg-img" src="bookcase-bg.jpg" alt="藏書閣書架" draggable="false" />
+        <div class="bookcase-top-plaque" id="albumProgressText">已收錄 0 / 200</div>
+
+        <div class="shelf-layer" data-shelf="1">
+          <div class="shelf-brass-plaque">歷史與社會</div>
+        </div>
+        <div class="shelf-layer" data-shelf="2">
+          <div class="shelf-brass-plaque">自然與身體</div>
+        </div>
+        <div class="shelf-layer" data-shelf="3">
+          <div class="shelf-brass-plaque">空間與物質</div>
+        </div>
+        <div class="shelf-layer" data-shelf="4">
+          <div class="shelf-brass-plaque">文化、語言與飲食</div>
+        </div>
+        <div class="shelf-layer" data-shelf="5">
+          <div class="shelf-brass-plaque">現代運作與心智</div>
         </div>
 
-        <section class="taste-stats-box" id="tasteStatsBox">
-          <button class="taste-stats-toggle" id="tasteStatsToggle" type="button">
-            <span>我的口味統計</span>
-            <span class="arrow">▼</span>
-          </button>
-          <div class="taste-stats-body" id="tasteStatsBody"></div>
-        </section>
-
-        <div class="filter-scroll" id="categoryFilterBar"></div>
-
-        <div class="sub-tabs">
-          <button class="sub-tab-btn active" id="tabSavedBtn">已收藏</button>
-          <button class="sub-tab-btn" id="tabTradeBtn">無興趣</button>
-        </div>
+        <button class="trash-bin-btn" id="trashBinBtn" type="button" aria-label="無興趣廢紙簍">
+          <img id="trashBinImg" src="trash-empty.png" alt="廢紙簍" draggable="false" />
+          <span class="trash-count-badge" id="trashCountBadge">0</span>
+        </button>
       </div>
-
-      <div id="collectionContainer"></div>
     </main>
 
     <!-- 底部雙 Tab 導覽列 -->
@@ -2014,6 +1135,17 @@
         <span>我的圖鑑</span>
       </button>
     </nav>
+  </div>
+
+  <!-- 廢紙簍清單 Modal（僅內部可捲動） -->
+  <div class="trash-modal-backdrop" id="trashModal" role="dialog" aria-modal="true" aria-label="無興趣清單">
+    <div class="trash-modal-card">
+      <div class="trash-modal-head">
+        <span id="trashModalTitle">無興趣廢紙簍（0）</span>
+        <button class="trash-modal-close" id="btnCloseTrashModal" type="button">關閉</button>
+      </div>
+      <div class="trash-modal-body" id="trashModalBody"></div>
+    </div>
   </div>
 
   <!-- 3D 翻牌 / 圖鑑詳情浮層 -->
@@ -2047,15 +1179,14 @@
       <button class="btn-close-modal" id="btnCloseInspect">關閉卡面</button>
     </div>
 
-    <!-- 本機預覽用：微調 --badge-top 與目前分類 --icon-scale -->
     <div class="badge-tuner-bar" id="badgeTunerBar">
       <div class="badge-tuner-head">
         <span>花環徽章微調（本機）</span>
         <button type="button" class="btn-text-action" id="btnToggleBadgeTuner">隱藏</button>
       </div>
       <div class="badge-tuner-row">
-        <span>Top (<code id="tunerTopVal">7.2%</code>)</span>
-        <input id="tunerTopRange" type="range" min="0" max="24" step="0.2" value="7.2" />
+        <span>Top (<code id="tunerTopVal">12.5%</code>)</span>
+        <input id="tunerTopRange" type="range" min="0" max="24" step="0.2" value="12.5" />
       </div>
       <div class="badge-tuner-row">
         <span>Scale (<code id="tunerScaleVal">1.00</code>)</span>
@@ -2106,15 +1237,6 @@
     const ACTIVE_CARDS = (typeof TRIVIA_CARDS !== 'undefined' ? TRIVIA_CARDS : []).filter(c => c.active !== false);
     const CATEGORIES = typeof TRIVIA_CATEGORIES !== 'undefined' ? TRIVIA_CATEGORIES : [];
 
-    function padNo(num) {
-      return `NO.${String(num).padStart(3, '0')}`;
-    }
-
-    function getCategoryBySlot(num) {
-      const idx = Math.floor((num - 1) / 10);
-      return CATEGORIES[idx] || { mainCategory: '', subCategory: '未上線' };
-    }
-
     function findCardById(id) {
       return ACTIVE_CARDS.find(c => String(c.id) === String(id));
     }
@@ -2160,19 +1282,16 @@
     let state = loadState();
     let currentDeck = [];
     let drawnSlotIndexes = new Set();
-    let drawnSlotMeta = new Map(); // slotIdx -> { card, status: 'saved' | 'duplicate' | 'dislike' }
+    let drawnSlotMeta = new Map();
     let activeCard = null;
     let activeSlotIndex = null;
     let modalMode = 'draw';
-    let currentColSubTab = 'saved';
-    let selectedSubCategory = '全部';
     let isShufflingDeck = false;
     let animTimers = [];
     let activeAnimations = [];
 
     const appShell = document.getElementById('appShell');
     const quotaBadge = document.getElementById('quotaBadge');
-    const topQuotaBadge = document.getElementById('topQuotaBadge');
     const bossBubble = document.getElementById('bossBubble');
     const bossAvatar = document.getElementById('bossAvatar');
     const deckAnchor = document.getElementById('deckAnchor');
@@ -2194,7 +1313,6 @@
       culture: { src: './sloth-cat-culture.png', varName: '--icon-scale-culture', label: '文化、語言與飲食' },
       mind:    { src: './sloth-cat-mind.png',    varName: '--icon-scale-mind',    label: '現代運作與心智' }
     };
-
     const CATEGORY_KEYS = ['history', 'nature', 'space', 'culture', 'mind'];
 
     function resolveCategoryKey(cardOrSub = '') {
@@ -2209,26 +1327,20 @@
       if (/文化|語言|飲食|神話|禁忌|奇人|奇事|民俗|藝術|文字|宗教/.test(combined)) return 'culture';
       if (/現代|運作|心智|心理|科技|商業|金融|邏輯|教育|職場/.test(combined)) return 'mind';
 
-      // 若 cards.js 有 TRIVIA_CATEGORIES 順序，按 subCategory 位置對應
       if (subCategory && CATEGORIES.length > 0) {
         const catIdx = CATEGORIES.findIndex(c => c.subCategory === subCategory);
         if (catIdx >= 0) {
           const mappedMain = CATEGORIES[catIdx].mainCategory || '';
-          const byMain = resolveCategoryKey(mappedMain);
-          if (mappedMain) return byMain;
+          if (mappedMain) return resolveCategoryKey(mappedMain);
           return CATEGORY_KEYS[Math.floor(catIdx / Math.max(1, Math.ceil(CATEGORIES.length / 5))) % 5];
         }
       }
 
-      // 最後保底：按 NO.001–NO.200 每 40 張分一組
       const numMatch = card && String(card.cardNo || '').match(/(\d+)/);
       if (numMatch) {
         const num = parseInt(numMatch[1], 10);
-        if (num >= 1 && num <= 200) {
-          return CATEGORY_KEYS[Math.floor((num - 1) / 40)];
-        }
+        if (num >= 1 && num <= 200) return CATEGORY_KEYS[Math.floor((num - 1) / 40)];
       }
-
       return 'history';
     }
 
@@ -2257,15 +1369,14 @@
     const viewCollection = document.getElementById('viewCollection');
     const navCounter = document.getElementById('navCounter');
     const navCollection = document.getElementById('navCollection');
-    const tabSavedBtn = document.getElementById('tabSavedBtn');
-    const tabTradeBtn = document.getElementById('tabTradeBtn');
-    const categoryFilterBar = document.getElementById('categoryFilterBar');
-    const tasteStatsBox = document.getElementById('tasteStatsBox');
-    const tasteStatsToggle = document.getElementById('tasteStatsToggle');
-    const tasteStatsBody = document.getElementById('tasteStatsBody');
-    const collectionContainer = document.getElementById('collectionContainer');
     const albumProgressText = document.getElementById('albumProgressText');
-    const tradeCountText = document.getElementById('tradeCountText');
+    const trashBinBtn = document.getElementById('trashBinBtn');
+    const trashBinImg = document.getElementById('trashBinImg');
+    const trashCountBadge = document.getElementById('trashCountBadge');
+    const trashModal = document.getElementById('trashModal');
+    const trashModalTitle = document.getElementById('trashModalTitle');
+    const trashModalBody = document.getElementById('trashModalBody');
+    const btnCloseTrashModal = document.getElementById('btnCloseTrashModal');
 
     activeCardTotal.textContent = ACTIVE_CARDS.length;
 
@@ -2302,9 +1413,7 @@
     }
 
     function updateQuotaUI() {
-      const label = `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}`;
-      quotaBadge.textContent = label;
-      topQuotaBadge.textContent = label;
+      quotaBadge.textContent = `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}`;
     }
 
     function getAvailablePool() {
@@ -2323,14 +1432,12 @@
     function renderCounterState() {
       updateQuotaUI();
       const pool = getAvailablePool();
-
       if (state.drawnTodayCount >= DAILY_LIMIT) {
         clearAnimTimers();
         setShuffleLock(false);
-        deckAnchor.classList.remove('visible', 'is-riffing', 'returning');
+        deckAnchor.classList.remove('visible', 'is-riffing');
         deckToolbar.classList.remove('show');
         idlePanel.style.display = 'none';
-        idlePanel.classList.remove('fading-out');
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
         doneTitle.textContent = '今日收舖';
@@ -2338,14 +1445,12 @@
         setBossLine(BOSS_LINES.doneToday);
         return;
       }
-
       if (pool.length === 0) {
         clearAnimTimers();
         setShuffleLock(false);
-        deckAnchor.classList.remove('visible', 'is-riffing', 'returning');
+        deckAnchor.classList.remove('visible', 'is-riffing');
         deckToolbar.classList.remove('show');
         idlePanel.style.display = 'none';
-        idlePanel.classList.remove('fading-out');
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
         doneTitle.textContent = '櫃檯清倉完畢';
@@ -2353,7 +1458,6 @@
         setBossLine(BOSS_LINES.soldOut);
         return;
       }
-
       donePanel.style.display = 'none';
       deckAnchor.classList.add('visible');
     }
@@ -2361,17 +1465,10 @@
     function getDeckOriginCenter() {
       const anchorRect = deckAnchor.getBoundingClientRect();
       if (anchorRect.width > 0 && anchorRect.height > 0) {
-        return {
-          x: anchorRect.left + anchorRect.width / 2,
-          y: anchorRect.top + anchorRect.height / 2
-        };
+        return { x: anchorRect.left + anchorRect.width / 2, y: anchorRect.top + anchorRect.height / 2 };
       }
-      const stageEl = document.getElementById('gameStage') || viewCounter;
-      const stageRect = stageEl.getBoundingClientRect();
-      return {
-        x: stageRect.left + stageRect.width * 0.5,
-        y: stageRect.top + stageRect.height * 0.528
-      };
+      const stageRect = document.getElementById('gameStage').getBoundingClientRect();
+      return { x: stageRect.left + stageRect.width * 0.5, y: stageRect.top + stageRect.height * 0.528 };
     }
 
     function buildGridCards() {
@@ -2385,9 +1482,7 @@
         el.addEventListener('click', () => {
           if (drawnSlotIndexes.has(idx)) {
             const meta = drawnSlotMeta.get(idx);
-            if (meta && meta.card) {
-              openInspectCard(meta.card);
-            }
+            if (meta && meta.card) openInspectCard(meta.card);
             return;
           }
           openDrawCard(idx);
@@ -2399,64 +1494,33 @@
 
     function dealCardsFromDeck(cards, onComplete) {
       deckAnchor.classList.add('visible');
-
       if (prefersReducedMotion() || typeof cards[0]?.animate !== 'function') {
         deckAnchor.classList.remove('is-riffing');
-        cards.forEach(el => {
-          el.style.opacity = '1';
-          el.classList.add('deal-fade');
-        });
-        const t = setTimeout(() => {
-          cards.forEach(el => el.classList.remove('deal-fade'));
-          setShuffleLock(false);
-          if (onComplete) onComplete();
-        }, 200);
-        animTimers.push(t);
+        cards.forEach(el => { el.style.opacity = '1'; });
+        setShuffleLock(false);
+        if (onComplete) onComplete();
         return;
       }
-
       const origin = getDeckOriginCenter();
-      const finishedPromises = cards.map((el, idx) => {
+      const promises = cards.map((el, idx) => {
         const rect = el.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = origin.x - cx;
-        const dy = origin.y - cy;
+        const dx = origin.x - (rect.left + rect.width / 2);
+        const dy = origin.y - (rect.top + rect.height / 2);
         const tilt = el.style.getPropertyValue('--tilt') || '0deg';
         const fromRot = `${((idx % 2 === 0 ? -1 : 1) * 8).toFixed(1)}deg`;
-
         el.style.opacity = '1';
-        el.style.zIndex = String(10 - idx);
-
-        const anim = el.animate(
-          [
-            {
-              transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${fromRot}) scale(0.45)`,
-              opacity: 0.35
-            },
-            {
-              transform: `translate3d(0px, 0px, 0) rotate(${tilt}) scale(1)`,
-              opacity: 1
-            }
-          ],
-          {
-            duration: DEAL_DURATION_MS,
-            delay: idx * DEAL_STAGGER_MS,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            fill: 'both'
-          }
-        );
-
+        const anim = el.animate([
+          { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${fromRot}) scale(0.45)`, opacity: 0.35 },
+          { transform: `translate3d(0px, 0px, 0) rotate(${tilt}) scale(1)`, opacity: 1 }
+        ], { duration: DEAL_DURATION_MS, delay: idx * DEAL_STAGGER_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' });
         activeAnimations.push(anim);
         return anim.finished.catch(() => {}).then(() => {
-          el.style.zIndex = '';
           try { anim.commitStyles(); } catch (e) {}
           anim.cancel();
           el.style.transform = `translate3d(0, 0, 0) rotate(${tilt})`;
         });
       });
-
-      Promise.all(finishedPromises).then(() => {
+      Promise.all(promises).then(() => {
         activeAnimations = [];
         deckAnchor.classList.remove('is-riffing');
         setShuffleLock(false);
@@ -2471,49 +1535,33 @@
         renderCounterState();
         return;
       }
-
       clearAnimTimers();
       setShuffleLock(true);
-
       const isIdleVisible = idlePanel.style.display !== 'none';
       const fadeDelay = isIdleVisible && !prefersReducedMotion() ? IDLE_FADEOUT_MS : 0;
+      if (isIdleVisible) idlePanel.classList.add('fading-out');
 
-      if (isIdleVisible) {
-        idlePanel.classList.add('fading-out');
-      }
-
-      const tAfterFade = setTimeout(() => {
+      const t1 = setTimeout(() => {
         idlePanel.style.display = 'none';
         idlePanel.classList.remove('fading-out');
         donePanel.style.display = 'none';
         deckToolbar.classList.add('show');
-
         currentDeck = shuffleArray(pool).slice(0, 10);
         drawnSlotIndexes.clear();
         drawnSlotMeta.clear();
-
         cardGrid.style.display = 'grid';
         const cards = buildGridCards();
         cards.forEach(el => { el.style.opacity = '0'; });
-
-        if (prefersReducedMotion()) {
-          dealCardsFromDeck(cards, () => setBossLine(BOSS_LINES.dealt));
-          return;
-        }
 
         deckAnchor.classList.add('visible');
         deckAnchor.classList.remove('is-riffing');
         void deckAnchor.offsetWidth;
         deckAnchor.classList.add('is-riffing');
 
-        const tRiffleEnd = setTimeout(() => {
-          dealCardsFromDeck(cards, () => setBossLine(BOSS_LINES.dealt));
-        }, RIFFLE_MS);
-
-        animTimers.push(tRiffleEnd);
+        const t2 = setTimeout(() => dealCardsFromDeck(cards, () => setBossLine(BOSS_LINES.dealt)), RIFFLE_MS);
+        animTimers.push(t2);
       }, fadeDelay);
-
-      animTimers.push(tAfterFade);
+      animTimers.push(t1);
     }
 
     function applyCardCategoryBadge(cardOrSub) {
@@ -2524,88 +1572,63 @@
         cardCategoryIcon.src = cfg.src;
         cardCategoryIcon.alt = cfg.label;
       }
-      const keyLabel = document.getElementById('tunerKeyLabel');
-      const scaleRange = document.getElementById('tunerScaleRange');
-      const scaleVal = document.getElementById('tunerScaleVal');
-      const currentScale = getComputedStyle(document.documentElement).getPropertyValue(cfg.varName).trim() || '1';
-      if (keyLabel) keyLabel.textContent = `${key} (${cfg.varName})`;
-      if (scaleRange) scaleRange.value = parseFloat(currentScale) || 1;
-      if (scaleVal) scaleVal.textContent = (parseFloat(currentScale) || 1).toFixed(2);
     }
 
     function openDrawCard(slotIdx) {
       if (isShufflingDeck || drawnSlotIndexes.has(slotIdx) || state.drawnTodayCount >= DAILY_LIMIT) return;
-
       modalMode = 'draw';
       activeSlotIndex = slotIdx;
       activeCard = currentDeck[slotIdx];
-
       setBossLine(randomLine());
-
       applyCardCategoryBadge(activeCard);
       modalTag.textContent = activeCard.subCategory;
       modalNo.textContent = activeCard.cardNo;
       modalTitle.textContent = activeCard.title;
       modalBody.textContent = activeCard.content;
       modalNotice.classList.remove('show');
-      modalNotice.textContent = '';
-
       modalActions.style.display = 'flex';
       modalInspectActions.style.display = 'none';
       postActionBar.classList.remove('show');
       flipScene.style.display = 'block';
       flipCard.classList.remove('is-flipped');
-
       cardModal.classList.add('open');
-      setTimeout(() => {
-        flipCard.classList.add('is-flipped');
-      }, 120);
+      setTimeout(() => flipCard.classList.add('is-flipped'), 120);
     }
 
     function openInspectCard(card, extraNotice = '') {
       modalMode = 'inspect';
       activeCard = card;
-
       applyCardCategoryBadge(card);
       modalTag.textContent = card.subCategory;
       modalNo.textContent = card.cardNo;
       modalTitle.textContent = card.title;
       modalBody.textContent = card.content;
-
       if (extraNotice) {
         modalNotice.textContent = extraNotice;
         modalNotice.classList.add('show');
       } else {
         modalNotice.classList.remove('show');
-        modalNotice.textContent = '';
       }
-
       modalActions.style.display = 'none';
       modalInspectActions.style.display = 'flex';
       postActionBar.classList.remove('show');
       flipScene.style.display = 'block';
       flipCard.classList.add('is-flipped');
-
       cardModal.classList.add('open');
     }
 
     function markSlotDrawn(idx, card, status = 'saved') {
       drawnSlotIndexes.add(idx);
       drawnSlotMeta.set(idx, { card, status });
-      const cards = cardGrid.querySelectorAll('.grid-card');
-      const el = cards[idx];
+      const el = cardGrid.querySelectorAll('.grid-card')[idx];
       if (!el) return;
       el.classList.add('drawn');
-
       const catKey = resolveCategoryKey(card);
       const iconSrc = (CATEGORY_ICON_MAP[catKey] || CATEGORY_ICON_MAP.history).src;
-
       el.innerHTML = `
         <div class="grid-mini-face">
           <img class="grid-mini-bg" src="./card-front.jpg" alt="" draggable="false" />
-          <div class="grid-mini-badge" aria-hidden="true">
-            <img src="${iconSrc}" alt="" draggable="false" />
-          </div>
+          <div class="grid-mini-badge"><img src="${iconSrc}" alt="" draggable="false" /></div>
           <div class="grid-mini-no">${card.cardNo}</div>
         </div>
       `;
@@ -2613,12 +1636,10 @@
 
     function handleSave() {
       if (!activeCard) return;
-
       state.drawnTodayCount += 1;
       const existing = state.savedCards.find(item => item.id === activeCard.id);
       let msg = `已收錄 ${activeCard.cardNo} 進「${activeCard.subCategory}」！`;
       let slotStatus = 'saved';
-
       if (!existing) {
         state.savedCards.push({ id: activeCard.id, count: 1 });
       } else {
@@ -2627,51 +1648,46 @@
         if (!state.tradePile.some(t => t.id === activeCard.id && t.reason === 'duplicate')) {
           state.tradePile.push({ id: activeCard.id, reason: 'duplicate' });
         }
-        if (!state.excludedIds.includes(activeCard.id)) {
-          state.excludedIds.push(activeCard.id);
-        }
+        if (!state.excludedIds.includes(activeCard.id)) state.excludedIds.push(activeCard.id);
         msg = '獲得重複卡，已放入交換籌碼！';
         modalNotice.textContent = msg;
         modalNotice.classList.add('show');
       }
-
       markSlotDrawn(activeSlotIndex, activeCard, slotStatus);
       saveState();
       updateQuotaUI();
       showPostAction(msg);
     }
 
+    function bounceTrashBin() {
+      if (!trashBinBtn) return;
+      trashBinBtn.classList.remove('bounce');
+      void trashBinBtn.offsetWidth;
+      trashBinBtn.classList.add('bounce');
+    }
+
     function handleSkip() {
       if (!activeCard) return;
-
       state.drawnTodayCount += 1;
-      if (!state.dislikedIds.includes(activeCard.id)) {
-        state.dislikedIds.push(activeCard.id);
-      }
-      if (!state.excludedIds.includes(activeCard.id)) {
-        state.excludedIds.push(activeCard.id);
-      }
+      if (!state.dislikedIds.includes(activeCard.id)) state.dislikedIds.push(activeCard.id);
+      if (!state.excludedIds.includes(activeCard.id)) state.excludedIds.push(activeCard.id);
       if (!state.tradePile.some(t => t.id === activeCard.id && t.reason === 'dislike')) {
         state.tradePile.push({ id: activeCard.id, reason: 'dislike' });
       }
-
       markSlotDrawn(activeSlotIndex, activeCard, 'dislike');
       saveState();
       updateQuotaUI();
-      showPostAction(`已移入「無興趣」，之後唔會再抽到 ${activeCard.cardNo}。`);
+      bounceTrashBin();
+      showPostAction(`已丟入廢紙簍，之後唔會再抽到 ${activeCard.cardNo}。`);
     }
 
     function showPostAction(message) {
       modalActions.style.display = 'none';
       modalInspectActions.style.display = 'none';
-      const remainingPool = getAvailablePool();
       const reachedLimit = state.drawnTodayCount >= DAILY_LIMIT;
-      const allEmpty = remainingPool.length === 0;
-
+      const allEmpty = getAvailablePool().length === 0;
       if (reachedLimit || allEmpty) {
-        postActionMsg.textContent = reachedLimit
-          ? `${message}（今日 5 張額度已滿）`
-          : `${message}（目前已上線的卡片都抽完啦！）`;
+        postActionMsg.textContent = reachedLimit ? `${message}（今日 5 張額度已滿）` : `${message}（目前已上線的卡片都抽完啦！）`;
         btnPickAnother.style.display = 'none';
         btnExitTable.textContent = '返回櫃檯';
       } else {
@@ -2687,281 +1703,133 @@
       flipCard.classList.remove('is-flipped');
       activeCard = null;
       activeSlotIndex = null;
-      if (modalMode === 'draw') {
-        renderCounterState();
-      }
-    }
-
-    function renderCategoryFilterBar() {
-      categoryFilterBar.innerHTML = '';
-      const names = ['全部', ...CATEGORIES.map(c => c.subCategory)];
-      names.forEach(name => {
-        const btn = document.createElement('button');
-        btn.className = `filter-pill${selectedSubCategory === name ? ' active' : ''}`;
-        btn.type = 'button';
-        btn.textContent = name;
-        btn.addEventListener('click', () => {
-          selectedSubCategory = name;
-          renderCategoryFilterBar();
-          renderCollection();
-        });
-        categoryFilterBar.appendChild(btn);
-      });
-    }
-
-    function renderTasteStats() {
-      const statsMap = {};
-      state.savedCards.forEach(item => {
-        const card = findCardById(item.id);
-        if (!card) return;
-        if (!statsMap[card.subCategory]) statsMap[card.subCategory] = { save: 0, skip: 0 };
-        statsMap[card.subCategory].save += 1;
-      });
-      state.dislikedIds.forEach(id => {
-        const card = findCardById(id);
-        if (!card) return;
-        if (!statsMap[card.subCategory]) statsMap[card.subCategory] = { save: 0, skip: 0 };
-        statsMap[card.subCategory].skip += 1;
-      });
-
-      const entries = Object.entries(statsMap);
-      if (entries.length === 0) {
-        tasteStatsBody.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding-top:8px;">仲未有互動紀錄，抽完幾張返嚟再睇吓你最鍾意邊類。</div>`;
-        return;
-      }
-
-      entries.sort((a, b) => (b[1].save + b[1].skip) - (a[1].save + a[1].skip));
-      tasteStatsBody.innerHTML = entries.map(([cat, count]) => {
-        const total = count.save + count.skip;
-        const savePct = total ? Math.round((count.save / total) * 100) : 0;
-        const skipPct = total ? 100 - savePct : 0;
-        return `
-          <div class="taste-row">
-            <div class="taste-row-text">
-              <span>${cat}</span>
-              <span class="taste-row-counts">收藏 ${count.save} / 無興趣 ${count.skip}</span>
-            </div>
-            <div class="taste-bar-track">
-              <div class="taste-bar-save" style="width:${savePct}%;"></div>
-              <div class="taste-bar-skip" style="width:${skipPct}%;"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function updateCollectionMeta() {
-      albumProgressText.textContent = `集卡進度：${state.savedCards.length} / ${TOTAL_SLOTS}`;
-      tradeCountText.textContent = `交換籌碼：${state.tradePile.length}`;
+      if (modalMode === 'draw') renderCounterState();
     }
 
     function removeDislike(cardId) {
       state.dislikedIds = state.dislikedIds.filter(id => id !== cardId);
       state.tradePile = state.tradePile.filter(t => !(t.id === cardId && t.reason === 'dislike'));
       const stillDuplicate = state.tradePile.some(t => t.id === cardId && t.reason === 'duplicate');
-      if (!stillDuplicate) {
-        state.excludedIds = state.excludedIds.filter(id => id !== cardId);
-      }
+      if (!stillDuplicate) state.excludedIds = state.excludedIds.filter(id => id !== cardId);
       saveState();
       renderCollection();
+      renderTrashModal();
     }
 
-    let isDrawerOpen = false;
-
-    const BOOKCASE_TIERS = [
-      { key: 'history', label: '歷史與社會', palette: ['#7B362C', '#5C2922', '#8A4434'] },
-      { key: 'nature',  label: '自然與身體', palette: ['#3C5A44', '#2E4736', '#4E6B4A'] },
-      { key: 'space',   label: '空間與物質', palette: ['#384D63', '#2A3B4D', '#4B5E72'] },
-      { key: 'culture', label: '文化、語言與飲食', palette: ['#7A492A', '#5C3721', '#8D5A34'] },
-      { key: 'mind',    label: '現代運作與心智', palette: ['#5B4362', '#44324A', '#6E536E'] }
+    const SHELF_CONFIG = [
+      { key: 'history', shelf: 1, tint: '#9E473B' },
+      { key: 'nature',  shelf: 2, tint: '#4B6B53' },
+      { key: 'space',   shelf: 3, tint: '#465F7A' },
+      { key: 'culture', shelf: 4, tint: '#8F5B36' },
+      { key: 'mind',    shelf: 5, tint: '#6E5375' }
     ];
 
-    function buildDislikeListElement(dislikeCards) {
+    function getTrashImageByCount(count) {
+      if (count >= 141) return 'trash-full.png';
+      if (count >= 41)  return 'trash-half.png';
+      return 'trash-empty.png';
+    }
+
+    function renderTrashModal() {
+      const dislikeCards = ACTIVE_CARDS.filter(c => state.dislikedIds.includes(c.id));
+      trashModalTitle.textContent = `無興趣廢紙簍（${dislikeCards.length}）`;
+      trashModalBody.innerHTML = '';
+
       if (dislikeCards.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-state';
-        empty.innerHTML = '目前此分類沒有標記為「無興趣」的卡片。<br>抽卡時按「無興趣」會自動歸檔喺呢度。';
-        return empty;
+        trashModalBody.innerHTML = `<div class="empty-state">廢紙簍目前空空如也。<br>抽卡時按「無興趣」會丟入呢度。</div>`;
+        return;
       }
 
-      const list = document.createElement('div');
-      list.className = 'collection-list';
-
       dislikeCards.forEach(card => {
-        const hasTradeChip = state.tradePile.some(t => t.id === card.id && t.reason === 'dislike');
         const el = document.createElement('article');
         el.className = 'col-card';
         el.innerHTML = `
           <div class="col-card-head">
-            <div class="col-badges">
-              <span class="album-no">${card.cardNo}</span>
-              <span class="card-tag">${card.subCategory}</span>
-            </div>
-            ${hasTradeChip ? '<span class="col-trade-badge">交換籌碼</span>' : ''}
+            <span class="album-no">${card.cardNo}</span>
+            <span class="card-tag">${card.subCategory}</span>
           </div>
           <h3 class="col-card-title">${card.title}</h3>
           <p class="col-card-body">${card.content}</p>
           <div class="col-card-foot">
-            <span>點擊可檢視全文</span>
-            <button class="btn-text-action" type="button">取消無興趣</button>
+            <span>點擊查看全文</span>
+            <button class="btn-text-action" type="button">救回卡片</button>
           </div>
         `;
-        el.addEventListener('click', () => {
-          openInspectCard(card, hasTradeChip ? '已標記無興趣 · 交換籌碼保留中' : '已標記無興趣');
-        });
+        el.addEventListener('click', () => openInspectCard(card, '已丟入廢紙簍'));
         el.querySelector('.btn-text-action').addEventListener('click', (e) => {
           e.stopPropagation();
           removeDislike(card.id);
         });
-        list.appendChild(el);
+        trashModalBody.appendChild(el);
       });
-
-      return list;
     }
 
     function renderCollection() {
-      updateCollectionMeta();
-      renderTasteStats();
-      collectionContainer.innerHTML = '';
+      albumProgressText.textContent = `已收錄 ${state.savedCards.length} / ${TOTAL_SLOTS}`;
+
+      const dislikeCount = state.dislikedIds.length;
+      trashCountBadge.textContent = String(dislikeCount);
+      trashBinImg.src = getTrashImageByCount(dislikeCount);
 
       const savedCardsData = state.savedCards
         .map(s => ({ saved: s, card: findCardById(s.id) }))
         .filter(x => x.card);
 
-      const dislikeCards = ACTIVE_CARDS.filter(c => {
-        if (!state.dislikedIds.includes(c.id)) return false;
-        if (selectedSubCategory !== '全部' && c.subCategory !== selectedSubCategory) return false;
-        return true;
-      });
+      SHELF_CONFIG.forEach(cfg => {
+        const layer = viewCollection.querySelector(`.shelf-layer[data-shelf="${cfg.shelf}"]`);
+        if (!layer) return;
+        const plaque = layer.querySelector('.shelf-brass-plaque');
+        layer.innerHTML = '';
+        if (plaque) layer.appendChild(plaque);
 
-      const wrap = document.createElement('div');
-      wrap.className = 'bookcase-wrap';
+        const tierCards = savedCardsData.filter(({ card }) => resolveCategoryKey(card) === cfg.key);
+        const maxVisibleSpines = 14;
+        const visibleCards = tierCards.slice(-maxVisibleSpines);
 
-      const topPlaque = document.createElement('div');
-      topPlaque.className = 'bookcase-top-plaque';
-      topPlaque.textContent = `已收錄 ${state.savedCards.length} / ${TOTAL_SLOTS}`;
-      wrap.appendChild(topPlaque);
-
-      const stack = document.createElement('div');
-      stack.className = 'bookcase-stack';
-
-      BOOKCASE_TIERS.forEach(tier => {
-        const tierCards = savedCardsData.filter(({ card }) => resolveCategoryKey(card) === tier.key);
-        const bookCount = Math.floor(tierCards.length / 3);
-        const shouldLean = bookCount > 0 && bookCount < 10; // 11–14 本起自動企直
-
-        const tierEl = document.createElement('section');
-        tierEl.className = 'shelf-tier';
-
-        const cubbyImg = document.createElement('img');
-        cubbyImg.className = 'shelf-cubby-img';
-        cubbyImg.src = 'shelf-cubby.png';
-        cubbyImg.alt = tier.label;
-        cubbyImg.draggable = false;
-
-        const booksRow = document.createElement('div');
-        booksRow.className = 'books-row';
-
-        if (bookCount === 0) {
-          const hint = document.createElement('span');
-          hint.className = 'spine-empty-hint';
-          hint.textContent = tierCards.length > 0 ? `已存 ${tierCards.length}/3 張成書` : '空架';
-          booksRow.appendChild(hint);
-        } else {
-          for (let b = 0; b < bookCount; b++) {
-            const sample = tierCards[b * 3].card;
-            const spine = document.createElement('button');
-            spine.type = 'button';
-            spine.className = 'spine-book';
-            spine.style.background = tier.palette[b % tier.palette.length];
-
-            if (shouldLean && b === bookCount - 1) {
-              spine.classList.add('is-leaning-a');
-            } else if (shouldLean && bookCount >= 2 && b === bookCount - 2) {
-              spine.classList.add('is-leaning-b');
-            }
-
-            spine.title = `${sample.cardNo} · ${sample.title}`;
-            spine.innerHTML = `
-              <span class="spine-gold-band"></span>
-              <span class="spine-no">${sample.cardNo}</span>
-              <span class="spine-gold-band"></span>
-            `;
-            spine.addEventListener('click', () => {
-              openInspectCard(sample, `${tier.label} · 精裝書脊代表`);
-            });
-            booksRow.appendChild(spine);
+        visibleCards.forEach(({ card }, idx) => {
+          const spine = document.createElement('button');
+          spine.type = 'button';
+          spine.className = 'book-spine';
+          if (visibleCards.length < maxVisibleSpines) {
+            if (idx === visibleCards.length - 1) spine.classList.add('lean-last');
+            else if (idx === visibleCards.length - 2 && visibleCards.length >= 2) spine.classList.add('lean-prev');
           }
-        }
-
-        const plaque = document.createElement('div');
-        plaque.className = 'shelf-brass-plaque';
-        plaque.textContent = tier.label;
-
-        tierEl.appendChild(cubbyImg);
-        tierEl.appendChild(booksRow);
-        tierEl.appendChild(plaque);
-        stack.appendChild(tierEl);
+          spine.title = `${card.cardNo} · ${card.title}`;
+          spine.innerHTML = `
+            <img class="spine-base-layer" src="spine-base.png" alt="" draggable="false" />
+            <span class="spine-tint-layer" style="background:${cfg.tint};"></span>
+            <img class="spine-gold-layer" src="spine-gold.jpg" alt="" draggable="false" />
+            <span class="spine-title-text">${card.title}</span>
+          `;
+          spine.addEventListener('click', () => openInspectCard(card, `${CATEGORY_ICON_MAP[cfg.key].label} · 藏書閣書脊`));
+          layer.appendChild(spine);
+        });
       });
-
-      const drawerTier = document.createElement('div');
-      drawerTier.className = 'drawer-tier';
-      drawerTier.innerHTML = `
-        <img class="drawer-img" src="shelf-drawer.png" alt="無興趣收納抽屜" draggable="false" />
-        <div class="drawer-label-badge">無興趣抽屜（${dislikeCards.length}）${isDrawerOpen ? '▲' : '▼'}</div>
-      `;
-
-      const drawerPanel = document.createElement('div');
-      drawerPanel.className = `drawer-panel${(isDrawerOpen || currentColSubTab === 'dislike') ? ' open' : ''}`;
-
-      const drawerInner = document.createElement('div');
-      drawerInner.className = 'drawer-panel-inner';
-      drawerInner.appendChild(buildDislikeListElement(dislikeCards));
-      drawerPanel.appendChild(drawerInner);
-
-      drawerTier.addEventListener('click', () => {
-        isDrawerOpen = !isDrawerOpen;
-        drawerPanel.classList.toggle('open', isDrawerOpen);
-        const badge = drawerTier.querySelector('.drawer-label-badge');
-        if (badge) {
-          badge.textContent = `無興趣抽屜（${dislikeCards.length}）${isDrawerOpen ? '▲' : '▼'}`;
-        }
-      });
-
-      stack.appendChild(drawerTier);
-      stack.appendChild(drawerPanel);
-      wrap.appendChild(stack);
-      collectionContainer.appendChild(wrap);
     }
 
     bossAvatar.addEventListener('click', () => setBossLine(randomLine()));
-    const quotaSignBtn = document.getElementById('quotaSignBtn');
-    if (quotaSignBtn) {
-      quotaSignBtn.addEventListener('click', () => {
-        setBossLine(
-          state.drawnTodayCount >= DAILY_LIMIT
-            ? BOSS_LINES.doneToday
-            : `今日仲可以抽 ${DAILY_LIMIT - state.drawnTodayCount} 張，慢慢揀。`
-        );
-      });
-    }
+    document.getElementById('quotaSignBtn')?.addEventListener('click', () => {
+      setBossLine(state.drawnTodayCount >= DAILY_LIMIT ? BOSS_LINES.doneToday : `今日仲可以抽 ${DAILY_LIMIT - state.drawnTodayCount} 張，慢慢揀。`);
+    });
     btnStartShuffle.addEventListener('click', startShuffle);
     btnReshuffle.addEventListener('click', startShuffle);
     btnSaveCard.addEventListener('click', handleSave);
     btnSkipCard.addEventListener('click', handleSkip);
     btnCloseInspect.addEventListener('click', closeModal);
 
-    tasteStatsToggle.addEventListener('click', () => {
-      tasteStatsBox.classList.toggle('open');
+    trashBinBtn.addEventListener('click', () => {
+      renderTrashModal();
+      trashModal.classList.add('open');
+    });
+    btnCloseTrashModal.addEventListener('click', () => trashModal.classList.remove('open'));
+    trashModal.addEventListener('click', (e) => {
+      if (e.target === trashModal) trashModal.classList.remove('open');
     });
 
     btnPickAnother.addEventListener('click', () => {
       closeModal();
-      if (drawnSlotIndexes.size >= currentDeck.length) {
-        startShuffle();
-      } else {
-        setBossLine(BOSS_LINES.dealt);
-      }
+      if (drawnSlotIndexes.size >= currentDeck.length) startShuffle();
+      else setBossLine(BOSS_LINES.dealt);
     });
 
     btnExitTable.addEventListener('click', () => {
@@ -2969,7 +1837,7 @@
       if (state.drawnTodayCount < DAILY_LIMIT && getAvailablePool().length > 0) {
         clearAnimTimers();
         setShuffleLock(false);
-        deckAnchor.classList.remove('is-riffing', 'returning');
+        deckAnchor.classList.remove('is-riffing');
         deckAnchor.classList.add('visible');
         deckToolbar.classList.remove('show');
         cardGrid.style.display = 'none';
@@ -2990,16 +1858,13 @@
       } else {
         clearAnimTimers();
         setShuffleLock(false);
-        deckAnchor.classList.remove('visible', 'is-riffing', 'returning');
+        deckAnchor.classList.remove('visible', 'is-riffing');
         appShell.classList.add('collection-mode');
         viewCounter.classList.remove('active');
         viewCollection.classList.add('active');
         viewCollection.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
         navCounter.classList.remove('active');
         navCollection.classList.add('active');
-        renderCategoryFilterBar();
         renderCollection();
       }
     }
@@ -3008,72 +1873,8 @@
     navCollection.addEventListener('click', () => switchTab('collection'));
     btnGoCollection.addEventListener('click', () => switchTab('collection'));
 
-    tabSavedBtn.addEventListener('click', () => {
-      currentColSubTab = 'saved';
-      isDrawerOpen = false;
-      tabSavedBtn.classList.add('active');
-      tabTradeBtn.classList.remove('active');
-      renderCollection();
-    });
-
-    tabTradeBtn.addEventListener('click', () => {
-      currentColSubTab = 'dislike';
-      isDrawerOpen = true;
-      tabTradeBtn.classList.add('active');
-      tabSavedBtn.classList.remove('active');
-      renderCollection();
-    });
-
-    const isLocalhost = ['localhost', '127.0.0.1'].includes(location.hostname);
-    const badgeTunerBar = document.getElementById('badgeTunerBar');
-    const tunerTopRange = document.getElementById('tunerTopRange');
-    const tunerScaleRange = document.getElementById('tunerScaleRange');
-    const tunerTopVal = document.getElementById('tunerTopVal');
-    const tunerScaleVal = document.getElementById('tunerScaleVal');
-    const btnToggleBadgeTuner = document.getElementById('btnToggleBadgeTuner');
-    const btnCopyBadgeCss = document.getElementById('btnCopyBadgeCss');
-
-    if (badgeTunerBar && isLocalhost) {
-      badgeTunerBar.classList.add('open');
-    }
-    if (tunerTopRange) {
-      tunerTopRange.addEventListener('input', () => {
-        const val = `${tunerTopRange.value}%`;
-        document.documentElement.style.setProperty('--badge-top', val);
-        if (tunerTopVal) tunerTopVal.textContent = val;
-      });
-    }
-    if (tunerScaleRange) {
-      tunerScaleRange.addEventListener('input', () => {
-        const key = (flipFront && flipFront.dataset.catKey) || 'history';
-        const cfg = CATEGORY_ICON_MAP[key] || CATEGORY_ICON_MAP.history;
-        const val = Number(tunerScaleRange.value).toFixed(2);
-        document.documentElement.style.setProperty(cfg.varName, val);
-        if (tunerScaleVal) tunerScaleVal.textContent = val;
-      });
-    }
-    if (btnToggleBadgeTuner && badgeTunerBar) {
-      btnToggleBadgeTuner.addEventListener('click', () => {
-        badgeTunerBar.classList.toggle('open');
-      });
-    }
-    if (btnCopyBadgeCss) {
-      btnCopyBadgeCss.addEventListener('click', () => {
-        const rootStyle = getComputedStyle(document.documentElement);
-        const cssText = [
-          `--badge-top: ${rootStyle.getPropertyValue('--badge-top').trim()};`,
-          `--icon-scale-history: ${rootStyle.getPropertyValue('--icon-scale-history').trim()};`,
-          `--icon-scale-nature: ${rootStyle.getPropertyValue('--icon-scale-nature').trim()};`,
-          `--icon-scale-space: ${rootStyle.getPropertyValue('--icon-scale-space').trim()};`,
-          `--icon-scale-culture: ${rootStyle.getPropertyValue('--icon-scale-culture').trim()};`,
-          `--icon-scale-mind: ${rootStyle.getPropertyValue('--icon-scale-mind').trim()};`
-        ].join('\n');
-        navigator.clipboard?.writeText(cssText).catch(() => {});
-      });
-    }
-
     updateQuotaUI();
-    updateCollectionMeta();
+    renderCollection();
     if (state.drawnTodayCount >= DAILY_LIMIT || getAvailablePool().length === 0) {
       renderCounterState();
     } else {
@@ -3081,159 +1882,5 @@
       setBossLine(BOSS_LINES.enter);
     }
   </script>
-  <!-- === 萬用 Debug 調色＋定位面板（貼喺 </body> 前即可） === -->
-<style>
-  #universal-debug-toggle {
-    position: fixed; bottom: 16px; right: 16px; z-index: 99999;
-    padding: 8px 12px; border-radius: 999px; border: 1px solid #9E473B;
-    background: #FAF7F2; color: #9E473B; font-size: 13px; cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  }
-  #universal-debug-panel {
-    position: fixed; bottom: 60px; right: 16px; z-index: 99999;
-    width: 260px; max-height: 70vh; overflow-y: auto;
-    padding: 14px; border-radius: 10px; border: 1px solid #d6c8be;
-    background: rgba(250, 247, 242, 0.96); color: #3a322c;
-    font-family: system-ui, sans-serif; font-size: 12px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.18); display: none;
-  }
-  #universal-debug-panel.open { display: block; }
-  .dbg-row { margin-bottom: 10px; }
-  .dbg-row label { display: flex; justify-content: space-between; margin-bottom: 3px; }
-  .dbg-row input[type="range"] { width: 100%; accent-color: #9E473B; }
-  .dbg-row input[type="color"] { width: 38px; height: 22px; border: none; padding: 0; cursor: pointer; }
-  .dbg-section { font-weight: bold; margin: 10px 0 6px; padding-top: 6px; border-top: 1px dashed #d6c8be; color: #9E473B; }
-  #dbg-copy {
-    width: 100%; padding: 7px; margin-top: 6px; border: none; border-radius: 6px;
-    background: #9E473B; color: #FAF7F2; cursor: pointer; font-weight: bold;
-  }
-  #dbg-clear-storage {
-    width: 100%; padding: 7px; margin-top: 6px; border: 1px solid #9E473B; border-radius: 6px;
-    background: transparent; color: #9E473B; cursor: pointer; font-weight: bold;
-  }
-  #dbg-clear-storage:active {
-    background: #F3E6E3;
-  }
-</style>
-
-<button id="universal-debug-toggle">🛠 Debug</button>
-<div id="universal-debug-panel">
-  <div style="font-weight:bold; font-size:13px; margin-bottom:8px;">視覺微調面板</div>
-  <div id="dbg-colors"></div>
-  <div class="dbg-section">定位微調（可改目標 ID）</div>
-  <div class="dbg-row">
-    <label><span>目標 selector</span></label>
-    <input id="dbg-target" type="text" value="#sloth-boss" style="width:100%; padding:3px 6px; box-sizing:border-box;" />
-  </div>
-  <div class="dbg-row">
-    <label><span>Top</span><span id="val-top">50%</span></label>
-    <input id="dbg-top" type="range" min="-100" max="100" step="0.5" value="50" />
-  </div>
-  <div class="dbg-row">
-    <label><span>Left</span><span id="val-left">50%</span></label>
-    <input id="dbg-left" type="range" min="-100" max="100" step="0.5" value="50" />
-  </div>
-  <div class="dbg-row">
-    <label><span>Width</span><span id="val-width">40%</span></label>
-    <input id="dbg-width" type="range" min="-100" max="120" step="0.5" value="40" />
-  </div>
-  <div class="dbg-row">
-    <label><span>Bottom</span><span id="val-bottom">6.5%</span></label>
-    <input id="dbg-bottom" type="range" min="-20" max="60" step="0.5" value="6.5" />
-  </div>
-  <button id="dbg-copy">一鍵複製 CSS 數值</button>
-  <button id="dbg-clear-storage" type="button">🧹 清空 localStorage</button>
-</div>
-
-<script>
-(() => {
-  // ★ 你只需喺度改你想調嘅 CSS 顏色變數（預設配好你常用嘅復古配色）
-  const COLOR_VARS = [
-    { name: '--bg-color',     label: '背景底色', default: '#FAF7F2' },
-    { name: '--accent-color', label: '主強調色', default: '#9E473B' },
-    { name: '--text-color',   label: '文字顏色', default: '#3A322C' }
-  ];
-
-  const toggleBtn = document.getElementById('universal-debug-toggle');
-  const panel = document.getElementById('universal-debug-panel');
-  const colorBox = document.getElementById('dbg-colors');
-  const root = document.documentElement;
-
-  toggleBtn.onclick = () => panel.classList.toggle('open');
-
-  // 產生顏色欄
-  COLOR_VARS.forEach(v => {
-    const current = getComputedStyle(root).getPropertyValue(v.name).trim() || v.default;
-    const row = document.createElement('div');
-    row.className = 'dbg-row';
-    row.innerHTML = `<label><span>${v.label} (${v.name})</span><code id="hex-${v.name}">${current}</code></label>
-                     <input type="color" value="${/^#/.test(current) ? current : v.default}" data-var="${v.name}" />`;
-    colorBox.appendChild(row);
-    const input = row.querySelector('input');
-    input.oninput = (e) => {
-      root.style.setProperty(v.name, e.target.value);
-      row.querySelector('code').textContent = e.target.value.toUpperCase();
-    };
-  });
-
-  // 定位滑桿
-  const tInput = document.getElementById('dbg-target');
-  const sTop = document.getElementById('dbg-top');
-  const sLeft = document.getElementById('dbg-left');
-  const sWidth = document.getElementById('dbg-width');
-  const sBottom = document.getElementById('dbg-bottom');
-
-  function applyPos() {
-    const el = document.querySelector(tInput.value);
-    document.getElementById('val-top').textContent = sTop.value + '%';
-    document.getElementById('val-left').textContent = sLeft.value + '%';
-    document.getElementById('val-width').textContent = sWidth.value + '%';
-    document.getElementById('val-bottom').textContent = sBottom.value + '%';
-    if (!el) return;
-    el.style.position = 'absolute';
-    if (tInput.value.trim() === '.stage-area') {
-      el.style.top = 'auto';
-      el.style.bottom = sBottom.value + '%';
-      el.style.left = sLeft.value + '%';
-      el.style.right = sLeft.value + '%';
-      el.style.width = 'auto';
-    } else {
-      el.style.bottom = 'auto';
-      el.style.right = 'auto';
-      el.style.top = sTop.value + '%';
-      el.style.left = sLeft.value + '%';
-      el.style.width = sWidth.value + '%';
-    }
-  }
-  [sTop, sLeft, sWidth, sBottom].forEach(s => s.oninput = applyPos);
-
-  // 一鍵複製結果
-  document.getElementById('dbg-copy').onclick = () => {
-    const colorsCss = COLOR_VARS.map(v => {
-      const val = getComputedStyle(root).getPropertyValue(v.name).trim() || v.default;
-      return `  ${v.name}: ${val};`;
-    }).join('\n');
-    const posCss = tInput.value.trim() === '.stage-area'
-      ? `  left: ${sLeft.value}%;\n  right: ${sLeft.value}%;\n  bottom: ${sBottom.value}%;`
-      : `  top: ${sTop.value}%;\n  left: ${sLeft.value}%;\n  width: ${sWidth.value}%;`;
-    const out = `:root {\n${colorsCss}\n}\n\n${tInput.value} {\n  position: absolute;\n${posCss}\n}`;
-    navigator.clipboard.writeText(out).then(() => {
-      const btn = document.getElementById('dbg-copy');
-      btn.textContent = '✅ 已複製！去貼入 CSS 啦';
-      setTimeout(() => btn.textContent = '一鍵複製 CSS 數值', 1800);
-    });
-  };
-
-  const clearBtn = document.getElementById('dbg-clear-storage');
-  if (clearBtn) {
-    clearBtn.onclick = () => {
-      if (!confirm('確定執行 localStorage.clear()？會清空呢個網域所有本機儲存資料並重整。')) return;
-      localStorage.clear();
-      location.reload();
-    };
-  }
-})();
-</script>
-
 </body>
 </html>
