@@ -746,11 +746,11 @@
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 28% 8% 14%;
+      padding: 18% 10% 15%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       text-align: center;
       color: #5C3A2B;
       background: #FAF7F2;
@@ -768,11 +768,13 @@
 
     .grid-mini-badge {
       position: absolute;
-      top: 7%;
+      top: 46%;
       left: 50%;
-      transform: translateX(-50%);
-      width: 28%;
+      transform: translate(-50%, -50%);
+      width: 58%;
       aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
       z-index: 1;
       pointer-events: none;
     }
@@ -781,21 +783,8 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 0.55px #9A6B3F);
       mix-blend-mode: multiply;
-    }
-
-    .grid-mini-title {
-      position: relative;
-      z-index: 1;
-      font-family: var(--font-serif);
-      font-size: clamp(7px, 1.8cqw, 10px);
-      font-weight: 700;
-      line-height: 1.22;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin: auto 0;
     }
 
     .grid-mini-no {
@@ -991,7 +980,7 @@
       transform: scale(var(--icon-scale, var(--icon-scale-default)));
       transform-origin: center center;
       /* 加深線條與對比，並補上貼近墨水色嘅柔和陰影 */
-      filter: drop-shadow(0 0 0.5px #8C6239) drop-shadow(0 0 0px #C59B5F) drop-shadow(0 0 0px #C59B5F);
+      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 0.55px #9A6B3F);
       mix-blend-mode: multiply; /* 若透明底 PNG 邊緣仲有白邊，可改為 normal */
       pointer-events: none;
       user-select: none;
@@ -2352,7 +2341,6 @@
             <img src="${iconSrc}" alt="" draggable="false" />
           </div>
           <div class="${stampCls}">${stampText}</div>
-          <div class="grid-mini-title">${card.title}</div>
           <div class="grid-mini-no">${card.cardNo}</div>
         </div>
       `;
