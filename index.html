@@ -198,27 +198,27 @@
     }
 
     @media (min-width: 600px) {
-      .app-shell:not(.collection-mode) {
+      .app-shell:not(.collection-mode),
+      .app-shell.collection-mode {
         max-width: 100%;
       }
-      .app-shell:not(.collection-mode) .bottom-nav {
+      .app-shell:not(.collection-mode) .bottom-nav,
+      .app-shell.collection-mode .bottom-nav {
         max-width: 100%;
       }
     }
 
-    /* 頂部標題列（僅在我的圖鑑頁顯示） */
+    /* 藏書閣滿版模式：隱藏頂部標題列與圖 1 控件，緊貼成個 MON */
     .top-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(10px + var(--safe-top)) 16px 8px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border-soft);
-      z-index: 20;
+      display: none !important;
     }
 
-    .app-shell.collection-mode .top-bar {
-      display: flex;
+    .app-shell.collection-mode {
+      max-width: 100%;
+    }
+
+    .collection-legacy-chrome {
+      display: none !important;
     }
 
     .brand-title {
@@ -1208,10 +1208,19 @@
       font-size: 14px;
     }
 
-    /* 我的圖鑑頁：復古水彩藏書閣（左右貼合、層間無縫） */
+    /* 我的圖鑑頁：復古水彩藏書閣（去啡邊、緊貼螢幕） */
     #viewCollection {
-      padding: 10px 0 20px;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      min-height: calc(100dvh - 60px - var(--safe-bottom));
       background: var(--bg);
+    }
+
+    #collectionContainer {
+      width: 100%;
+      flex: 1;
+      display: flex;
     }
 
     .collection-header-meta {
@@ -1233,14 +1242,19 @@
     .bookcase-wrap {
       width: 100%;
       max-width: none;
-      margin: 0 0 14px;
+      margin: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
+      position: relative;
     }
 
-    /* 櫃頂極窄復古小銅牌 */
+    /* 櫃頂極窄復古小銅牌（浮貼書櫃頂緣，唔撐開額外啡邊） */
     .bookcase-top-plaque {
+      position: absolute;
+      top: calc(4px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
       font-family: var(--font-serif);
       font-size: 10.5px;
       font-weight: 700;
@@ -1248,19 +1262,11 @@
       color: #3A2514;
       background: linear-gradient(180deg, #E3C484 0%, #B48A42 58%, #8B6323 100%);
       border: 1px solid rgba(62, 38, 14, 0.65);
-      border-bottom: none;
-      border-radius: 5px 5px 0 0;
+      border-radius: 5px;
       padding: 2px 12px;
       line-height: 1.35;
-      box-shadow: 0 -2px 5px rgba(44, 37, 34, 0.14);
-      z-index: 3;
-    }
-
-    .bookcase-stack {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 0; /* 上下緊密無縫堆疊 */
+      box-shadow: 0 2px 5px rgba(24, 12, 6, 0.25);
+      z-index: 10;
     }
 
     .bookcase-stack {
@@ -1268,17 +1274,15 @@
       display: flex;
       flex-direction: column;
       gap: 0;
-      border-left: 4px solid #5A371E;
-      border-right: 4px solid #5A371E;
-      border-top: 4px solid #5A371E;
-      background: #4B2E1A;
+      border: none;
+      background: transparent;
       overflow: hidden;
     }
 
     .shelf-tier {
       position: relative;
       width: 100%;
-      margin-top: -11.5%; /* 壓疊上下層厚木邊，令 5 格連成一體；可按 PNG 留白微調 */
+      margin-top: -11.5%;
       z-index: 1;
     }
 
@@ -1293,8 +1297,8 @@
     .shelf-tier:nth-child(5) { z-index: 1; }
 
     .shelf-cubby-img {
-      width: 104%;
-      margin-left: -2%; /* 撐盡左右側柱，避免露白邊 */
+      width: 100%;
+      margin-left: 0;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
@@ -1410,8 +1414,8 @@
     }
 
     .drawer-img {
-      width: 104%;
-      margin-left: -2%;
+      width: 100%;
+      margin-left: 0;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
@@ -1918,26 +1922,28 @@
       </div>
     </main>
 
-    <!-- 分頁 2：我的圖鑑 -->
+    <!-- 分頁 2：我的圖鑑（藏書閣滿版模式） -->
     <main id="viewCollection" class="view-section">
-      <div class="collection-header-meta">
-        <span id="albumProgressText">集卡進度：0 / 200</span>
-        <span id="tradeCountText">交換籌碼：0</span>
-      </div>
+      <div class="collection-legacy-chrome" aria-hidden="true">
+        <div class="collection-header-meta">
+          <span id="albumProgressText">集卡進度：0 / 200</span>
+          <span id="tradeCountText">交換籌碼：0</span>
+        </div>
 
-      <section class="taste-stats-box" id="tasteStatsBox">
-        <button class="taste-stats-toggle" id="tasteStatsToggle" type="button">
-          <span>我的口味統計</span>
-          <span class="arrow">▼</span>
-        </button>
-        <div class="taste-stats-body" id="tasteStatsBody"></div>
-      </section>
+        <section class="taste-stats-box" id="tasteStatsBox">
+          <button class="taste-stats-toggle" id="tasteStatsToggle" type="button">
+            <span>我的口味統計</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="taste-stats-body" id="tasteStatsBody"></div>
+        </section>
 
-      <div class="filter-scroll" id="categoryFilterBar"></div>
+        <div class="filter-scroll" id="categoryFilterBar"></div>
 
-      <div class="sub-tabs">
-        <button class="sub-tab-btn active" id="tabSavedBtn">已收藏</button>
-        <button class="sub-tab-btn" id="tabTradeBtn">無興趣</button>
+        <div class="sub-tabs">
+          <button class="sub-tab-btn active" id="tabSavedBtn">已收藏</button>
+          <button class="sub-tab-btn" id="tabTradeBtn">無興趣</button>
+        </div>
       </div>
 
       <div id="collectionContainer"></div>
