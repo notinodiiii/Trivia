@@ -208,7 +208,7 @@
       }
     }
 
-    /* 藏書閣滿版模式：隱藏頂部標題列與圖 1 控件，緊貼成個 MON */
+    /* 藏書閣模式：隱藏頂部標題列與圖 1 控件，容器大小與抽卡櫃檯 9:16 舞台保持一致 */
     .top-bar {
       display: none !important;
     }
@@ -1208,23 +1208,29 @@
       font-size: 14px;
     }
 
-    /* 我的圖鑑頁：寬度 100% 左右貼邊，底端對齊導覽欄且不被遮擋 */
+    /* 我的圖鑑頁：與 #viewCounter 同樣採用 9:16 等比置中顯示，大細完全一致 */
     #viewCollection {
+      --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
       padding: 0 0 calc(60px + var(--safe-bottom)) 0;
       margin: 0;
       width: 100%;
-      max-width: none;
-      min-height: 100dvh;
+      height: 100dvh;
       box-sizing: border-box;
       background: var(--bg);
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
     #collectionContainer {
       width: 100%;
-      max-width: none;
+      /* 同抽卡櫃檯 9:16 舞台一致：手機滿寬，電腦／闊螢幕依可用高度鎖定 9:16 闊度 */
+      max-width: min(100vw, calc(var(--stage-avail-h) * 9 / 16));
+      min-height: var(--stage-avail-h);
       padding: 0;
-      margin: 0;
-      flex: 1;
+      margin: 0 auto;
+      flex: 0 0 auto;
       display: flex;
       flex-direction: column;
     }
