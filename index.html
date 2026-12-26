@@ -865,9 +865,9 @@
       transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
-      /* 維持 Standalone 基準 */
+      /* 頂部避開花環，左右收窄避開金邊，底部留位畀分類同 NO. */
       padding: 45% 13.3% 16%;
-    }    
+    }
 
     .flip-front-bg-img {
       position: absolute;
@@ -915,7 +915,7 @@
       transform: scale(var(--icon-scale, var(--icon-scale-default)));
       transform-origin: center center;
       /* 加深線條與對比，並補上貼近墨水色嘅柔和陰影 */
-      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 0.55px #9A6B3F);
+      filter: drop-shadow(0 0 0.5px #8C6239) drop-shadow(0 0 0px #C59B5F) drop-shadow(0 0 0px #C59B5F);
       mix-blend-mode: multiply; /* 若透明底 PNG 邊緣仲有白邊，可改為 normal */
       pointer-events: none;
       user-select: none;
@@ -2672,6 +2672,13 @@
     width: 100%; padding: 7px; margin-top: 6px; border: none; border-radius: 6px;
     background: #9E473B; color: #FAF7F2; cursor: pointer; font-weight: bold;
   }
+  #dbg-clear-storage {
+    width: 100%; padding: 7px; margin-top: 6px; border: 1px solid #9E473B; border-radius: 6px;
+    background: transparent; color: #9E473B; cursor: pointer; font-weight: bold;
+  }
+  #dbg-clear-storage:active {
+    background: #F3E6E3;
+  }
 </style>
 
 <button id="universal-debug-toggle">🛠 Debug</button>
@@ -2700,6 +2707,7 @@
     <input id="dbg-bottom" type="range" min="-20" max="60" step="0.5" value="6.5" />
   </div>
   <button id="dbg-copy">一鍵複製 CSS 數值</button>
+  <button id="dbg-clear-storage" type="button">🧹 清空 localStorage</button>
 </div>
 
 <script>
@@ -2780,6 +2788,15 @@
       setTimeout(() => btn.textContent = '一鍵複製 CSS 數值', 1800);
     });
   };
+
+  const clearBtn = document.getElementById('dbg-clear-storage');
+  if (clearBtn) {
+    clearBtn.onclick = () => {
+      if (!confirm('確定執行 localStorage.clear()？會清空呢個網域所有本機儲存資料並重整。')) return;
+      localStorage.clear();
+      location.reload();
+    };
+  }
 })();
 </script>
 
