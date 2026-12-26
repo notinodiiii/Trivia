@@ -1208,9 +1208,9 @@
       font-size: 14px;
     }
 
-    /* 我的圖鑑頁 */
+    /* 我的圖鑑頁：復古水彩藏書閣 */
     #viewCollection {
-      padding: 10px 14px 16px;
+      padding: 10px 12px 20px;
       background: var(--bg);
     }
 
@@ -1220,7 +1220,213 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--text-muted);
-      padding: 2px 2px 6px;
+      padding: 2px 2px 8px;
+    }
+
+    .bookcase-wrap {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bookcase-header-plate {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #3D2817;
+      background: linear-gradient(135deg, #E5C687 0%, #B88E46 52%, #8C6426 100%);
+      border: 1px solid rgba(72, 46, 18, 0.55);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      padding: 3px 14px;
+      box-shadow: 0 -2px 6px rgba(44, 37, 34, 0.14);
+      z-index: 2;
+    }
+
+    .bookcase-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0; /* 上下緊密無縫堆疊 */
+    }
+
+    .shelf-tier {
+      position: relative;
+      width: 100%;
+      margin-top: -1px; /* 消除 PNG 透明邊緣細縫 */
+    }
+
+    .shelf-tier:first-child {
+      margin-top: 0;
+    }
+
+    .shelf-cubby-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    /* 黃銅色大類別銘牌：可改 bottom / top 微調壓在木板邊緣 */
+    .shelf-brass-plaque {
+      position: absolute;
+      left: 50%;
+      bottom: 4.5%; /* 微調銘牌上下 */
+      transform: translateX(-50%);
+      z-index: 4;
+      font-family: var(--font-serif);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #3A2514;
+      background: linear-gradient(180deg, #DFBE7D 0%, #B2883F 60%, #8A6222 100%);
+      border: 1px solid rgba(66, 40, 14, 0.6);
+      border-radius: 4px;
+      padding: 1.5px 9px;
+      box-shadow: 0 1px 4px rgba(24, 12, 6, 0.35);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* 書脊容器：百分比 padding 避開左右木柱與頂底木板，Flexbox 貼底 */
+    .books-row {
+      position: absolute;
+      inset: 0;
+      padding: 14% 8.5% 13.5% 8.5%; /* 可微調：上 右 下 左 百分比 */
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .spine-book {
+      position: relative;
+      flex: 0 0 auto;
+      width: 25px; /* 24px–28px 精裝書脊闊度 */
+      height: 88%; /* 略低於層架內高 */
+      border-radius: 2px 3px 1px 1px;
+      border: 1px solid rgba(42, 23, 12, 0.55);
+      box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.28), 1px 0 2px rgba(20, 10, 5, 0.25);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+      color: #F2D79A;
+      font-family: var(--font-serif);
+      transition: transform 0.18s ease, filter 0.18s ease;
+      user-select: none;
+    }
+
+    .spine-book:hover,
+    .spine-book:active {
+      filter: brightness(1.12);
+      z-index: 3;
+    }
+
+    .spine-book.is-leaning-a {
+      transform-origin: bottom center;
+      transform: rotate(8deg);
+      margin-left: 3px;
+    }
+
+    .spine-book.is-leaning-b {
+      transform-origin: bottom center;
+      transform: rotate(-6deg);
+      margin-left: 2px;
+    }
+
+    .spine-gold-band {
+      width: 76%;
+      height: 2px;
+      background: rgba(235, 198, 124, 0.85);
+      border-radius: 1px;
+    }
+
+    .spine-no {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 7.5px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      overflow: hidden;
+      max-height: 68%;
+    }
+
+    .spine-empty-hint {
+      font-family: var(--font-serif);
+      font-size: 10px;
+      color: rgba(247, 236, 226, 0.45);
+      margin: auto auto 4px;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+
+    /* 底部木抽屜：無興趣收納區 */
+    .drawer-tier {
+      position: relative;
+      width: 100%;
+      margin-top: -1px;
+      cursor: pointer;
+    }
+
+    .drawer-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .drawer-label-badge {
+      position: absolute;
+      left: 50%;
+      bottom: 8%;
+      transform: translateX(-50%);
+      font-family: var(--font-serif);
+      font-size: 10px;
+      font-weight: 700;
+      color: #3A2514;
+      background: linear-gradient(180deg, #DFBE7D 0%, #B2883F 60%, #8A6222 100%);
+      border: 1px solid rgba(66, 40, 14, 0.6);
+      border-radius: 4px;
+      padding: 1.5px 10px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      background: #EFE3D3;
+      border-left: 3px solid #7A4F2B;
+      border-right: 3px solid #7A4F2B;
+      border-bottom: 3px solid #5B381D;
+      border-radius: 0 0 10px 10px;
+      transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .drawer-panel.open {
+      max-height: 520px;
+      opacity: 1;
+      overflow-y: auto;
+    }
+
+    .drawer-panel-inner {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .taste-stats-box {
@@ -2475,108 +2681,173 @@
       renderCollection();
     }
 
+    let isDrawerOpen = false;
+
+    const BOOKCASE_TIERS = [
+      { key: 'history', label: '歷史與社會', palette: ['#6E352C', '#4B2822', '#7D4B32'] },
+      { key: 'nature',  label: '自然與身體', palette: ['#3E5C45', '#2F4A38', '#526D47'] },
+      { key: 'space',   label: '空間與物質', palette: ['#3A4E63', '#2B3B4D', '#4D5D6E'] },
+      { key: 'culture', label: '文化、語言與飲食', palette: ['#7A4A2A', '#5C3822', '#8C5B33'] },
+      { key: 'mind',    label: '現代運作與心智', palette: ['#5A4463', '#43334B', '#6D546B'] }
+    ];
+
+    function buildDislikeListElement(dislikeCards) {
+      if (dislikeCards.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.innerHTML = '目前此分類沒有標記為「無興趣」的卡片。<br>抽卡時按「無興趣」會自動歸檔喺呢度。';
+        return empty;
+      }
+
+      const list = document.createElement('div');
+      list.className = 'collection-list';
+
+      dislikeCards.forEach(card => {
+        const hasTradeChip = state.tradePile.some(t => t.id === card.id && t.reason === 'dislike');
+        const el = document.createElement('article');
+        el.className = 'col-card';
+        el.innerHTML = `
+          <div class="col-card-head">
+            <div class="col-badges">
+              <span class="album-no">${card.cardNo}</span>
+              <span class="card-tag">${card.subCategory}</span>
+            </div>
+            ${hasTradeChip ? '<span class="col-trade-badge">交換籌碼</span>' : ''}
+          </div>
+          <h3 class="col-card-title">${card.title}</h3>
+          <p class="col-card-body">${card.content}</p>
+          <div class="col-card-foot">
+            <span>點擊可檢視全文</span>
+            <button class="btn-text-action" type="button">取消無興趣</button>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          openInspectCard(card, hasTradeChip ? '已標記無興趣 · 交換籌碼保留中' : '已標記無興趣');
+        });
+        el.querySelector('.btn-text-action').addEventListener('click', (e) => {
+          e.stopPropagation();
+          removeDislike(card.id);
+        });
+        list.appendChild(el);
+      });
+
+      return list;
+    }
+
     function renderCollection() {
       updateCollectionMeta();
       renderTasteStats();
       collectionContainer.innerHTML = '';
 
-      if (currentColSubTab === 'saved') {
-        const grid = document.createElement('div');
-        grid.className = 'album-grid';
+      const savedCardsData = state.savedCards
+        .map(s => ({ saved: s, card: findCardById(s.id) }))
+        .filter(x => x.card);
 
-        for (let num = 1; num <= TOTAL_SLOTS; num++) {
-          const catInfo = getCategoryBySlot(num);
-          if (selectedSubCategory !== '全部' && catInfo.subCategory !== selectedSubCategory) {
-            continue;
-          }
+      const dislikeCards = ACTIVE_CARDS.filter(c => {
+        if (!state.dislikedIds.includes(c.id)) return false;
+        if (selectedSubCategory !== '全部' && c.subCategory !== selectedSubCategory) return false;
+        return true;
+      });
 
-          const cardNoStr = padNo(num);
-          const cardData = ACTIVE_CARDS.find(c => c.cardNo === cardNoStr);
-          const savedItem = cardData ? state.savedCards.find(s => s.id === cardData.id) : null;
-          const slot = document.createElement('div');
+      const wrap = document.createElement('div');
+      wrap.className = 'bookcase-wrap';
 
-          if (cardData && savedItem) {
-            const hasDupTrade = state.tradePile.some(t => t.id === cardData.id && t.reason === 'duplicate');
-            slot.className = 'album-slot';
-            slot.innerHTML = `
-              <div>
-                <div class="album-top">
-                  <span class="album-no">${cardData.cardNo}</span>
-                  <span class="album-cat">${cardData.subCategory}</span>
-                </div>
-                <h3 class="album-title">${cardData.title}</h3>
-              </div>
-              <div class="album-foot">
-                <span class="col-count-badge">×${savedItem.count}</span>
-                ${hasDupTrade ? '<span class="col-trade-badge">可交換</span>' : ''}
-              </div>
+      const headerPlate = document.createElement('div');
+      headerPlate.className = 'bookcase-header-plate';
+      headerPlate.textContent = `已收錄 ${state.savedCards.length} / ${TOTAL_SLOTS}`;
+      wrap.appendChild(headerPlate);
+
+      const stack = document.createElement('div');
+      stack.className = 'bookcase-stack';
+
+      BOOKCASE_TIERS.forEach(tier => {
+        const tierCards = savedCardsData.filter(({ card }) => resolveCategoryKey(card) === tier.key);
+        const bookCount = Math.floor(tierCards.length / 3);
+        const shouldLean = bookCount > 0 && bookCount < 10;
+
+        const tierEl = document.createElement('section');
+        tierEl.className = 'shelf-tier';
+
+        const cubbyImg = document.createElement('img');
+        cubbyImg.className = 'shelf-cubby-img';
+        cubbyImg.src = 'shelf-cubby.png';
+        cubbyImg.alt = tier.label;
+        cubbyImg.draggable = false;
+
+        const booksRow = document.createElement('div');
+        booksRow.className = 'books-row';
+
+        if (bookCount === 0) {
+          const hint = document.createElement('span');
+          hint.className = 'spine-empty-hint';
+          hint.textContent = tierCards.length > 0 ? `已存 ${tierCards.length}/3 張成書` : '空架';
+          booksRow.appendChild(hint);
+        } else {
+          for (let b = 0; b < bookCount; b++) {
+            const sample = tierCards[b * 3].card;
+            const spine = document.createElement('button');
+            spine.type = 'button';
+            spine.className = 'spine-book';
+            spine.style.background = tier.palette[b % tier.palette.length];
+
+            if (shouldLean && b === bookCount - 1) {
+              spine.classList.add('is-leaning-a');
+            } else if (shouldLean && bookCount >= 2 && b === bookCount - 2) {
+              spine.classList.add('is-leaning-b');
+            }
+
+            spine.title = `${sample.cardNo} · ${sample.title}`;
+            spine.innerHTML = `
+              <span class="spine-gold-band"></span>
+              <span class="spine-no">${sample.cardNo}</span>
+              <span class="spine-gold-band"></span>
             `;
-            slot.addEventListener('click', () => {
-              const note = hasDupTrade ? '持有 ×2（含 1 張重複可交換籌碼）' : `持有 ×${savedItem.count}`;
-              openInspectCard(cardData, note);
+            spine.addEventListener('click', () => {
+              openInspectCard(sample, `${tier.label} · 精裝書脊代表`);
             });
-          } else {
-            slot.className = 'album-slot locked';
-            slot.innerHTML = `
-              <div class="album-top">
-                <span class="album-no">${cardNoStr}</span>
-                <span class="album-cat">${catInfo.subCategory}</span>
-              </div>
-              <div class="album-locked-label">${cardData ? '未收錄' : '待新貨到'}</div>
-              <div style="height:12px;"></div>
-            `;
+            booksRow.appendChild(spine);
           }
-
-          grid.appendChild(slot);
         }
 
-        collectionContainer.appendChild(grid);
-      } else {
-        const dislikeCards = ACTIVE_CARDS.filter(c => {
-          if (!state.dislikedIds.includes(c.id)) return false;
-          if (selectedSubCategory !== '全部' && c.subCategory !== selectedSubCategory) return false;
-          return true;
-        });
+        const plaque = document.createElement('div');
+        plaque.className = 'shelf-brass-plaque';
+        plaque.textContent = tier.label;
 
-        if (dislikeCards.length === 0) {
-          collectionContainer.innerHTML = `<div class="empty-state">目前此分類沒有標記為「無興趣」的卡片。<br>抽卡時按「無興趣」會自動歸檔喺呢度。</div>`;
-          return;
+        tierEl.appendChild(cubbyImg);
+        tierEl.appendChild(booksRow);
+        tierEl.appendChild(plaque);
+        stack.appendChild(tierEl);
+      });
+
+      // 底部木抽屜（無興趣收納）
+      const drawerTier = document.createElement('div');
+      drawerTier.className = 'drawer-tier';
+      drawerTier.innerHTML = `
+        <img class="drawer-img" src="shelf-drawer.png" alt="無興趣收納抽屜" draggable="false" />
+        <div class="drawer-label-badge">無興趣抽屜（${dislikeCards.length}）${isDrawerOpen ? '▲' : '▼'}</div>
+      `;
+
+      const drawerPanel = document.createElement('div');
+      drawerPanel.className = `drawer-panel${(isDrawerOpen || currentColSubTab === 'dislike') ? ' open' : ''}`;
+
+      const drawerInner = document.createElement('div');
+      drawerInner.className = 'drawer-panel-inner';
+      drawerInner.appendChild(buildDislikeListElement(dislikeCards));
+      drawerPanel.appendChild(drawerInner);
+
+      drawerTier.addEventListener('click', () => {
+        isDrawerOpen = !isDrawerOpen;
+        drawerPanel.classList.toggle('open', isDrawerOpen);
+        const badge = drawerTier.querySelector('.drawer-label-badge');
+        if (badge) {
+          badge.textContent = `無興趣抽屜（${dislikeCards.length}）${isDrawerOpen ? '▲' : '▼'}`;
         }
+      });
 
-        const list = document.createElement('div');
-        list.className = 'collection-list';
-
-        dislikeCards.forEach(card => {
-          const hasTradeChip = state.tradePile.some(t => t.id === card.id && t.reason === 'dislike');
-          const el = document.createElement('article');
-          el.className = 'col-card';
-          el.innerHTML = `
-            <div class="col-card-head">
-              <div class="col-badges">
-                <span class="album-no">${card.cardNo}</span>
-                <span class="card-tag">${card.subCategory}</span>
-              </div>
-              ${hasTradeChip ? '<span class="col-trade-badge">交換籌碼</span>' : ''}
-            </div>
-            <h3 class="col-card-title">${card.title}</h3>
-            <p class="col-card-body">${card.content}</p>
-            <div class="col-card-foot">
-              <span>點擊可檢視全文</span>
-              <button class="btn-text-action" type="button">取消無興趣</button>
-            </div>
-          `;
-          el.addEventListener('click', () => {
-            openInspectCard(card, hasTradeChip ? '已標記無興趣 · 交換籌碼保留中' : '已標記無興趣');
-          });
-          el.querySelector('.btn-text-action').addEventListener('click', (e) => {
-            e.stopPropagation();
-            removeDislike(card.id);
-          });
-          list.appendChild(el);
-        });
-
-        collectionContainer.appendChild(list);
-      }
+      stack.appendChild(drawerTier);
+      stack.appendChild(drawerPanel);
+      wrap.appendChild(stack);
+      collectionContainer.appendChild(wrap);
     }
 
     bossAvatar.addEventListener('click', () => setBossLine(randomLine()));
@@ -2652,6 +2923,7 @@
 
     tabSavedBtn.addEventListener('click', () => {
       currentColSubTab = 'saved';
+      isDrawerOpen = false;
       tabSavedBtn.classList.add('active');
       tabTradeBtn.classList.remove('active');
       renderCollection();
@@ -2659,6 +2931,7 @@
 
     tabTradeBtn.addEventListener('click', () => {
       currentColSubTab = 'dislike';
+      isDrawerOpen = true;
       tabTradeBtn.classList.add('active');
       tabSavedBtn.classList.remove('active');
       renderCollection();
