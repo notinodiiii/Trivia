@@ -179,8 +179,9 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      overflow-x: hidden;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
       background-color: var(--bg);
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -189,12 +190,13 @@
     .app-shell {
       display: flex;
       flex-direction: column;
-      min-height: 100dvh;
+      height: 100dvh;
       max-width: 560px;
       margin: 0 auto;
       padding-bottom: calc(60px + var(--safe-bottom));
       position: relative;
-      overflow-x: hidden;
+      overflow: hidden;
+      overscroll-behavior: none;
     }
 
     @media (min-width: 600px) {
@@ -1208,17 +1210,18 @@
       font-size: 14px;
     }
 
-    /* 我的圖鑑頁：移除上下滑動功能，鎖定於單一畫面內 */
+    /* 我的圖鑑頁：100% 鎖死一屏、零滑動 */
     #viewCollection {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
-      padding: 0 0 calc(60px + var(--safe-bottom)) 0;
+      padding: 0;
       margin: 0;
       width: 100%;
-      height: 100dvh;
+      height: var(--stage-avail-h);
+      max-height: var(--stage-avail-h);
       box-sizing: border-box;
       background: var(--bg);
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
@@ -1497,9 +1500,9 @@
     }
 
     .drawer-panel.open {
-      max-height: 540px;
+      max-height: 240px;
       opacity: 1;
-      overflow-y: auto;
+      overflow: hidden;
     }
 
     .drawer-panel-inner {
@@ -2991,6 +2994,9 @@
         appShell.classList.add('collection-mode');
         viewCounter.classList.remove('active');
         viewCollection.classList.add('active');
+        viewCollection.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
         navCounter.classList.remove('active');
         navCollection.classList.add('active');
         renderCategoryFilterBar();
