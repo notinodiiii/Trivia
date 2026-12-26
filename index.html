@@ -201,8 +201,8 @@
       .app-shell:not(.collection-mode) {
         max-width: 100%;
       }
-      .app-shell:not(.collection-mode) .bottom-nav {
-        max-width: 100%;
+      .bottom-nav {
+        max-width: 560px;
       }
     }
 
@@ -700,7 +700,7 @@
     .post-action-btns { display: flex; gap: 10px; }
     .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
 
-    /* ===== 重構：我的圖鑑／藏書閣（完全比照 #viewCounter 抽卡櫃檯畫面設定） ===== */
+    /* ===== 重構：我的圖鑑／藏書閣（只喺 .active 時顯示，避免同抽卡櫃檯重疊） ===== */
     #viewCollection {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
       --stage-base-w: 390px;
@@ -716,13 +716,16 @@
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
-      display: flex;
       align-items: center;
       justify-content: center;
       background-color: var(--bg);
     }
 
-    .app-shell.collection-mode #viewCollection:not(.active) {
+    #viewCollection.active {
+      display: flex;
+    }
+
+    .app-shell:not(.collection-mode) #viewCollection {
       display: none !important;
     }
 
