@@ -700,11 +700,11 @@
     .post-action-btns { display: flex; gap: 10px; }
     .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
 
-    /* ===== 我的圖鑑／藏書閣：100% 比照 #viewCounter 舞台縮放與 full-bleed 背景 ===== */
+    /* ===== 我的圖鑑／藏書閣：100% 對齊 #viewCounter 舞台縮放與背景設定 ===== */
     #viewCollection {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
       --stage-base-w: 390px;
-      --stage-base-h: 693.333px;
+      --stage-base-h: 693.333px; /* 390 * 16 / 9 */
       --stage-scale: min(
         calc(100vw / var(--stage-base-w)),
         calc(var(--stage-avail-h) / var(--stage-base-h))
@@ -719,9 +719,9 @@
       align-items: center;
       justify-content: center;
       background-color: var(--bg);
-      background-image: url('bookcase-bg.jpg');
+      background-image: url('bookcase-bg-extended.jpg');
       background-size: cover;
-      background-position: center bottom;
+      background-position: 50% 50%;
       background-repeat: no-repeat;
     }
 
@@ -736,7 +736,7 @@
     @media (min-aspect-ratio: 3/4) {
       .app-shell.collection-mode #viewCollection.active {
         background-size: auto 100%;
-        background-position: center bottom;
+        background-position: center center;
       }
     }
 
@@ -749,7 +749,7 @@
       transform: scale(var(--stage-scale));
       transform-origin: center center;
       margin: 0;
-      overflow: hidden;
+      overflow: visible; /* 避免廢紙簍與右上數字徽章被裁切 */
       background-color: transparent;
       background-image: none;
       box-shadow: none;
