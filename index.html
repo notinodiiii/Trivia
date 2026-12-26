@@ -746,11 +746,12 @@
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 18% 10% 15%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: center;
+      padding-top: 12%; /* 令成組「樹懶＋NO.」一齊低返少少 */
+      gap: 2px;
       text-align: center;
       color: #5C3A2B;
       background: #FAF7F2;
@@ -767,11 +768,8 @@
     }
 
     .grid-mini-badge {
-      position: absolute;
-      top: 46%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 58%;
+      position: relative;
+      width: 56%;
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
@@ -799,20 +797,20 @@
 
     .grid-mini-stamp {
       position: absolute;
-      top: 4px;
-      right: 4px;
+      top: 5px;
+      right: 5px;
       z-index: 2;
-      font-size: 8px;
-      font-weight: 700;
-      padding: 1px 4px;
-      border-radius: 4px;
-      background: rgba(158, 71, 59, 0.88);
-      color: #FAF7F2;
+      font-size: 11px;
+      line-height: 1;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.86);
+      box-shadow: 0 1px 3px rgba(44, 37, 34, 0.2);
       pointer-events: none;
     }
 
     .grid-mini-stamp.is-skip {
-      background: rgba(120, 113, 106, 0.88);
+      background: rgba(250, 247, 242, 0.86);
     }
 
     /* 發牌飛出動畫（由牌疊起點逐張落位至 2x5 格子） */
@@ -2114,11 +2112,7 @@
           if (drawnSlotIndexes.has(idx)) {
             const meta = drawnSlotMeta.get(idx);
             if (meta && meta.card) {
-              const notice =
-                meta.status === 'duplicate' ? '已翻開 · 重複卡已放入交換籌碼' :
-                meta.status === 'dislike'   ? '已翻開 · 已標記無興趣' :
-                                              '已翻開 · 已收錄進圖鑑';
-              openInspectCard(meta.card, notice);
+              openInspectCard(meta.card);
             }
             return;
           }
@@ -2331,7 +2325,7 @@
 
       const catKey = resolveCategoryKey(card);
       const iconSrc = (CATEGORY_ICON_MAP[catKey] || CATEGORY_ICON_MAP.history).src;
-      const stampText = status === 'dislike' ? '無興趣' : (status === 'duplicate' ? '重複' : '已收藏');
+      const stampText = status === 'dislike' ? '💔' : '❤️';
       const stampCls = status === 'dislike' ? 'grid-mini-stamp is-skip' : 'grid-mini-stamp';
 
       el.innerHTML = `
