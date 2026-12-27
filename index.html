@@ -168,24 +168,19 @@
       }
     }
 
-    /* 只鎖定 iPad Mini (768x1024) */
-    @media (min-width: 760px) and (max-width: 775px) and (min-height: 1015px) and (max-height: 1035px) {
-      #viewCounter,
-      #viewCollection {
-        --stage-scale: calc(var(--stage-avail-h) / var(--stage-base-h));
-        background-size: cover;
-        background-position: 50% 50%;
-      }
+    /* 直接跟隨 #viewCounter 嘅舞台縮放與背景覆蓋做法 */
+    #viewCollection.active {
+      --stage-scale: min(
+        calc(100vw / var(--stage-base-w)),
+        calc(var(--stage-avail-h) / var(--stage-base-h))
+      );
+      background-size: cover !important;
+      background-position: 50% 50% !important;
     }
 
-    /* 只鎖定 iPad Pro 13 (1032x1376) */
-    @media (min-width: 1024px) and (max-width: 1040px) and (min-height: 1365px) and (max-height: 1385px) {
-      #viewCounter,
-      #viewCollection {
-        --stage-scale: calc(var(--stage-avail-h) / var(--stage-base-h));
-        background-size: cover;
-        background-position: 50% 50%;
-      }
+    #viewCollection.active .bookcase-stage {
+      transform: scale(var(--stage-scale)) !important;
+      transform-origin: center center;
     }
 
     * {
