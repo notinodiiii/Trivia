@@ -93,6 +93,7 @@
       --trash-anchor-left: 77%;
       --trash-anchor-bottom: -1%;
       --trash-anchor-width: 34%;
+    }
 
     /* Standalone PWA 專屬微調 */
     @media all and (display-mode: standalone) {
@@ -181,21 +182,8 @@
       --col-trash-width: var(--trash-anchor-width);
     }
 
-    /* 超修長手機（如 iPhone 14 390x844 / Pixel 9 Pro Fold 外芒） */
+    /* 超修長手機／摺機外芒（如 iPhone 14 390x844、Galaxy Z Fold 6 412x968） */
     @media (max-aspect-ratio: 44/100) {
-      #viewCollection {
-        --col-shelf-left: 24%;
-        --col-shelf-width: 52%;
-        --col-shelf-1-top: 23.5%;
-        --col-anchor-bottom: 13.5%;
-        --col-trash-left: 95%;
-        --col-trash-bottom: -28%;
-        --col-trash-width: 46%;
-      }
-    }
-
-    /* 一般修長至摺機比例（如 Galaxy Z Fold 6 412x968） */
-    @media (min-aspect-ratio: 45/100) and (max-aspect-ratio: 64/100) {
       #viewCollection {
         --col-shelf-left: 24%;
         --col-shelf-width: 52%;
@@ -204,6 +192,19 @@
         --col-trash-left: 97%;
         --col-trash-bottom: -32%;
         --col-trash-width: 47%;
+      }
+    }
+
+    /* 中間修長比例（如 412x922 約 0.447 至 0.64） */
+    @media (min-aspect-ratio: 44.01/100) and (max-aspect-ratio: 64/100) {
+      #viewCollection {
+        --col-shelf-left: 24%;
+        --col-shelf-width: 52%;
+        --col-shelf-1-top: 23.5%;
+        --col-anchor-bottom: 13.5%;
+        --col-trash-left: 95%;
+        --col-trash-bottom: -28%;
+        --col-trash-width: 46%;
       }
     }
 
