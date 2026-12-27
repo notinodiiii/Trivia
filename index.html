@@ -79,11 +79,20 @@
       --shelf-4-top: 57.4%;
       --shelf-5-top: 68.7%;
 
-      /* 垃圾簍相對中央書櫃本體（.bookcase-anchor）嘅比例座標 */
-      --trash-anchor-left: 90%;
-      --trash-anchor-bottom: -30%;
-      --trash-anchor-width: 50%;
-    }
+      /* 藏書閣按比例分檔座標（可按機型自行改 %） */
+      --shelf-left: 24%;
+      --shelf-width: 52%;
+      --shelf-height: 9.2%;
+      --shelf-1-top: 23.5%;
+      --shelf-2-top: 34.8%;
+      --shelf-3-top: 46.1%;
+      --shelf-4-top: 57.4%;
+      --shelf-5-top: 68.7%;
+
+      --anchor-bottom: 13.5%;
+      --trash-anchor-left: 77%;
+      --trash-anchor-bottom: -1%;
+      --trash-anchor-width: 34%;
 
     /* Standalone PWA 專屬微調 */
     @media all and (display-mode: standalone) {
@@ -158,6 +167,69 @@
         --deck-w: 15%;
         --stage-side: 7%;
         --stage-bottom: 6.5%;
+      }
+    }
+
+    /* ===== 藏書閣獨立比例分檔（只影響 #viewCollection，唔郁抽卡櫃檯） ===== */
+    #viewCollection {
+      --col-shelf-left: var(--shelf-left);
+      --col-shelf-width: var(--shelf-width);
+      --col-shelf-1-top: var(--shelf-1-top);
+      --col-anchor-bottom: var(--anchor-bottom);
+      --col-trash-left: var(--trash-anchor-left);
+      --col-trash-bottom: var(--trash-anchor-bottom);
+      --col-trash-width: var(--trash-anchor-width);
+    }
+
+    /* 超修長手機（如 iPhone 14 390x844 / Pixel 9 Pro Fold 外芒） */
+    @media (max-aspect-ratio: 44/100) {
+      #viewCollection {
+        --col-shelf-left: 24%;
+        --col-shelf-width: 52%;
+        --col-shelf-1-top: 23.5%;
+        --col-anchor-bottom: 13.5%;
+        --col-trash-left: 95%;
+        --col-trash-bottom: -28%;
+        --col-trash-width: 46%;
+      }
+    }
+
+    /* 一般修長至摺機比例（如 Galaxy Z Fold 6 412x968） */
+    @media (min-aspect-ratio: 45/100) and (max-aspect-ratio: 64/100) {
+      #viewCollection {
+        --col-shelf-left: 24%;
+        --col-shelf-width: 52%;
+        --col-shelf-1-top: 23.5%;
+        --col-anchor-bottom: 13.5%;
+        --col-trash-left: 97%;
+        --col-trash-bottom: -32%;
+        --col-trash-width: 47%;
+      }
+    }
+
+    /* 方正平板直向（如 iPad Mini 768x1024） */
+    @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 85/100) {
+      #viewCollection {
+        --col-shelf-left: 24%;
+        --col-shelf-width: 52%;
+        --col-shelf-1-top: 23.5%;
+        --col-anchor-bottom: 13.5%;
+        --col-trash-left: 91%;
+        --col-trash-bottom: -19%;
+        --col-trash-width: 41%;
+      }
+    }
+
+    /* 超闊／展開態／橫向 */
+    @media (min-aspect-ratio: 86/100) {
+      #viewCollection {
+        --col-shelf-left: 24%;
+        --col-shelf-width: 52%;
+        --col-shelf-1-top: 23.5%;
+        --col-anchor-bottom: 13.5%;
+        --col-trash-left: 77%;
+        --col-trash-bottom: -1%;
+        --col-trash-width: 34%;
       }
     }
 
@@ -1239,23 +1311,23 @@
       text-shadow: 0 0 1px rgba(250, 247, 242, 0.55);
     }
 
-    /* 中央書櫃本體錨點：對齊 5 層書架與底層抽屜範圍 */
+    /* 中央書櫃本體錨點：跟隨 #viewCollection 比例分檔 */
     .bookcase-anchor {
       position: absolute;
-      left: var(--shelf-left);
-      width: var(--shelf-width);
-      top: var(--shelf-1-top);
-      bottom: 13.5%;
+      left: var(--col-shelf-left);
+      width: var(--col-shelf-width);
+      top: var(--col-shelf-1-top);
+      bottom: var(--col-anchor-bottom);
       z-index: 4;
       pointer-events: none;
     }
 
-    /* 獨立廢紙簍按鈕：綁死喺書櫃本體右下角 */
+    /* 獨立廢紙簍按鈕：跟隨 #viewCollection 比例分檔 */
     .trash-bin-btn {
       position: absolute;
-      left: var(--trash-anchor-left);
-      bottom: var(--trash-anchor-bottom);
-      width: var(--trash-anchor-width);
+      left: var(--col-trash-left);
+      bottom: var(--col-trash-bottom);
+      width: var(--col-trash-width);
       aspect-ratio: 1 / 1;
       z-index: 7;
       pointer-events: auto;
