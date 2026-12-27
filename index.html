@@ -79,9 +79,10 @@
       --shelf-4-top: 57.4%;
       --shelf-5-top: 68.7%;
 
-      --trash-right: 4%;
-      --trash-bottom: 5.5%;
-      --trash-width: 22%;
+      /* 垃圾簍相對中央書櫃本體（.bookcase-anchor）嘅比例座標 */
+      --trash-anchor-left: 77%;
+      --trash-anchor-bottom: -1%;
+      --trash-anchor-width: 34%;
     }
 
     /* Standalone PWA 專屬微調 */
@@ -1238,14 +1239,26 @@
       text-shadow: 0 0 1px rgba(250, 247, 242, 0.55);
     }
 
-    /* 獨立廢紙簍按鈕 */
+    /* 中央書櫃本體錨點：對齊 5 層書架與底層抽屜範圍 */
+    .bookcase-anchor {
+      position: absolute;
+      left: var(--shelf-left);
+      width: var(--shelf-width);
+      top: var(--shelf-1-top);
+      bottom: 13.5%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* 獨立廢紙簍按鈕：綁死喺書櫃本體右下角 */
     .trash-bin-btn {
       position: absolute;
-      right: var(--trash-right);
-      bottom: var(--trash-bottom);
-      width: var(--trash-width);
+      left: var(--trash-anchor-left);
+      bottom: var(--trash-anchor-bottom);
+      width: var(--trash-anchor-width);
       aspect-ratio: 1 / 1;
       z-index: 7;
+      pointer-events: auto;
       border: none;
       background: transparent;
       padding: 0;
@@ -1474,10 +1487,12 @@
           <div class="shelf-brass-plaque">現代運作與心智</div>
         </div>
 
-        <button class="trash-bin-btn" id="trashBinBtn" type="button" aria-label="無興趣廢紙簍">
-          <img id="trashBinImg" src="trash-empty.png" alt="廢紙簍" draggable="false" />
-          <span class="trash-count-badge" id="trashCountBadge">0</span>
-        </button>
+        <div class="bookcase-anchor" aria-hidden="false">
+          <button class="trash-bin-btn" id="trashBinBtn" type="button" aria-label="無興趣廢紙簍">
+            <img id="trashBinImg" src="trash-empty.png" alt="廢紙簍" draggable="false" />
+            <span class="trash-count-badge" id="trashCountBadge">0</span>
+          </button>
+        </div>
       </div>
     </main>
 
