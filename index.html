@@ -168,16 +168,7 @@
       }
     }
 
-    /* 直接跟隨 #viewCounter 嘅舞台縮放與背景覆蓋做法 */
-    #viewCollection.active {
-      --stage-scale: min(
-        calc(100vw / var(--stage-base-w)),
-        calc(var(--stage-avail-h) / var(--stage-base-h))
-      );
-      background-size: cover !important;
-      background-position: 50% 50% !important;
-    }
-
+    /* 內部舞台維持與 #viewCounter 一致的 scale 置中；外層背景交由比例規則決定 */
     #viewCollection.active .bookcase-stage {
       transform: scale(var(--stage-scale)) !important;
       transform-origin: center center;
@@ -214,10 +205,20 @@
 
     @media (min-width: 600px) {
       .app-shell:not(.collection-mode) {
-        max-width: 100%;
+        max-width: 560px;
       }
       .bottom-nav {
         max-width: 560px;
+      }
+    }
+
+    /* 只在「我的圖鑑」且視窗較寬或接近 3:4 以上時放寬外框，保留抽卡櫃檯較窄外框 */
+    @media (min-width: 700px), (min-aspect-ratio: 3/4) {
+      .app-shell.collection-mode {
+        max-width: 100%;
+      }
+      .app-shell.collection-mode .bottom-nav {
+        max-width: 100%;
       }
     }
 
@@ -658,62 +659,373 @@
       opacity: 0;
       transition: opacity 0.25s ease;
     }
-    .modal-backdrop.open { display: flex; opacity: 1; }
 
-    .flip-scene { width: min(380px, 92vw); aspect-ratio: 2 / 3; max-height: 76dvh; perspective: 1200px; }
-    .flip-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
-    .flip-card.is-flipped { transform: rotateY(180deg); }
-    .flip-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; box-shadow: var(--shadow-elevated); overflow: hidden; }
-    .flip-back { background: var(--bg); display: flex; align-items: center; justify-content: center; }
-    .flip-back-img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .flip-scene {
+      width: min(380px, 92vw);
+      aspect-ratio: 2 / 3;
+      max-height: 76dvh;
+      perspective: 1200px;
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+    }
+
+    .flip-back {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .flip-back-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+
     .flip-front {
       aspect-ratio: 2 / 3;
       background-color: #FAF7F2;
       background-image: var(--card-front-bg);
       background-size: cover;
       background-position: center;
+      background-repeat: no-repeat;
       border: 2px solid var(--primary);
       transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
+      /* 頂部避開花環，左右收窄避開金邊，底部留位畀分類同 NO. */
       padding: 45% 13.3% 16%;
     }
-    .flip-front-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-    .card-category-badge { position: absolute; left: 50%; top: var(--badge-top); transform: translateX(-50%); width: var(--badge-size); aspect-ratio: 1 / 1; display: grid; place-items: center; z-index: 2; pointer-events: none; }
-    .card-category-badge img { width: 100%; height: 100%; object-fit: contain; transform: scale(var(--icon-scale, var(--icon-scale-default))); mix-blend-mode: multiply; }
+
+    .flip-front-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      z-index: 0;
+    }
+
+    .flip-front::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(158, 71, 59, 0.25);
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 卡面頂部月桂花環留白位：純 CSS 置中徽章疊層 */
+    .card-category-badge {
+      position: absolute;
+      left: 50%;
+      top: var(--badge-top);
+      transform: translateX(-50%);
+      width: var(--badge-size);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card-category-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transform: scale(var(--icon-scale, var(--icon-scale-default)));
+      transform-origin: center center;
+      /* 加深線條與對比，並補上貼近墨水色嘅柔和陰影 */
+      filter: drop-shadow(0 0 0.5px #8C6239) drop-shadow(0 0 0px #C59B5F) drop-shadow(0 0 0px #C59B5F);
+      mix-blend-mode: multiply; /* 若透明底 PNG 邊緣仲有白邊，可改為 normal */
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
     .flip-front[data-cat-key="history"] { --icon-scale: var(--icon-scale-history); }
     .flip-front[data-cat-key="nature"]  { --icon-scale: var(--icon-scale-nature); }
     .flip-front[data-cat-key="space"]   { --icon-scale: var(--icon-scale-space); }
     .flip-front[data-cat-key="culture"] { --icon-scale: var(--icon-scale-culture); }
     .flip-front[data-cat-key="mind"]    { --icon-scale: var(--icon-scale-mind); }
 
-    .badge-tuner-bar { display: none; margin-top: 10px; width: min(300px, 82vw); background: rgba(250, 247, 242, 0.96); border: 1px solid var(--border-soft); border-radius: 12px; padding: 10px 12px; font-size: 11.5px; }
+    /* 本機預覽用：花環微調列（可一鍵隱藏，上線前可移除） */
+    .badge-tuner-bar {
+      display: none;
+      margin-top: 10px;
+      width: min(300px, 82vw);
+      background: rgba(250, 247, 242, 0.96);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+    }
     .badge-tuner-bar.open { display: block; }
-    .badge-tuner-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
-    .badge-tuner-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+    .badge-tuner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .badge-tuner-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+    }
     .badge-tuner-row span { width: 84px; flex-shrink: 0; }
     .badge-tuner-row input[type="range"] { flex: 1; accent-color: var(--primary); }
 
-    .card-title { font-family: var(--font-serif); font-size: clamp(13.5px, 3.5vw, 16.5px); font-weight: 700; line-height: 1.34; color: #5C3A2B; width: 88%; margin: 15px auto 10px; text-align: center; position: relative; z-index: 2; }
-    .card-body { font-size: clamp(12.5px, 3.4vw, 14.5px); line-height: 1.68; color: #855A44; width: 100%; margin: 0; padding-left: 8px; flex: 1; overflow-y: auto; position: relative; z-index: 2; }
-    .card-footer-meta { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; z-index: 2; }
-    .card-tag { font-family: var(--font-serif); font-size: 12px; font-weight: 700; color: #5C3A2B; }
-    .card-no { font-family: var(--font-serif); font-size: 11px; color: #855A44; }
+    .card-title {
+      font-family: var(--font-serif);
+      /* 標題獨立字級與左右收窄，避免長標題撞到花環／金邊 */
+      font-size: clamp(13.5px, 3.5vw, 16.5px);
+      font-weight: 700;
+      line-height: 1.34;
+      color: #5C3A2B;
+      width: 88%;
+      margin: 15px auto 10px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
 
-    .modal-outer-actions { display: flex; gap: 12px; width: min(380px, 92vw); margin-top: 14px; z-index: 2; }
-    .modal-outer-actions button { flex: 1; padding: 12px 14px; border-radius: 12px; font-family: var(--font-serif); font-size: 15px; font-weight: 700; cursor: pointer; }
-    .modal-outer-actions .btn-save { background: var(--primary); color: #FAF7F2; border: 1.5px solid var(--primary); }
-    .modal-outer-actions .btn-skip { background: #FAF7F2; color: var(--text-main); border: 1.5px solid rgba(235, 202, 168, 0.85); }
-    .modal-outer-actions .btn-close-modal { width: 100%; background: var(--primary); color: #FAF7F2; border: none; }
+    .card-body {
+      /* 內文獨立設定，保持原有閱讀大小 */
+      font-size: clamp(12.5px, 3.4vw, 14.5px);
+      line-height: 1.68;
+      color: #855A44;
+      width: 100%;
+      margin: 0;
+      padding-left: 8px; /* 想再右啲就加大，例如 12px */
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      z-index: 2;
+    }
 
-    .card-notice { font-size: 12px; color: var(--primary); background: var(--surface-alt); border-radius: 8px; padding: 6px 10px; margin-top: 8px; text-align: center; font-weight: 600; display: none; position: relative; z-index: 1; }
-    .card-notice.show { display: block; }
+    /* 分類（上）＋ NO.（下）：純文字置中於卡面下方中間 */
+    .card-footer-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
 
-    .post-action-bar { display: none; margin-top: 14px; background: var(--bg); border-radius: 14px; padding: 14px 16px; width: min(380px, 92vw); text-align: center; border: 1px solid var(--border-soft); }
-    .post-action-bar.show { display: block; }
-    .post-action-msg { font-family: var(--font-serif); font-size: 14px; color: var(--text-main); margin: 0 0 12px; }
-    .post-action-btns { display: flex; gap: 10px; }
-    .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
+    .card-tag {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: #5C3A2B;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .card-no {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 600;
+      color: #855A44;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    /* 卡外下方操作列：收藏／無興趣、檢視關閉按鈕 */
+    .modal-outer-actions {
+      display: flex;
+      gap: 12px;
+      width: min(380px, 92vw);
+      margin-top: 14px;
+      z-index: 2;
+    }
+
+    .modal-outer-actions button {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .modal-outer-actions .btn-save {
+      background: var(--primary);
+      color: #FAF7F2;
+      border: 1.5px solid var(--primary);
+    }
+
+    .modal-outer-actions .btn-skip {
+      background: #FAF7F2;
+      color: var(--text-main);
+      border: 1.5px solid rgba(235, 202, 168, 0.85);
+    }
+
+    .modal-outer-actions .btn-close-modal {
+      width: 100%;
+      background: var(--primary);
+      color: #FAF7F2;
+      border: none;
+    }
+
+    .card-notice {
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-notice.show {
+      display: block;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-actions button {
+      flex: 1;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-save {
+      background: var(--primary);
+      color: #FAF7F2;
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-save:active {
+      background: var(--primary-hover);
+      transform: scale(0.98);
+    }
+
+    .btn-skip {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid rgba(120, 113, 106, 0.45);
+    }
+
+    .btn-skip:active {
+      background: rgba(120, 113, 106, 0.1);
+      transform: scale(0.98);
+    }
+
+    .btn-close-modal {
+      width: 100%;
+      background: var(--primary);
+      color: #FAF7F2;
+      border: none;
+    }
+
+    .post-action-bar {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 14px 16px;
+      width: min(380px, 92vw);
+      text-align: center;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid var(--border-soft);
+    }
+
+    .post-action-bar.show {
+      display: block;
+    }
+
+    .post-action-msg {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--text-main);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+
+    .post-action-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .post-action-btns button {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
 
     /* ===== 我的圖鑑／藏書閣：100% 對齊 #viewCounter 舞台縮放與背景設定 ===== */
     #viewCollection {
