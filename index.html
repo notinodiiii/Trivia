@@ -192,6 +192,16 @@
         --col-trash-left: 97%;
         --col-trash-bottom: -29%;
         --col-trash-width: 47%;
+
+        --col-shelf-plaque-left: 50%;
+        --col-shelf-plaque-width: 27%;
+        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
+        --plaque-1-top: 28%;
+        --plaque-2-top: 42%;
+        --plaque-3-top: 56%;
+        --plaque-4-top: 70%;
+        --plaque-5-top: 84.5%;
       }
     }
 
@@ -205,10 +215,20 @@
         --col-trash-left: 97%;
         --col-trash-bottom: -32%;
         --col-trash-width: 47%;
+
+        --col-shelf-plaque-left: 50%;
+        --col-shelf-plaque-width: 27%;
+        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
+        --plaque-1-top: 28%;
+        --plaque-2-top: 42%;
+        --plaque-3-top: 56%;
+        --plaque-4-top: 70%;
+        --plaque-5-top: 84.5%;
       }
     }
 
-    /* 方正平板直向（如 iPad Mini 768x1024） */
+    /* 方正平板直向（如 iPad Mini 768x1024 / iPad Pro 13 1032x1376） */
     @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 85/100) {
       #viewCollection {
         --col-shelf-left: 24%;
@@ -218,6 +238,16 @@
         --col-trash-left: 91%;
         --col-trash-bottom: -19%;
         --col-trash-width: 41%;
+
+        --col-shelf-plaque-left: 50%;
+        --col-shelf-plaque-width: 28%;
+        --col-shelf-plaque-height: 2.4%;
+        --col-shelf-plaque-font: clamp(8px, 2.2cqw, 10.5px);
+        --plaque-1-top: 28%;
+        --plaque-2-top: 42%;
+        --plaque-3-top: 56%;
+        --plaque-4-top: 70%;
+        --plaque-5-top: 84.5%;
       }
     }
 
@@ -231,6 +261,16 @@
         --col-trash-left: 77%;
         --col-trash-bottom: -1%;
         --col-trash-width: 34%;
+
+        --col-shelf-plaque-left: 50%;
+        --col-shelf-plaque-width: 27%;
+        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
+        --plaque-1-top: 28%;
+        --plaque-2-top: 42%;
+        --plaque-3-top: 56%;
+        --plaque-4-top: 70%;
+        --plaque-5-top: 84.5%;
       }
     }
 
@@ -1261,15 +1301,15 @@
 
     .shelf-brass-plaque {
       left: var(--col-shelf-plaque-left, 50%);
-      width: var(--col-shelf-plaque-width, 34%);
-      height: var(--col-shelf-plaque-height, 4.2%);
+      width: var(--col-shelf-plaque-width, 27%);
+      height: var(--col-shelf-plaque-height, 2.2%);
       background-image: url('./small_nameplate.png');
-      min-width: 108px;
-      max-width: 168px;
-      min-height: 22px;
-      max-height: 36px;
+      min-width: 0;
+      max-width: none;
+      min-height: 0;
+      max-height: none;
       z-index: 5;
-      font-size: var(--col-shelf-plaque-font, clamp(8px, 2.2cqw, 10.5px));
+      font-size: var(--col-shelf-plaque-font, clamp(7.5px, 2.2cqw, 10px));
       padding: 0 10px;
     }
 
