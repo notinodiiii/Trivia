@@ -205,8 +205,31 @@
       }
     }
 
-    /* 檔位 1A：偏修長機型（如 Pixel 9 約 0.450、iPhone 16 Pro Max 約 0.460） */
-    @media (min-aspect-ratio: 44.01/100) and (max-aspect-ratio: 48/100) {
+    /* 檔位 1A-1：極窄修長（如 Pixel 9 約 0.450） */
+    @media (min-aspect-ratio: 44.01/100) and (max-aspect-ratio: 45.6/100) {
+      #viewCollection {
+        --col-shelf-left: 24%;
+        --col-shelf-width: 52%;
+        --col-shelf-1-top: 23.5%;
+        --col-anchor-bottom: 13.5%;
+        --col-trash-left: 97%;
+        --col-trash-bottom: -32%;
+        --col-trash-width: 47%;
+
+        --col-shelf-plaque-left: 50%;
+        --col-shelf-plaque-width: 27%;
+        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
+        --plaque-1-top: 28.55%;
+        --plaque-2-top: 42.55%;
+        --plaque-3-top: 56.55%;
+        --plaque-4-top: 70.55%;
+        --plaque-5-top: 85.1%;
+      }
+    }
+
+    /* 檔位 1A-2：iPhone 14（約 0.462）與相近比例 */
+    @media (min-aspect-ratio: 45.61/100) and (max-aspect-ratio: 48/100) {
       #viewCollection {
         --col-shelf-left: 24%;
         --col-shelf-width: 52%;
