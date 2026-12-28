@@ -182,26 +182,29 @@
       --col-trash-width: var(--trash-anchor-width);
     }
 
-    /* 超修長手機／摺機外芒（如 iPhone 14 390x844、Galaxy Z Fold 6 412x968） */
+    /* 超修長手機／摺機外芒（如 Galaxy Z Fold 6 412x968） */
     @media (max-aspect-ratio: 44/100) {
       #viewCollection {
         --col-shelf-left: 24%;
         --col-shelf-width: 52%;
         --col-shelf-1-top: 23.5%;
         --col-anchor-bottom: 13.5%;
-        --col-trash-left: 97%;
-        --col-trash-bottom: -29%;
-        --col-trash-width: 47%;
+        --col-trash-left: 96%;
+        --col-trash-bottom: -36%;
+        --col-trash-width: 48%;
+
+        --col-top-plaque-top: 6.5%;
+        --col-top-plaque-left: 50%;
 
         --col-shelf-plaque-left: 50%;
         --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 3%;
+        --col-shelf-plaque-height: 3.2%;
         --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 26.55%;
-        --plaque-2-top: 41.8%;
-        --plaque-3-top: 57.3%;
-        --plaque-4-top: 72.65%;
-        --plaque-5-top: 88.5%;
+        --plaque-1-top: 26.05%;
+        --plaque-2-top: 41.3%;
+        --plaque-3-top: 56.8%;
+        --plaque-4-top: 72.15%;
+        --plaque-5-top: 88%;
       }
     }
 
@@ -216,15 +219,18 @@
         --col-trash-bottom: -32%;
         --col-trash-width: 47%;
 
+        --col-top-plaque-top: 10%;
+        --col-top-plaque-left: 50%;
+
         --col-shelf-plaque-left: 50%;
         --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-height: 3.2%;
         --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 28.55%;
-        --plaque-2-top: 42.55%;
-        --plaque-3-top: 56.55%;
-        --plaque-4-top: 70.55%;
-        --plaque-5-top: 85.1%;
+        --plaque-1-top: 27.2%;
+        --plaque-2-top: 41.7%;
+        --plaque-3-top: 56.5%;
+        --plaque-4-top: 71.05%;
+        --plaque-5-top: 86.1%;
       }
     }
 
@@ -239,15 +245,18 @@
         --col-trash-bottom: -32%;
         --col-trash-width: 47%;
 
+        --col-top-plaque-top: 10%;
+        --col-top-plaque-left: 50%;
+
         --col-shelf-plaque-left: 50%;
         --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-height: 3.2%;
         --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 28.55%;
-        --plaque-2-top: 42.55%;
-        --plaque-3-top: 56.55%;
-        --plaque-4-top: 70.55%;
-        --plaque-5-top: 85.1%;
+        --plaque-1-top: 28.05%;
+        --plaque-2-top: 42.05%;
+        --plaque-3-top: 56.05%;
+        --plaque-4-top: 70.05%;
+        --plaque-5-top: 84.6%;
       }
     }
 
@@ -261,6 +270,9 @@
         --col-trash-left: 97%;
         --col-trash-bottom: -32%;
         --col-trash-width: 47%;
+
+        --col-top-plaque-top: 10%;
+        --col-top-plaque-left: 50%;
 
         --col-shelf-plaque-left: 50%;
         --col-shelf-plaque-width: 27%;
@@ -285,6 +297,9 @@
         --col-trash-bottom: -32%;
         --col-trash-width: 47%;
 
+        --col-top-plaque-top: 10%;
+        --col-top-plaque-left: 50%;
+
         --col-shelf-plaque-left: 50%;
         --col-shelf-plaque-width: 27%;
         --col-shelf-plaque-height: 2.2%;
@@ -308,6 +323,9 @@
         --col-trash-bottom: -19%;
         --col-trash-width: 41%;
 
+        --col-top-plaque-top: 14.4%;
+        --col-top-plaque-left: 50%;
+
         --col-shelf-plaque-left: 50%;
         --col-shelf-plaque-width: 28%;
         --col-shelf-plaque-height: 2.4%;
@@ -330,6 +348,9 @@
         --col-trash-left: 77%;
         --col-trash-bottom: -1%;
         --col-trash-width: 34%;
+
+        --col-top-plaque-top: 14.2%;
+        --col-top-plaque-left: 50%;
 
         --col-shelf-plaque-left: 50%;
         --col-shelf-plaque-width: 27%;
@@ -360,33 +381,7 @@
       --col-top-plaque-font: clamp(10px, 3cqw, 13px);
     }
 
-    @media (max-aspect-ratio: 44/100) {
-      #viewCollection {
-        --col-top-plaque-top: 6.5%;
-        --col-top-plaque-left: 50%;
-      }
-    }
-
-    @media (min-aspect-ratio: 44.01/100) and (max-aspect-ratio: 64/100) {
-      #viewCollection {
-        --col-top-plaque-top: 10%;
-        --col-top-plaque-left: 50%;
-      }
-    }
-
-    @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 85/100) {
-      #viewCollection {
-        --col-top-plaque-top: 14.4%;
-        --col-top-plaque-left: 50%;
-      }
-    }
-
-    @media (min-aspect-ratio: 86/100) {
-      #viewCollection {
-        --col-top-plaque-top: 14.2%;
-        --col-top-plaque-left: 50%;
-      }
-    }
+    /* 各機型頂部主銘牌位置已收歸上方各比例檔位控制 */
 
     /* 內部舞台維持與 #viewCounter 一致的 scale 置中；外層背景交由比例規則決定 */
     #viewCollection.active .bookcase-stage {
