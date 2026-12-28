@@ -252,14 +252,14 @@
 
       --col-shelf-plaque-top: -16%;
       --col-shelf-plaque-left: 50%;
-      --col-shelf-plaque-width: 67%;
-      --col-shelf-plaque-height: 55%;
+      --col-shelf-plaque-width: 34%;
+      --col-shelf-plaque-height: 4.2%;
       --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
     }
 
     @media (max-aspect-ratio: 44/100) {
       #viewCollection {
-        --col-top-plaque-top: 10%;
+        --col-top-plaque-top: 6.5%;
         --col-top-plaque-left: 50%;
         --col-shelf-plaque-top: -16%;
         --col-shelf-plaque-left: 50%;
@@ -268,7 +268,7 @@
 
     @media (min-aspect-ratio: 44.01/100) and (max-aspect-ratio: 64/100) {
       #viewCollection {
-        --col-top-plaque-top: 2.2%;
+        --col-top-plaque-top: 10%;
         --col-top-plaque-left: 50%;
         --col-shelf-plaque-top: -16%;
         --col-shelf-plaque-left: 50%;
@@ -1260,20 +1260,25 @@
     }
 
     .shelf-brass-plaque {
-      left: var(--col-shelf-plaque-left);
-      width: var(--col-shelf-plaque-width);
-      height: var(--col-shelf-plaque-height);
+      left: var(--col-shelf-plaque-left, 50%);
+      width: var(--col-shelf-plaque-width, 34%);
+      height: var(--col-shelf-plaque-height, 4.2%);
+      min-width: 108px;
+      max-width: 168px;
+      min-height: 22px;
+      max-height: 36px;
       z-index: 5;
-      font-size: var(--col-shelf-plaque-font);
-      padding: 3px 12px;
+      font-size: var(--col-shelf-plaque-font, clamp(8px, 2.2cqw, 10.5px));
+      padding: 0 10px;
+      background-size: 100% 100%;
     }
 
     /* 5 塊銘牌各自獨立嘅上下位置（只郁牌，唔郁書脊） */
-    .shelf-brass-plaque[data-plaque="1"] { top: var(--plaque-1-top, 22%); }
-    .shelf-brass-plaque[data-plaque="2"] { top: var(--plaque-2-top, 33.3%); }
-    .shelf-brass-plaque[data-plaque="3"] { top: var(--plaque-3-top, 44.6%); }
-    .shelf-brass-plaque[data-plaque="4"] { top: var(--plaque-4-top, 55.9%); }
-    .shelf-brass-plaque[data-plaque="5"] { top: var(--plaque-5-top, 67.2%); }
+    .shelf-brass-plaque[data-plaque="1"] { top: var(--plaque-1-top, 24.8%); }
+    .shelf-brass-plaque[data-plaque="2"] { top: var(--plaque-2-top, 36.1%); }
+    .shelf-brass-plaque[data-plaque="3"] { top: var(--plaque-3-top, 47.4%); }
+    .shelf-brass-plaque[data-plaque="4"] { top: var(--plaque-4-top, 58.7%); }
+    .shelf-brass-plaque[data-plaque="5"] { top: var(--plaque-5-top, 70.0%); }
 
     .shelf-layer {
       position: absolute;
