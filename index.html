@@ -195,7 +195,7 @@
 
         --col-shelf-plaque-left: 50%;
         --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-height: 3%;
         --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
         --plaque-1-top: 26.55%;
         --plaque-2-top: 41.8%;
@@ -351,27 +351,19 @@
       }
     }
 
-    /* ===== 銘牌獨立比例分檔變數（預設） ===== */
+    /* ===== 頂部主銘牌獨立比例分檔（只管 #albumProgressText，唔覆蓋 5 塊分類銘牌） ===== */
     #viewCollection {
       --col-top-plaque-top: 2.2%;
       --col-top-plaque-left: 50%;
       --col-top-plaque-width: 47%;
       --col-top-plaque-height: 6%;
       --col-top-plaque-font: clamp(10px, 3cqw, 13px);
-
-      --col-shelf-plaque-top: -16%;
-      --col-shelf-plaque-left: 50%;
-      --col-shelf-plaque-width: 27%;
-      --col-shelf-plaque-height: 2.2%;
-      --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
     }
 
     @media (max-aspect-ratio: 44/100) {
       #viewCollection {
         --col-top-plaque-top: 6.5%;
         --col-top-plaque-left: 50%;
-        --col-shelf-plaque-top: -16%;
-        --col-shelf-plaque-left: 50%;
       }
     }
 
@@ -379,8 +371,6 @@
       #viewCollection {
         --col-top-plaque-top: 10%;
         --col-top-plaque-left: 50%;
-        --col-shelf-plaque-top: -16%;
-        --col-shelf-plaque-left: 50%;
       }
     }
 
@@ -388,8 +378,6 @@
       #viewCollection {
         --col-top-plaque-top: 14.4%;
         --col-top-plaque-left: 50%;
-        --col-shelf-plaque-top: -17%;
-        --col-shelf-plaque-left: 50%;
       }
     }
 
@@ -397,8 +385,6 @@
       #viewCollection {
         --col-top-plaque-top: 14.2%;
         --col-top-plaque-left: 50%;
-        --col-shelf-plaque-top: -16%;
-        --col-shelf-plaque-left: 50%;
       }
     }
 
