@@ -205,8 +205,54 @@
       }
     }
 
-    /* 中間修長比例（如 412x922 約 0.447 至 0.64） */
-    @media (min-aspect-ratio: 44.01/100) and (max-aspect-ratio: 64/100) {
+    /* 檔位 1A：偏修長機型（如 Pixel 9 約 0.450、iPhone 16 Pro Max 約 0.460） */
+    @media (min-aspect-ratio: 44.01/100) and (max-aspect-ratio: 48/100) {
+      #viewCollection {
+        --col-shelf-left: 24%;
+        --col-shelf-width: 52%;
+        --col-shelf-1-top: 23.5%;
+        --col-anchor-bottom: 13.5%;
+        --col-trash-left: 97%;
+        --col-trash-bottom: -32%;
+        --col-trash-width: 47%;
+
+        --col-shelf-plaque-left: 50%;
+        --col-shelf-plaque-width: 27%;
+        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
+        --plaque-1-top: 28.55%;
+        --plaque-2-top: 42.55%;
+        --plaque-3-top: 56.55%;
+        --plaque-4-top: 70.55%;
+        --plaque-5-top: 85.1%;
+      }
+    }
+
+    /* 檔位 1B：標準手機比例（如 iPhone 14/15/16 約 0.46–0.49） */
+    @media (min-aspect-ratio: 48.01/100) and (max-aspect-ratio: 53/100) {
+      #viewCollection {
+        --col-shelf-left: 24%;
+        --col-shelf-width: 52%;
+        --col-shelf-1-top: 23.5%;
+        --col-anchor-bottom: 13.5%;
+        --col-trash-left: 97%;
+        --col-trash-bottom: -32%;
+        --col-trash-width: 47%;
+
+        --col-shelf-plaque-left: 50%;
+        --col-shelf-plaque-width: 27%;
+        --col-shelf-plaque-height: 2.2%;
+        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
+        --plaque-1-top: 28.55%;
+        --plaque-2-top: 42.55%;
+        --plaque-3-top: 56.55%;
+        --plaque-4-top: 70.55%;
+        --plaque-5-top: 85.1%;
+      }
+    }
+
+    /* 檔位 1C：較方正舊機／細芒比例（如 iPhone SE 375x667 約 0.562） */
+    @media (min-aspect-ratio: 53.01/100) and (max-aspect-ratio: 64/100) {
       #viewCollection {
         --col-shelf-left: 24%;
         --col-shelf-width: 52%;
