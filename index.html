@@ -242,7 +242,7 @@
         --col-shelf-1-top: 23.5%;
         --col-anchor-bottom: 13.5%;
         --col-trash-left: 97%;
-        --col-trash-bottom: -32%;
+        --col-trash-bottom: -29%;
         --col-trash-width: 47%;
 
         --col-top-plaque-top: 10%;
@@ -1420,49 +1420,98 @@
       transform-origin: bottom left;
     }
 
+    /* 書脊底圖：淺色皮革底，完整貼合容器不截邊 */
     .spine-base-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: fill;
+      z-index: 0;
       pointer-events: none;
     }
 
+    /* 大類低飽和轉色層：只染底層皮革，唔會影響上面嘅燙金線條 */
     .spine-tint-layer {
       position: absolute;
       inset: 0;
-      opacity: 0.24;
+      z-index: 1;
+      opacity: 0.22;
       pointer-events: none;
       mix-blend-mode: multiply;
     }
 
+    /* 書脊金邊線條：透明底 PNG，直接 normal 疊合保住燙金亮度 */
     .spine-gold-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      mix-blend-mode: screen;
-      opacity: 0.85;
+      object-fit: fill;
+      z-index: 2;
+      mix-blend-mode: normal;
+      opacity: 0.96;
       pointer-events: none;
     }
 
+    /* 直排書脊標題（細分類 + VOL I / II）：鎖喺中間留白區，避開上下燙金與圓圈位 */
     .spine-title-text {
-      position: relative;
-      z-index: 2;
+      position: absolute;
+      top: 19%;
+      bottom: 29%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       writing-mode: vertical-rl;
       text-orientation: mixed;
       font-family: var(--font-serif);
-      font-size: clamp(6.5px, 1.9cqw, 8.5px);
+      font-size: clamp(5.5px, 1.55cqw, 7.2px);
       font-weight: 700;
       line-height: 1;
+      letter-spacing: 0.04em;
       color: #2E1D12;
-      max-height: 74%;
+      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
+      text-overflow: clip;
       pointer-events: none;
-      text-shadow: 0 0 1px rgba(250, 247, 242, 0.55);
+      text-shadow: 0 0 1px rgba(250, 247, 242, 0.5);
+    }
+
+    /* 下方圓圈位：壓印對應大類樹懶圖（用 absolute 鎖死比例，唔跟文字拉長變形） */
+    .spine-sloth-emblem {
+      position: absolute;
+      left: 50%;
+      bottom: 11.5%;
+      width: 68%;
+      aspect-ratio: 1 / 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      z-index: 3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .spine-sloth-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      opacity: 0.82;
+      filter: sepia(0.45) contrast(1.08) brightness(0.88);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    /* 未解鎖／空書位（如有套用 .is-locked 時自動壓暗轉灰） */
+    .book-spine.is-locked .spine-sloth-emblem img {
+      filter: grayscale(1) brightness(0.7);
+      opacity: 0.45;
     }
 
     /* 中央書櫃本體錨點：跟隨 #viewCollection 比例分檔 */
@@ -2381,10 +2430,17 @@
         layer.innerHTML = '';
 
         const tierCards = savedCardsData.filter(({ card }) => resolveCategoryKey(card) === cfg.key);
+        const subCountMap = {};
         const maxVisibleSpines = 14;
         const visibleCards = tierCards.slice(-maxVisibleSpines);
+        const catIcon = (CATEGORY_ICON_MAP[cfg.key] || CATEGORY_ICON_MAP.history).src;
 
         visibleCards.forEach(({ card }, idx) => {
+          const subName = card.subCategory || CATEGORY_ICON_MAP[cfg.key].label;
+          subCountMap[subName] = (subCountMap[subName] || 0) + 1;
+          const volLabel = subCountMap[subName] >= 6 ? 'VOL II' : 'VOL I';
+          const spineLabel = `${subName} ${volLabel}`;
+
           const spine = document.createElement('button');
           spine.type = 'button';
           spine.className = 'book-spine';
@@ -2392,14 +2448,17 @@
             if (idx === visibleCards.length - 1) spine.classList.add('lean-last');
             else if (idx === visibleCards.length - 2 && visibleCards.length >= 2) spine.classList.add('lean-prev');
           }
-          spine.title = `${card.cardNo} · ${card.title}`;
+          spine.title = `${subName} ${volLabel} · ${card.cardNo} ${card.title}`;
           spine.innerHTML = `
             <img class="spine-base-layer" src="spine-base.png" alt="" draggable="false" />
             <span class="spine-tint-layer" style="background:${cfg.tint};"></span>
-            <img class="spine-gold-layer" src="spine-gold.jpg" alt="" draggable="false" />
-            <span class="spine-title-text">${card.title}</span>
+            <img class="spine-gold-layer" src="spine-gold.png" alt="" draggable="false" />
+            <span class="spine-title-text">${spineLabel}</span>
+            <span class="spine-sloth-emblem" aria-hidden="true">
+              <img src="${catIcon}" alt="" draggable="false" />
+            </span>
           `;
-          spine.addEventListener('click', () => openInspectCard(card, `${CATEGORY_ICON_MAP[cfg.key].label} · 藏書閣書脊`));
+          spine.addEventListener('click', () => openInspectCard(card, `${CATEGORY_ICON_MAP[cfg.key].label} · ${volLabel}`));
           layer.appendChild(spine);
         });
       });
