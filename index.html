@@ -190,7 +190,7 @@
         --col-shelf-1-top: 23.5%;
         --col-anchor-bottom: 13.5%;
         --col-trash-left: 97%;
-        --col-trash-bottom: -32%;
+        --col-trash-bottom: -29%;
         --col-trash-width: 47%;
       }
     }
@@ -246,20 +246,20 @@
     #viewCollection {
       --col-top-plaque-top: 2.2%;
       --col-top-plaque-left: 50%;
-      --col-top-plaque-width: auto;
-      --col-top-plaque-height: auto;
+      --col-top-plaque-width: 47%;
+      --col-top-plaque-height: 6%;
       --col-top-plaque-font: clamp(10px, 3cqw, 13px);
 
       --col-shelf-plaque-top: -16%;
       --col-shelf-plaque-left: 50%;
-      --col-shelf-plaque-width: auto;
-      --col-shelf-plaque-height: auto;
+      --col-shelf-plaque-width: 67%;
+      --col-shelf-plaque-height: 55%;
       --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
     }
 
     @media (max-aspect-ratio: 44/100) {
       #viewCollection {
-        --col-top-plaque-top: 2.2%;
+        --col-top-plaque-top: 10%;
         --col-top-plaque-left: 50%;
         --col-shelf-plaque-top: -16%;
         --col-shelf-plaque-left: 50%;
@@ -1260,7 +1260,6 @@
     }
 
     .shelf-brass-plaque {
-      top: var(--col-shelf-plaque-top);
       left: var(--col-shelf-plaque-left);
       width: var(--col-shelf-plaque-width);
       height: var(--col-shelf-plaque-height);
@@ -1268,6 +1267,13 @@
       font-size: var(--col-shelf-plaque-font);
       padding: 3px 12px;
     }
+
+    /* 5 塊銘牌各自獨立嘅上下位置（只郁牌，唔郁書脊） */
+    .shelf-brass-plaque[data-plaque="1"] { top: var(--plaque-1-top, 22%); }
+    .shelf-brass-plaque[data-plaque="2"] { top: var(--plaque-2-top, 33.3%); }
+    .shelf-brass-plaque[data-plaque="3"] { top: var(--plaque-3-top, 44.6%); }
+    .shelf-brass-plaque[data-plaque="4"] { top: var(--plaque-4-top, 55.9%); }
+    .shelf-brass-plaque[data-plaque="5"] { top: var(--plaque-5-top, 67.2%); }
 
     .shelf-layer {
       position: absolute;
@@ -1598,21 +1604,17 @@
       <div class="bookcase-stage" id="bookcaseStage">
         <div class="bookcase-top-plaque" id="albumProgressText">已收錄 0 / 200</div>
 
-        <div class="shelf-layer" data-shelf="1">
-          <div class="shelf-brass-plaque">歷史與社會</div>
-        </div>
-        <div class="shelf-layer" data-shelf="2">
-          <div class="shelf-brass-plaque">自然與身體</div>
-        </div>
-        <div class="shelf-layer" data-shelf="3">
-          <div class="shelf-brass-plaque">空間與物質</div>
-        </div>
-        <div class="shelf-layer" data-shelf="4">
-          <div class="shelf-brass-plaque">文化、語言與飲食</div>
-        </div>
-        <div class="shelf-layer" data-shelf="5">
-          <div class="shelf-brass-plaque">現代運作與心智</div>
-        </div>
+        <div class="shelf-brass-plaque" data-plaque="1">歷史與社會</div>
+        <div class="shelf-brass-plaque" data-plaque="2">自然與身體</div>
+        <div class="shelf-brass-plaque" data-plaque="3">空間與物質</div>
+        <div class="shelf-brass-plaque" data-plaque="4">文化、語言與飲食</div>
+        <div class="shelf-brass-plaque" data-plaque="5">現代運作與心智</div>
+
+        <div class="shelf-layer" data-shelf="1"></div>
+        <div class="shelf-layer" data-shelf="2"></div>
+        <div class="shelf-layer" data-shelf="3"></div>
+        <div class="shelf-layer" data-shelf="4"></div>
+        <div class="shelf-layer" data-shelf="5"></div>
 
         <div class="bookcase-anchor" aria-hidden="false">
           <button class="trash-bin-btn" id="trashBinBtn" type="button" aria-label="無興趣廢紙簍">
@@ -2283,9 +2285,7 @@
       SHELF_CONFIG.forEach(cfg => {
         const layer = viewCollection.querySelector(`.shelf-layer[data-shelf="${cfg.shelf}"]`);
         if (!layer) return;
-        const plaque = layer.querySelector('.shelf-brass-plaque');
         layer.innerHTML = '';
-        if (plaque) layer.appendChild(plaque);
 
         const tierCards = savedCardsData.filter(({ card }) => resolveCategoryKey(card) === cfg.key);
         const maxVisibleSpines = 14;
