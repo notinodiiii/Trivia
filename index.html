@@ -155,13 +155,13 @@
     /* 檔位 3：超闊／摺疊展開態／橫向平板 */
     @media (min-aspect-ratio: 86/100) {
       :root {
-        --sign-top: -0.5%;
-        --sign-left: 8.5%;
-        --sign-w: 37.5%;
-        --boss-top: 4.5%;
-        --boss-left: 56%;
-        --boss-w: 42%;
-        --bubble-top: 1%;
+        --sign-top: 2%;
+        --sign-left: 3.5%;
+        --sign-w: 40.5%;
+        --boss-top: 9.5%;
+        --boss-left: 55.55%;
+        --boss-w: 39.5%;
+        --bubble-top: 6%;
         --bubble-left: 74.5%;
         --deck-top: 49%;
         --deck-left: 50%;
@@ -2158,18 +2158,19 @@
         const tilt = el.style.getPropertyValue('--tilt') || '0deg';
         const fromRot = `${((idx % 2 === 0 ? -1 : 1) * 8).toFixed(1)}deg`;
         el.style.transition = 'none';
-        el.style.opacity = '0.35';
+        el.style.opacity = '0';
         const anim = el.animate([
           { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${fromRot}) scale(0.45)` },
           { transform: `translate3d(0px, 0px, 0) rotate(${tilt}) scale(1)` }
         ], { duration: DEAL_DURATION_MS, delay: idx * DEAL_STAGGER_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' });
         const fadeTimer = setTimeout(() => {
-          el.style.transition = 'opacity 180ms ease-out';
+          el.style.transition = 'opacity 160ms ease-out';
           el.style.opacity = '1';
         }, Math.max(0, idx * DEAL_STAGGER_MS));
         animTimers.push(fadeTimer);
         activeAnimations.push(anim);
         return anim.finished.catch(() => {}).then(() => {
+          clearTimeout(fadeTimer);
           anim.cancel();
           el.style.transition = '';
           el.style.opacity = '1';
@@ -2708,21 +2709,45 @@
   const sBottom = axes[3][1];
 
   function applyPos() {
-    const el = document.querySelector(tInput.value);
+    const sel = tInput.value.trim();
+    const el = document.querySelector(sel);
+    const topVal = sTop.value + '%';
+    const leftVal = sLeft.value + '%';
+    const widthVal = sWidth.value + '%';
+    const bottomVal = sBottom.value + '%';
+
+    // 如果係藏書閣牌匾／書脊，順便更新對應 CSS 變數，避免被 @media 蓋走
+    const viewCol = document.getElementById('viewCollection');
+    const plaqueMatch = sel.match(/\.shelf-brass-plaque\[data-plaque="(\d+)"\]/);
+    const shelfMatch = sel.match(/\.shelf-layer\[data-shelf="(\d+)"\]/);
+    if (viewCol && plaqueMatch) {
+      viewCol.style.setProperty(`--plaque-${plaqueMatch[1]}-top`, topVal);
+      viewCol.style.setProperty('--col-shelf-plaque-left', leftVal);
+      viewCol.style.setProperty('--col-shelf-plaque-width', widthVal);
+    }
+    if (viewCol && shelfMatch) {
+      viewCol.style.setProperty(`--col-shelf-${shelfMatch[1]}-top`, topVal);
+      viewCol.style.setProperty('--col-shelf-left', leftVal);
+      viewCol.style.setProperty('--col-shelf-width', widthVal);
+    }
+
     if (!el) return;
     el.style.position = 'absolute';
-    if (tInput.value.trim() === '.stage-area') {
+    if (sel === '.stage-area') {
       el.style.top = 'auto';
-      el.style.bottom = sBottom.value + '%';
-      el.style.left = sLeft.value + '%';
-      el.style.right = sLeft.value + '%';
+      el.style.bottom = bottomVal;
+      el.style.left = leftVal;
+      el.style.right = leftVal;
       el.style.width = 'auto';
     } else {
       el.style.bottom = 'auto';
       el.style.right = 'auto';
-      el.style.top = sTop.value + '%';
-      el.style.left = sLeft.value + '%';
-      el.style.width = sWidth.value + '%';
+      el.style.top = topVal;
+      el.style.left = leftVal;
+      el.style.width = widthVal;
+      if (el.classList.contains('shelf-brass-plaque') || el.classList.contains('bookcase-top-plaque')) {
+        el.style.transform = 'translateX(-50%)';
+      }
     }
   }
 
