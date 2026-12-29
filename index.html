@@ -101,7 +101,7 @@
         --sign-top: 1.5%;
         --sign-left: 8.5%;
         --sign-w: 37.5%;
-        --boss-top: 6.5%;
+        --boss-top: 7.5%;
         --boss-left: 56%;
         --boss-w: 42%;
         --bubble-top: 3%;
@@ -2590,6 +2590,7 @@
 <button id="universal-debug-toggle">🛠 Debug</button>
 <div id="universal-debug-panel">
   <div style="font-weight:bold; font-size:13px; margin-bottom:8px;">視覺微調面板</div>
+  <div id="dbg-device-info" style="background:#F3E6E3;border:1px solid rgba(158,71,59,0.22);border-radius:6px;padding:7px 8px;margin-bottom:10px;line-height:1.5;font-size:11px;font-variant-numeric:tabular-nums;">載入裝置資訊中…</div>
   <div id="dbg-colors"></div>
   <div class="dbg-section">定位微調（可改目標 ID）</div>
   <div class="dbg-row">
@@ -2597,20 +2598,32 @@
     <input id="dbg-target" type="text" value="#sloth-boss" style="width:100%; padding:3px 6px; box-sizing:border-box;" />
   </div>
   <div class="dbg-row">
-    <label><span>Top</span><span id="val-top">50%</span></label>
-    <input id="dbg-top" type="range" min="-100" max="100" step="0.5" value="50" />
+    <label><span>Top (%)</span></label>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <input id="dbg-top" type="range" min="-100" max="100" step="0.5" value="50" />
+      <input id="dbg-top-num" type="number" step="0.5" value="50" style="width:62px;padding:2px 4px;font-size:11px;text-align:right;" />
+    </div>
   </div>
   <div class="dbg-row">
-    <label><span>Left</span><span id="val-left">50%</span></label>
-    <input id="dbg-left" type="range" min="-100" max="100" step="0.5" value="50" />
+    <label><span>Left (%)</span></label>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <input id="dbg-left" type="range" min="-100" max="100" step="0.5" value="50" />
+      <input id="dbg-left-num" type="number" step="0.5" value="50" style="width:62px;padding:2px 4px;font-size:11px;text-align:right;" />
+    </div>
   </div>
   <div class="dbg-row">
-    <label><span>Width</span><span id="val-width">40%</span></label>
-    <input id="dbg-width" type="range" min="-100" max="120" step="0.5" value="40" />
+    <label><span>Width (%)</span></label>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <input id="dbg-width" type="range" min="-100" max="120" step="0.5" value="40" />
+      <input id="dbg-width-num" type="number" step="0.5" value="40" style="width:62px;padding:2px 4px;font-size:11px;text-align:right;" />
+    </div>
   </div>
   <div class="dbg-row">
-    <label><span>Bottom</span><span id="val-bottom">6.5%</span></label>
-    <input id="dbg-bottom" type="range" min="-20" max="60" step="0.5" value="6.5" />
+    <label><span>Bottom (%)</span></label>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <input id="dbg-bottom" type="range" min="-20" max="60" step="0.5" value="6.5" />
+      <input id="dbg-bottom-num" type="number" step="0.5" value="6.5" style="width:62px;padding:2px 4px;font-size:11px;text-align:right;" />
+    </div>
   </div>
   <button id="dbg-copy">一鍵複製 CSS 數值</button>
   <button id="dbg-clear-storage" type="button">🧹 清空 localStorage</button>
@@ -2647,19 +2660,55 @@
     };
   });
 
-  // 定位滑桿
+  // 實時顯示 innerWidth / innerHeight / 比例 / safe-area-inset-*
+  const devInfoEl = document.getElementById('dbg-device-info');
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);';
+  document.body.appendChild(probe);
+
+  function matchAspectTier(ratio) {
+    if (ratio <= 0.44) return '≤44/100 (超修長)';
+    if (ratio <= 0.456) return '1A-1 (44.01–45.6)';
+    if (ratio <= 0.48) return '1A-2 (45.61–48)';
+    if (ratio <= 0.53) return '1B (48.01–53)';
+    if (ratio <= 0.64) return '1C (53.01–64)';
+    if (ratio <= 0.85) return '平板直向 (65–85)';
+    return '≥86/100 (超闊/橫向)';
+  }
+
+  function updateDeviceInfo() {
+    if (!devInfoEl) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const ratio = h ? (w / h) : 0;
+    const cs = getComputedStyle(probe);
+    const mode = window.matchMedia('(display-mode: standalone)').matches ? 'standalone' : 'browser';
+    devInfoEl.innerHTML = [
+      `W×H: <b>${w} × ${h}</b> (${mode})`,
+      `比例: <b>${ratio.toFixed(3)}</b> · ${matchAspectTier(ratio)}`,
+      `Safe: T <b>${cs.paddingTop}</b> / B <b>${cs.paddingBottom}</b> / L <b>${cs.paddingLeft}</b> / R <b>${cs.paddingRight}</b>`
+    ].join('<br>');
+  }
+  updateDeviceInfo();
+  window.addEventListener('resize', updateDeviceInfo);
+  window.addEventListener('orientationchange', () => setTimeout(updateDeviceInfo, 120));
+  toggleBtn.addEventListener('click', updateDeviceInfo);
+
+  // 定位滑桿 + % 數字框雙向同步
   const tInput = document.getElementById('dbg-target');
-  const sTop = document.getElementById('dbg-top');
-  const sLeft = document.getElementById('dbg-left');
-  const sWidth = document.getElementById('dbg-width');
-  const sBottom = document.getElementById('dbg-bottom');
+  const axes = [
+    ['top', document.getElementById('dbg-top'), document.getElementById('dbg-top-num')],
+    ['left', document.getElementById('dbg-left'), document.getElementById('dbg-left-num')],
+    ['width', document.getElementById('dbg-width'), document.getElementById('dbg-width-num')],
+    ['bottom', document.getElementById('dbg-bottom'), document.getElementById('dbg-bottom-num')]
+  ];
+  const sTop = axes[0][1];
+  const sLeft = axes[1][1];
+  const sWidth = axes[2][1];
+  const sBottom = axes[3][1];
 
   function applyPos() {
     const el = document.querySelector(tInput.value);
-    document.getElementById('val-top').textContent = sTop.value + '%';
-    document.getElementById('val-left').textContent = sLeft.value + '%';
-    document.getElementById('val-width').textContent = sWidth.value + '%';
-    document.getElementById('val-bottom').textContent = sBottom.value + '%';
     if (!el) return;
     el.style.position = 'absolute';
     if (tInput.value.trim() === '.stage-area') {
@@ -2676,7 +2725,20 @@
       el.style.width = sWidth.value + '%';
     }
   }
-  [sTop, sLeft, sWidth, sBottom].forEach(s => s.oninput = applyPos);
+
+  axes.forEach(([, range, num]) => {
+    range.oninput = () => {
+      num.value = range.value;
+      applyPos();
+    };
+    const syncFromNum = () => {
+      if (num.value === '' || Number.isNaN(Number(num.value))) return;
+      range.value = num.value;
+      applyPos();
+    };
+    num.oninput = syncFromNum;
+    num.onchange = syncFromNum;
+  });
 
   // 一鍵複製結果
   document.getElementById('dbg-copy').onclick = () => {
