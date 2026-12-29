@@ -1267,7 +1267,10 @@
       align-items: center;
       justify-content: center;
       background-color: var(--bg);
-      background-image: none;
+      background-image: url('bookcase-bg-extended.jpg');
+      background-size: cover;
+      background-position: 50% 50%;
+      background-repeat: no-repeat;
     }
 
     #viewCollection.active {
@@ -1278,24 +1281,25 @@
       display: none !important;
     }
 
-    .bookcase-stage.shelf-stage {
+    @media (min-aspect-ratio: 3/4) {
+      .app-shell.collection-mode #viewCollection.active {
+        background-size: auto 100%;
+        background-position: center center;
+      }
+    }
+
+    .bookcase-stage {
       position: relative;
       flex: 0 0 auto;
       width: var(--stage-base-w);
-      aspect-ratio: 9 / 16;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
+      height: var(--stage-base-h);
       container-type: inline-size;
       transform: scale(var(--stage-scale));
       transform-origin: center center;
       margin: 0;
       overflow: visible; /* 避免廢紙簍與右上數字徽章被裁切 */
-      background-color: var(--bg);
-      background-image: url('bookcase-bg-extended.jpg');
-      background-size: 100% 100%;
-      background-position: center center;
-      background-repeat: no-repeat;
+      background-color: transparent;
+      background-image: none;
       box-shadow: none;
     }
 
