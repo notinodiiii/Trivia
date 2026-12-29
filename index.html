@@ -74,14 +74,14 @@
       --icon-scale-default: 1;
 
       /* ===== 固定 iPhone 14 藏書閣 5 層書架內籠與廢紙簍座標 ===== */
-      --shelf-left: 24%;
+      --shelf-left: 15.2%;
       --shelf-width: 52%;
-      --shelf-height: 9.2%;
-      --shelf-1-top: 23.5%;
-      --shelf-2-top: 34.8%;
-      --shelf-3-top: 46.1%;
-      --shelf-4-top: 57.4%;
-      --shelf-5-top: 68.7%;
+      --shelf-height: 12.2%;
+      --shelf-1-top: 20%;
+      --shelf-2-top: 32.3%;
+      --shelf-3-top: 44.8%;
+      --shelf-4-top: 57%;
+      --shelf-5-top: 69.9%;
 
       --anchor-bottom: 13.5%;
       --trash-anchor-left: 97%;
@@ -768,25 +768,26 @@
       --col-shelf-width: 52%;
       --col-shelf-1-top: 23.5%;
       --col-anchor-bottom: 13.5%;
-      --col-trash-left: 97%;
-      --col-trash-bottom: -29%;
+      --col-trash-left: 94%;
+      --col-trash-bottom: -18.5%;
       --col-trash-width: 47%;
 
-      --col-top-plaque-top: 10%;
+      --col-top-plaque-top: 14.2%;
       --col-top-plaque-left: 50%;
       --col-top-plaque-width: 47%;
       --col-top-plaque-height: 6%;
       --col-top-plaque-font: clamp(10px, 3cqw, 13px);
 
       --col-shelf-plaque-left: 50%;
-      --col-shelf-plaque-width: 27%;
-      --col-shelf-plaque-height: 3.2%;
+      --col-shelf-plaque-width: 28%;
+      --col-shelf-plaque-height: 3%;
       --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-      --plaque-1-top: 28.05%;
-      --plaque-2-top: 42.05%;
-      --plaque-3-top: 56.05%;
-      --plaque-4-top: 70.05%;
-      --plaque-5-top: 84.6%;
+      --plaque-1-top: 31%;
+      --plaque-2-top: 43.3%;
+      --plaque-3-top: 55.8%;
+      --plaque-4-top: 68.2%;
+      --plaque-5-top: 81%;
+
 
       padding: 0;
       margin: 0;
@@ -1852,7 +1853,7 @@
           spine.innerHTML = `
             <img class="spine-base-layer" src="spine-base.png" alt="" draggable="false" />
             <span class="spine-tint-layer" style="background:${cfg.tint};"></span>
-            <img class="spine-gold-layer" src="spine-gold.jpg" alt="" draggable="false" />
+            <img class="spine-gold-layer" src="spine-gold.png" alt="" draggable="false" />
             <span class="spine-title-text">${card.title}</span>
           `;
           spine.addEventListener('click', () => openInspectCard(card, `${CATEGORY_ICON_MAP[cfg.key].label} · 藏書閣書脊`));
