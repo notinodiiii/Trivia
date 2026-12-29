@@ -34,12 +34,16 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-      /* 牌疊起點：再往下調，穩穩對齊暗金預留牌框 */
+      /* 鎖死 iPhone 14 基準比例 (390 x 844，扣除底部導覽列 60px 後舞台為 390 x 784) */
+      --stage-base-w: 390px;
+      --stage-base-h: 784px;
+
+      /* 牌疊起點 */
       --deck-center-x: 50%;
       --deck-center-y: 53.8%;
       --deck-width: clamp(54px, 12vw, 76px);
 
-      /* ===== 按比例分檔座標：預設（修長手機，如 iPhone 14 390x844）===== */
+      /* ===== 固定 iPhone 14 抽卡櫃檯座標 ===== */
       --sign-top: -0.5%;
       --sign-left: 8.5%;
       --sign-w: 37.5%;
@@ -58,7 +62,7 @@
       --stage-side: 7%;
       --stage-bottom: 6.5%;
 
-      /* 卡面頂部花環徽章與 5 分類樹懶倍率（可在本機預覽微調後寫死） */
+      /* 卡面頂部花環徽章與 5 分類樹懶倍率 */
       --card-front-bg: url('./card-front.jpg');
       --badge-top: 12.5%;
       --badge-size: 18%;
@@ -69,17 +73,7 @@
       --icon-scale-mind: 1;
       --icon-scale-default: 1;
 
-      /* ===== 藏書閣 5 層書架內籠與廢紙簍座標（相對 bookcase-bg.jpg %） ===== */
-      --shelf-left: 24%;
-      --shelf-width: 52%;
-      --shelf-height: 9.2%;
-      --shelf-1-top: 23.5%;
-      --shelf-2-top: 34.8%;
-      --shelf-3-top: 46.1%;
-      --shelf-4-top: 57.4%;
-      --shelf-5-top: 68.7%;
-
-      /* 藏書閣按比例分檔座標（可按機型自行改 %） */
+      /* ===== 固定 iPhone 14 藏書閣 5 層書架內籠與廢紙簍座標 ===== */
       --shelf-left: 24%;
       --shelf-width: 52%;
       --shelf-height: 9.2%;
@@ -90,301 +84,9 @@
       --shelf-5-top: 68.7%;
 
       --anchor-bottom: 13.5%;
-      --trash-anchor-left: 77%;
-      --trash-anchor-bottom: -1%;
-      --trash-anchor-width: 34%;
-    }
-
-    /* Standalone PWA 專屬微調 */
-    @media all and (display-mode: standalone) {
-      :root {
-        --sign-top: 1.5%;
-        --sign-left: 8.5%;
-        --sign-w: 37.5%;
-        --boss-top: 7.5%;
-        --boss-left: 56%;
-        --boss-w: 42%;
-        --bubble-top: 3%;
-        --bubble-left: 74.5%;
-        --deck-top: 49%;
-        --deck-left: 50%;
-        --deck-w: 15%;
-        --stage-side: 7%;
-        --stage-bottom: 6.5%;
-      }
-    }
-
-    /* 檔位 0：超修長／摺機外芒 */
-    @media (max-aspect-ratio: 44/100) {
-      :root {
-        --sign-top: -0.5%;
-        --sign-left: 6.5%;
-        --sign-w: 37.5%;
-        --boss-top: 2.5%;
-        --boss-left: 56%;
-        --boss-w: 41%;
-        --bubble-top: 0%;
-        --bubble-left: 74.5%;
-        --deck-top: 49%;
-        --deck-left: 50%;
-        --deck-w: 17%;
-        --stage-side: 7%;
-        --stage-bottom: 6.5%;
-      }
-    }
-
-    /* 檔位 2：方正平板直向 */
-    @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 85/100) {
-      :root {
-        --sign-top: 2%;
-        --sign-left: 4.5%;
-        --sign-w: 40%;
-        --boss-top: 9.5%;
-        --boss-left: 55%;
-        --boss-w: 39%;
-        --bubble-top: 6%;
-        --bubble-left: 72%;
-        --deck-top: 49%;
-        --deck-left: 50%;
-        --deck-w: 15%;
-        --stage-side: 8.5%;
-        --stage-bottom: 9%;
-      }
-    }
-
-    /* 檔位 3：超闊／摺疊展開態／橫向平板 */
-    @media (min-aspect-ratio: 86/100) {
-      :root {
-        --sign-top: 2%;
-        --sign-left: 3.5%;
-        --sign-w: 40.5%;
-        --boss-top: 9.5%;
-        --boss-left: 55.55%;
-        --boss-w: 39.5%;
-        --bubble-top: 6%;
-        --bubble-left: 74.5%;
-        --deck-top: 49%;
-        --deck-left: 50%;
-        --deck-w: 15%;
-        --stage-side: 7%;
-        --stage-bottom: 6.5%;
-      }
-    }
-
-    /* ===== 藏書閣獨立比例分檔（只影響 #viewCollection，唔郁抽卡櫃檯） ===== */
-    #viewCollection {
-      --col-shelf-left: var(--shelf-left);
-      --col-shelf-width: var(--shelf-width);
-      --col-shelf-1-top: var(--shelf-1-top);
-      --col-anchor-bottom: var(--anchor-bottom);
-      --col-trash-left: var(--trash-anchor-left);
-      --col-trash-bottom: var(--trash-anchor-bottom);
-      --col-trash-width: var(--trash-anchor-width);
-    }
-
-    /* 超修長手機／摺機外芒（如 Galaxy Z Fold 6 412x968） */
-    @media (max-aspect-ratio: 44/100) {
-      #viewCollection {
-        --col-shelf-left: 24%;
-        --col-shelf-width: 52%;
-        --col-shelf-1-top: 23.5%;
-        --col-anchor-bottom: 13.5%;
-        --col-trash-left: 96%;
-        --col-trash-bottom: -36%;
-        --col-trash-width: 48%;
-
-        --col-top-plaque-top: 6.5%;
-        --col-top-plaque-left: 50%;
-
-        --col-shelf-plaque-left: 50%;
-        --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 3.2%;
-        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 26.05%;
-        --plaque-2-top: 41.3%;
-        --plaque-3-top: 56.8%;
-        --plaque-4-top: 72.15%;
-        --plaque-5-top: 88%;
-      }
-    }
-
-    /* 檔位 1A-1：極窄修長（如 Pixel 9 約 0.450） */
-    @media (min-aspect-ratio: 44.01/100) and (max-aspect-ratio: 45.6/100) {
-      #viewCollection {
-        --col-shelf-left: 24%;
-        --col-shelf-width: 52%;
-        --col-shelf-1-top: 23.5%;
-        --col-anchor-bottom: 13.5%;
-        --col-trash-left: 97%;
-        --col-trash-bottom: -32%;
-        --col-trash-width: 47%;
-
-        --col-top-plaque-top: 8.5%;
-        --col-top-plaque-left: 50%;
-
-        --col-shelf-plaque-left: 50%;
-        --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 3.2%;
-        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 27.2%;
-        --plaque-2-top: 41.7%;
-        --plaque-3-top: 56.5%;
-        --plaque-4-top: 71.05%;
-        --plaque-5-top: 86.1%;
-      }
-    }
-
-    /* 檔位 1A-2：iPhone 14（約 0.462）與相近比例 */
-    @media (min-aspect-ratio: 45.61/100) and (max-aspect-ratio: 48/100) {
-      #viewCollection {
-        --col-shelf-left: 24%;
-        --col-shelf-width: 52%;
-        --col-shelf-1-top: 23.5%;
-        --col-anchor-bottom: 13.5%;
-        --col-trash-left: 97%;
-        --col-trash-bottom: -29%;
-        --col-trash-width: 47%;
-
-        --col-top-plaque-top: 10%;
-        --col-top-plaque-left: 50%;
-
-        --col-shelf-plaque-left: 50%;
-        --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 3.2%;
-        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 28.05%;
-        --plaque-2-top: 42.05%;
-        --plaque-3-top: 56.05%;
-        --plaque-4-top: 70.05%;
-        --plaque-5-top: 84.6%;
-      }
-    }
-
-    /* 檔位 1B：標準手機比例（如 iPhone 14/15/16 約 0.46–0.49） */
-    @media (min-aspect-ratio: 48.01/100) and (max-aspect-ratio: 53/100) {
-      #viewCollection {
-        --col-shelf-left: 24%;
-        --col-shelf-width: 52%;
-        --col-shelf-1-top: 23.5%;
-        --col-anchor-bottom: 13.5%;
-        --col-trash-left: 97%;
-        --col-trash-bottom: -32%;
-        --col-trash-width: 47%;
-
-        --col-top-plaque-top: 10%;
-        --col-top-plaque-left: 50%;
-
-        --col-shelf-plaque-left: 50%;
-        --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 2.2%;
-        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 28.55%;
-        --plaque-2-top: 42.55%;
-        --plaque-3-top: 56.55%;
-        --plaque-4-top: 70.55%;
-        --plaque-5-top: 85.1%;
-      }
-    }
-
-    /* 檔位 1C：較方正舊機／細芒比例（如 iPhone SE 375x667 約 0.562） */
-    @media (min-aspect-ratio: 53.01/100) and (max-aspect-ratio: 64/100) {
-      #viewCollection {
-        --col-shelf-left: 24%;
-        --col-shelf-width: 52%;
-        --col-shelf-1-top: 23.5%;
-        --col-anchor-bottom: 13.5%;
-        --col-trash-left: 97%;
-        --col-trash-bottom: -32%;
-        --col-trash-width: 47%;
-
-        --col-top-plaque-top: 10%;
-        --col-top-plaque-left: 50%;
-
-        --col-shelf-plaque-left: 50%;
-        --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 2.2%;
-        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 28.55%;
-        --plaque-2-top: 42.55%;
-        --plaque-3-top: 56.55%;
-        --plaque-4-top: 70.55%;
-        --plaque-5-top: 85.1%;
-      }
-    }
-
-    /* 方正平板直向（如 iPad Mini 768x1024 / iPad Pro 13 1032x1376） */
-    @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 85/100) {
-      #viewCollection {
-        --col-shelf-left: 24%;
-        --col-shelf-width: 52%;
-        --col-shelf-1-top: 23.5%;
-        --col-anchor-bottom: 13.5%;
-        --col-trash-left: 91%;
-        --col-trash-bottom: -19%;
-        --col-trash-width: 41%;
-
-        --col-top-plaque-top: 14.4%;
-        --col-top-plaque-left: 50%;
-
-        --col-shelf-plaque-left: 50%;
-        --col-shelf-plaque-width: 28%;
-        --col-shelf-plaque-height: 2.4%;
-        --col-shelf-plaque-font: clamp(8px, 2.2cqw, 10.5px);
-        --plaque-1-top: 30.8%;
-        --plaque-2-top: 43.3%;
-        --plaque-3-top: 55.8%;
-        --plaque-4-top: 68.1%;
-        --plaque-5-top: 81%;
-      }
-    }
-
-    /* 超闊／展開態／橫向 */
-    @media (min-aspect-ratio: 86/100) {
-      #viewCollection {
-        --col-shelf-left: 19%;
-        --col-shelf-width: 70%;
-        --col-shelf-1-top: 98%;
-        --col-anchor-bottom: 13.5%;
-        --col-trash-left: 77%;
-        --col-trash-bottom: -1%;
-        --col-trash-width: 34%;
-
-        --col-top-plaque-top: 14.2%;
-        --col-top-plaque-left: 50%;
-
-        --col-shelf-plaque-left: 50%;
-        --col-shelf-plaque-width: 27%;
-        --col-shelf-plaque-height: 2.2%;
-        --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
-        --plaque-1-top: 30.8%;
-        --plaque-2-top: 43%;
-        --plaque-3-top: 55.7%;
-        --plaque-4-top: 68%;
-        --plaque-5-top: 81.2%;
-      }
-    }
-
-    @media (max-width: 420px) {
-      :root {
-        --deck-center-x: 50%;
-        --deck-center-y: 54.4%;
-        --deck-width: clamp(50px, 13.5vw, 68px);
-      }
-    }
-
-    /* ===== 頂部主銘牌獨立比例分檔（只管 #albumProgressText，唔覆蓋 5 塊分類銘牌） ===== */
-    #viewCollection {      
-      --col-top-plaque-width: 47%;
-      --col-top-plaque-height: 6%;
-      --col-top-plaque-font: clamp(10px, 3cqw, 13px);
-    }
-
-    /* 各機型頂部主銘牌位置已收歸上方各比例檔位控制 */
-
-    /* 內部舞台維持與 #viewCounter 一致的 scale 置中；外層背景交由比例規則決定 */
-    #viewCollection.active .bookcase-stage {
-      transform: scale(var(--stage-scale)) !important;
-      transform-origin: center center;
+      --trash-anchor-left: 97%;
+      --trash-anchor-bottom: -29%;
+      --trash-anchor-width: 47%;
     }
 
     * {
@@ -407,90 +109,14 @@
     .app-shell {
       display: flex;
       flex-direction: column;
+      width: 100%;
       height: 100dvh;
-      max-width: 560px;
       margin: 0 auto;
       padding-bottom: calc(60px + var(--safe-bottom));
       position: relative;
       overflow: hidden;
       overscroll-behavior: none;
-    }
-
-    @media (min-width: 600px) {
-      .app-shell:not(.collection-mode) {
-        max-width: 560px;
-      }
-      .bottom-nav {
-        max-width: 560px;
-      }
-    }
-
-    /* 只在「我的圖鑑」且視窗較寬或接近 3:4 以上時放寬外框，保留抽卡櫃檯較窄外框 */
-    @media (min-width: 700px), (min-aspect-ratio: 3/4) {
-      .app-shell.collection-mode {
-        max-width: 100%;
-      }
-    }
-
-    /* 平板直向（700px–1100px）鎖死底部導覽列寬度與置中，兩頁切 Tab 唔會跳位 */
-    @media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
-      .bottom-nav,
-      .app-shell.collection-mode .bottom-nav {
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100%;
-        max-width: 560px;
-      }
-    }
-
-    /* 頂部標題列（僅在我的圖鑑頁顯示） */
-    .top-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(10px + var(--safe-top)) 16px 8px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border-soft);
-      z-index: 20;
-    }
-
-    .app-shell.collection-mode .top-bar {
-      display: none;
-    }
-
-    .brand-title {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--primary);
-      display: inline-block;
-    }
-
-    .quota-badge {
-      font-size: 12px;
-      font-weight: 700;
-      color: #F7ECE2;
-      background: rgba(74, 42, 31, 0.72);
-      border: 1px solid rgba(235, 202, 168, 0.45);
-      padding: 5px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.05em;
-      font-family: var(--font-serif);
-      text-shadow: 0 1px 2px rgba(24, 12, 8, 0.65);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      box-shadow: 0 2px 8px rgba(24, 12, 8, 0.25);
+      background-color: var(--bg);
     }
 
     /* 頁面容器 */
@@ -500,40 +126,27 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      width: 100%;
+      height: calc(100dvh - 60px - var(--safe-bottom));
     }
 
     .view-section.active {
       display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* 抽卡櫃檯（保留原有邏輯） */
+    /* ===== 抽卡櫃檯：鎖死 iPhone 14 比例舞台 + 等比例縮放置中 ===== */
     #viewCounter {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
-      --stage-base-w: 390px;
-      --stage-base-h: 693.333px;
       --stage-scale: min(
-        calc(100vw / var(--stage-base-w)),
-        calc(var(--stage-avail-h) / var(--stage-base-h))
+        calc(100vw / 390px),
+        calc(var(--stage-avail-h) / 784px)
       );
-      height: var(--stage-avail-h);
       overflow: hidden;
       touch-action: none;
       padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background-color: var(--bg);
-      background-image: url('table-bg-extended.jpg');
-      background-size: cover;
-      background-position: 50% 50%;
-      background-repeat: no-repeat;
-    }
-
-    @media (min-aspect-ratio: 3/4) {
-      .app-shell:not(.collection-mode) #viewCounter.active {
-        background-size: auto 100%;
-        background-position: center center;
-      }
     }
 
     .app-shell.collection-mode #viewCounter {
@@ -549,9 +162,12 @@
       transform: scale(var(--stage-scale));
       transform-origin: center center;
       overflow: hidden;
-      background-color: transparent;
-      background-image: none;
-      box-shadow: none;
+      background-color: var(--bg);
+      background-image: url('table-bg-extended.jpg');
+      background-size: 100% 100%;
+      background-position: center center;
+      background-repeat: no-repeat;
+      box-shadow: 0 0 24px rgba(44, 37, 34, 0.08);
     }
 
     .signboard-quota-wrap {
@@ -862,8 +478,6 @@
     .grid-mini-badge img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0.7) sepia(0.55) saturate(1.7) contrast(1.15); mix-blend-mode: multiply; }
     .grid-mini-no { position: relative; z-index: 1; margin-top: -6px; font-family: var(--font-serif); font-size: clamp(6.5px, 1.5cqw, 8.5px); color: #855A44; }
 
-    @keyframes dealFadeIn { from { opacity: 0; } to { opacity: 1; } }
-
     /* 3D 翻牌 / 圖鑑詳情浮層 */
     .modal-backdrop {
       position: fixed;
@@ -951,7 +565,6 @@
       transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
-      /* 頂部避開花環，左右收窄避開金邊，底部留位畀分類同 NO. */
       padding: 45% 13.3% 16%;
     }
 
@@ -978,7 +591,6 @@
       z-index: 1;
     }
 
-    /* 卡面頂部月桂花環留白位：純 CSS 置中徽章疊層 */
     .card-category-badge {
       position: absolute;
       left: 50%;
@@ -1000,9 +612,8 @@
       object-position: center;
       transform: scale(var(--icon-scale, var(--icon-scale-default)));
       transform-origin: center center;
-      /* 加深線條與對比，並補上貼近墨水色嘅柔和陰影 */
       filter: drop-shadow(0 0 0.5px #8C6239) drop-shadow(0 0 0px #C59B5F) drop-shadow(0 0 0px #C59B5F);
-      mix-blend-mode: multiply; /* 若透明底 PNG 邊緣仲有白邊，可改為 normal */
+      mix-blend-mode: multiply;
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
@@ -1014,7 +625,6 @@
     .flip-front[data-cat-key="culture"] { --icon-scale: var(--icon-scale-culture); }
     .flip-front[data-cat-key="mind"]    { --icon-scale: var(--icon-scale-mind); }
 
-    /* 本機預覽用：花環微調列（可一鍵隱藏，上線前可移除） */
     .badge-tuner-bar {
       display: none;
       margin-top: 10px;
@@ -1028,25 +638,13 @@
       box-shadow: var(--shadow-card);
     }
     .badge-tuner-bar.open { display: block; }
-    .badge-tuner-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .badge-tuner-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 5px;
-    }
+    .badge-tuner-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 6px; }
+    .badge-tuner-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
     .badge-tuner-row span { width: 84px; flex-shrink: 0; }
     .badge-tuner-row input[type="range"] { flex: 1; accent-color: var(--primary); }
 
     .card-title {
       font-family: var(--font-serif);
-      /* 標題獨立字級與左右收窄，避免長標題撞到花環／金邊 */
       font-size: clamp(13.5px, 3.5vw, 16.5px);
       font-weight: 700;
       line-height: 1.34;
@@ -1059,20 +657,18 @@
     }
 
     .card-body {
-      /* 內文獨立設定，保持原有閱讀大小 */
       font-size: clamp(12.5px, 3.4vw, 14.5px);
       line-height: 1.68;
       color: #855A44;
       width: 100%;
       margin: 0;
-      padding-left: 8px; /* 想再右啲就加大，例如 12px */
+      padding-left: 8px;
       flex: 1;
       overflow-y: auto;
       position: relative;
       z-index: 2;
     }
 
-    /* 分類（上）＋ NO.（下）：純文字置中於卡面下方中間 */
     .card-footer-meta {
       margin-top: auto;
       padding-top: 8px;
@@ -1091,8 +687,6 @@
       font-weight: 700;
       color: #5C3A2B;
       background: transparent;
-      padding: 0;
-      border-radius: 0;
       letter-spacing: 0.08em;
       text-align: center;
     }
@@ -1106,7 +700,6 @@
       text-align: center;
     }
 
-    /* 卡外下方操作列：收藏／無興趣、檢視關閉按鈕 */
     .modal-outer-actions {
       display: flex;
       gap: 12px;
@@ -1127,24 +720,9 @@
       transition: background 0.15s ease, transform 0.1s ease;
     }
 
-    .modal-outer-actions .btn-save {
-      background: var(--primary);
-      color: #FAF7F2;
-      border: 1.5px solid var(--primary);
-    }
-
-    .modal-outer-actions .btn-skip {
-      background: #FAF7F2;
-      color: var(--text-main);
-      border: 1.5px solid rgba(235, 202, 168, 0.85);
-    }
-
-    .modal-outer-actions .btn-close-modal {
-      width: 100%;
-      background: var(--primary);
-      color: #FAF7F2;
-      border: none;
-    }
+    .modal-outer-actions .btn-save { background: var(--primary); color: #FAF7F2; border: 1.5px solid var(--primary); }
+    .modal-outer-actions .btn-skip { background: #FAF7F2; color: var(--text-main); border: 1.5px solid rgba(235, 202, 168, 0.85); }
+    .modal-outer-actions .btn-close-modal { width: 100%; background: var(--primary); color: #FAF7F2; border: none; }
 
     .card-notice {
       font-size: 12px;
@@ -1159,58 +737,7 @@
       position: relative;
       z-index: 1;
     }
-
-    .card-notice.show {
-      display: block;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-actions button {
-      flex: 1;
-      padding: 11px 10px;
-      border-radius: 10px;
-      font-family: var(--font-serif);
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-save {
-      background: var(--primary);
-      color: #FAF7F2;
-      border: 1.5px solid var(--primary);
-    }
-
-    .btn-save:active {
-      background: var(--primary-hover);
-      transform: scale(0.98);
-    }
-
-    .btn-skip {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1.5px solid rgba(120, 113, 106, 0.45);
-    }
-
-    .btn-skip:active {
-      background: rgba(120, 113, 106, 0.1);
-      transform: scale(0.98);
-    }
-
-    .btn-close-modal {
-      width: 100%;
-      background: var(--primary);
-      color: #FAF7F2;
-      border: none;
-    }
+    .card-notice.show { display: block; }
 
     .post-action-bar {
       display: none;
@@ -1223,69 +750,54 @@
       box-shadow: var(--shadow-elevated);
       border: 1px solid var(--border-soft);
     }
+    .post-action-bar.show { display: block; }
+    .post-action-msg { font-family: var(--font-serif); font-size: 14px; color: var(--text-main); margin: 0 0 12px; line-height: 1.5; }
+    .post-action-btns { display: flex; gap: 10px; justify-content: center; }
+    .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
 
-    .post-action-bar.show {
-      display: block;
-    }
-
-    .post-action-msg {
-      font-family: var(--font-serif);
-      font-size: 14px;
-      color: var(--text-main);
-      margin: 0 0 12px;
-      line-height: 1.5;
-    }
-
-    .post-action-btns {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .post-action-btns button {
-      flex: 1;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
-    /* ===== 我的圖鑑／藏書閣：100% 對齊 #viewCounter 舞台縮放與背景設定 ===== */
+    /* ===== 我的圖鑑／藏書閣：鎖死 iPhone 14 比例舞台 + 等比例縮放置中 ===== */
     #viewCollection {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
-      --stage-base-w: 390px;
-      --stage-base-h: 693.333px; /* 390 * 16 / 9 */
       --stage-scale: min(
-        calc(100vw / var(--stage-base-w)),
-        calc(var(--stage-avail-h) / var(--stage-base-h))
+        calc(100vw / 390px),
+        calc(var(--stage-avail-h) / 784px)
       );
-      height: var(--stage-avail-h);
-      max-height: var(--stage-avail-h);
+
+      /* 鎖死 iPhone 14 (檔位 1A-2) 座標 */
+      --col-shelf-left: 24%;
+      --col-shelf-width: 52%;
+      --col-shelf-1-top: 23.5%;
+      --col-anchor-bottom: 13.5%;
+      --col-trash-left: 97%;
+      --col-trash-bottom: -29%;
+      --col-trash-width: 47%;
+
+      --col-top-plaque-top: 10%;
+      --col-top-plaque-left: 50%;
+      --col-top-plaque-width: 47%;
+      --col-top-plaque-height: 6%;
+      --col-top-plaque-font: clamp(10px, 3cqw, 13px);
+
+      --col-shelf-plaque-left: 50%;
+      --col-shelf-plaque-width: 27%;
+      --col-shelf-plaque-height: 3.2%;
+      --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
+      --plaque-1-top: 28.05%;
+      --plaque-2-top: 42.05%;
+      --plaque-3-top: 56.05%;
+      --plaque-4-top: 70.05%;
+      --plaque-5-top: 84.6%;
+
       padding: 0;
       margin: 0;
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
-      align-items: center;
-      justify-content: center;
       background-color: var(--bg);
-      background-image: url('bookcase-bg-extended.jpg');
-      background-size: cover;
-      background-position: 50% 50%;
-      background-repeat: no-repeat;
-    }
-
-    #viewCollection.active {
-      display: flex;
     }
 
     .app-shell:not(.collection-mode) #viewCollection {
       display: none !important;
-    }
-
-    @media (min-aspect-ratio: 3/4) {
-      .app-shell.collection-mode #viewCollection.active {
-        background-size: auto 100%;
-        background-position: center center;
-      }
     }
 
     .bookcase-stage {
@@ -1297,22 +809,13 @@
       transform: scale(var(--stage-scale));
       transform-origin: center center;
       margin: 0;
-      overflow: visible; /* 避免廢紙簍與右上數字徽章被裁切 */
-      background-color: transparent;
-      background-image: none;
-      box-shadow: none;
-    }
-
-    .bookcase-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-      pointer-events: none;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: url('bookcase-bg-extended.jpg');
+      background-size: 100% 100%;
+      background-position: center center;
+      background-repeat: no-repeat;
+      box-shadow: 0 0 24px rgba(44, 37, 34, 0.08);
     }
 
     .bookcase-top-plaque,
@@ -1348,25 +851,20 @@
     }
 
     .shelf-brass-plaque {
-      left: var(--col-shelf-plaque-left, 50%);
-      width: var(--col-shelf-plaque-width, 27%);
-      height: var(--col-shelf-plaque-height, 2.2%);
+      left: var(--col-shelf-plaque-left);
+      width: var(--col-shelf-plaque-width);
+      height: var(--col-shelf-plaque-height);
       background-image: url('./small_nameplate.png');
-      min-width: 0;
-      max-width: none;
-      min-height: 0;
-      max-height: none;
       z-index: 5;
-      font-size: var(--col-shelf-plaque-font, clamp(7.5px, 2.2cqw, 10px));
+      font-size: var(--col-shelf-plaque-font);
       padding: 0 10px;
     }
 
-    /* 5 塊銘牌各自獨立嘅上下位置（只郁牌，唔郁書脊） */
-    .shelf-brass-plaque[data-plaque="1"] { top: var(--plaque-1-top, 28%); }
-    .shelf-brass-plaque[data-plaque="2"] { top: var(--plaque-2-top, 42%); }
-    .shelf-brass-plaque[data-plaque="3"] { top: var(--plaque-3-top, 56%); }
-    .shelf-brass-plaque[data-plaque="4"] { top: var(--plaque-4-top, 70%); }
-    .shelf-brass-plaque[data-plaque="5"] { top: var(--plaque-5-top, 84.5%); }
+    .shelf-brass-plaque[data-plaque="1"] { top: var(--plaque-1-top); }
+    .shelf-brass-plaque[data-plaque="2"] { top: var(--plaque-2-top); }
+    .shelf-brass-plaque[data-plaque="3"] { top: var(--plaque-3-top); }
+    .shelf-brass-plaque[data-plaque="4"] { top: var(--plaque-4-top); }
+    .shelf-brass-plaque[data-plaque="5"] { top: var(--plaque-5-top); }
 
     .shelf-layer {
       position: absolute;
@@ -1387,7 +885,7 @@
     .shelf-layer[data-shelf="3"] { top: var(--shelf-3-top); }
     .shelf-layer[data-shelf="4"] { top: var(--shelf-4-top); }
     .shelf-layer[data-shelf="5"] { top: var(--shelf-5-top); }
-    
+
     .book-spine {
       position: relative;
       flex: 0 0 auto;
@@ -1410,111 +908,30 @@
       z-index: 4;
     }
 
-    .book-spine.lean-last {
-      transform: rotate(7deg);
-      transform-origin: bottom left;
-    }
+    .book-spine.lean-last { transform: rotate(7deg); transform-origin: bottom left; }
+    .book-spine.lean-prev { transform: rotate(3.5deg); transform-origin: bottom left; }
 
-    .book-spine.lean-prev {
-      transform: rotate(3.5deg);
-      transform-origin: bottom left;
-    }
+    .spine-base-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .spine-tint-layer { position: absolute; inset: 0; opacity: 0.24; pointer-events: none; mix-blend-mode: multiply; }
+    .spine-gold-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; opacity: 0.85; pointer-events: none; }
 
-    /* 書脊底圖：淺色皮革底，完整貼合容器不截邊 */
-    .spine-base-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* 大類低飽和轉色層：只染底層皮革，唔會影響上面嘅燙金線條 */
-    .spine-tint-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      opacity: 0.22;
-      pointer-events: none;
-      mix-blend-mode: multiply;
-    }
-
-    /* 書脊金邊線條：透明底 PNG，直接 normal 疊合保住燙金亮度 */
-    .spine-gold-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      z-index: 2;
-      mix-blend-mode: normal;
-      opacity: 0.96;
-      pointer-events: none;
-    }
-
-    /* 直排書脊標題（細分類 + VOL I / II）：鎖喺中間留白區，避開上下燙金與圓圈位 */
     .spine-title-text {
-      position: absolute;
-      top: 19%;
-      bottom: 29%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative;
+      z-index: 2;
       writing-mode: vertical-rl;
       text-orientation: mixed;
       font-family: var(--font-serif);
-      font-size: clamp(5.5px, 1.55cqw, 7.2px);
+      font-size: clamp(6.5px, 1.9cqw, 8.5px);
       font-weight: 700;
       line-height: 1;
-      letter-spacing: 0.04em;
       color: #2E1D12;
-      white-space: nowrap;
+      max-height: 74%;
       overflow: hidden;
-      text-overflow: clip;
+      text-overflow: ellipsis;
       pointer-events: none;
-      text-shadow: 0 0 1px rgba(250, 247, 242, 0.5);
+      text-shadow: 0 0 1px rgba(250, 247, 242, 0.55);
     }
 
-    /* 下方圓圈位：壓印對應大類樹懶圖（用 absolute 鎖死比例，唔跟文字拉長變形） */
-    .spine-sloth-emblem {
-      position: absolute;
-      left: 50%;
-      bottom: 11.5%;
-      width: 68%;
-      aspect-ratio: 1 / 1;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      z-index: 3;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .spine-sloth-emblem img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 50%;
-      opacity: 0.82;
-      filter: sepia(0.45) contrast(1.08) brightness(0.88);
-      mix-blend-mode: multiply;
-      pointer-events: none;
-    }
-
-    /* 未解鎖／空書位（如有套用 .is-locked 時自動壓暗轉灰） */
-    .book-spine.is-locked .spine-sloth-emblem img {
-      filter: grayscale(1) brightness(0.7);
-      opacity: 0.45;
-    }
-
-    /* 中央書櫃本體錨點：跟隨 #viewCollection 比例分檔 */
     .bookcase-anchor {
       position: absolute;
       left: var(--col-shelf-left);
@@ -1525,7 +942,6 @@
       pointer-events: none;
     }
 
-    /* 獨立廢紙簍按鈕：跟隨 #viewCollection 比例分檔 */
     .trash-bin-btn {
       position: absolute;
       left: var(--col-trash-left);
@@ -1545,14 +961,7 @@
       transition: transform 0.2s ease;
     }
 
-    .trash-bin-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
+    .trash-bin-btn img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 
     .trash-count-badge {
       position: absolute;
@@ -1573,9 +982,7 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
     }
 
-    .trash-bin-btn.bounce {
-      animation: trashBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .trash-bin-btn.bounce { animation: trashBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
 
     @keyframes trashBounce {
       0% { transform: scale(1); }
@@ -1584,7 +991,7 @@
       100% { transform: scale(1); }
     }
 
-    /* 廢紙簍清單 Modal（僅內部可捲動） */
+    /* 廢紙簍清單 Modal */
     .trash-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1655,14 +1062,14 @@
     .btn-text-action { background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 2px 4px; }
     .empty-state { text-align: center; color: var(--text-muted); font-size: 13px; padding: 28px 16px; line-height: 1.6; }
 
-    /* 底部雙 Tab 導覽列 */
+    /* 底部雙 Tab 導覽列：鎖死 iPhone 14 闊度置中 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 560px;
+      max-width: 390px;
       height: calc(60px + var(--safe-bottom));
       padding-bottom: var(--safe-bottom);
       background: rgba(250, 247, 242, 0.94);
@@ -1694,7 +1101,7 @@
 </head>
 <body>
   <div class="app-shell" id="appShell">
-    <!-- 分頁 1：抽卡櫃檯（維持原有邏輯） -->
+    <!-- 分頁 1：抽卡櫃檯 -->
     <main id="viewCounter" class="view-section active">
       <div class="game-stage" id="gameStage">
         <div class="signboard-quota-wrap">
@@ -1741,7 +1148,7 @@
       </div>
     </main>
 
-    <!-- 分頁 2：我的圖鑑／藏書閣（固定比例背景 + 動態書脊 + 廢紙簍） -->
+    <!-- 分頁 2：我的圖鑑／藏書閣 -->
     <main id="viewCollection" class="view-section">
       <div class="bookcase-stage" id="bookcaseStage">
         <div class="bookcase-top-plaque" id="albumProgressText">已收錄 0 / 200</div>
@@ -1786,7 +1193,7 @@
     </nav>
   </div>
 
-  <!-- 廢紙簍清單 Modal（僅內部可捲動） -->
+  <!-- 廢紙簍清單 Modal -->
   <div class="trash-modal-backdrop" id="trashModal" role="dialog" aria-modal="true" aria-label="無興趣清單">
     <div class="trash-modal-card">
       <div class="trash-modal-head">
@@ -2157,33 +1564,19 @@
         const dy = origin.y - (rect.top + rect.height / 2);
         const tilt = el.style.getPropertyValue('--tilt') || '0deg';
         const fromRot = `${((idx % 2 === 0 ? -1 : 1) * 8).toFixed(1)}deg`;
-        el.style.transition = 'none';
-        el.style.opacity = '0';
+        el.style.opacity = '1';
         const anim = el.animate([
-          { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${fromRot}) scale(0.45)` },
-          { transform: `translate3d(0px, 0px, 0) rotate(${tilt}) scale(1)` }
-        ], { duration: DEAL_DURATION_MS, delay: idx * DEAL_STAGGER_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' });
-        const fadeTimer = setTimeout(() => {
-          el.style.transition = 'opacity 160ms ease-out';
-          el.style.opacity = '1';
-        }, Math.max(0, idx * DEAL_STAGGER_MS));
-        animTimers.push(fadeTimer);
+          { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${fromRot}) scale(0.45)`, opacity: 0.35 },
+          { transform: `translate3d(0px, 0px, 0) rotate(${tilt}) scale(1)`, opacity: 1 }
+        ], { duration: DEAL_DURATION_MS, delay: idx * DEAL_STAGGER_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' });
         activeAnimations.push(anim);
         return anim.finished.catch(() => {}).then(() => {
-          clearTimeout(fadeTimer);
+          try { anim.commitStyles(); } catch (e) {}
           anim.cancel();
-          el.style.transition = '';
-          el.style.opacity = '1';
           el.style.transform = `translate3d(0, 0, 0) rotate(${tilt})`;
         });
       });
       Promise.all(promises).then(() => {
-        requestAnimationFrame(() => {
-          cards.forEach(el => {
-            el.style.transition = '';
-            el.style.opacity = '1';
-          });
-        });
         activeAnimations = [];
         deckAnchor.classList.remove('is-riffing');
         setShuffleLock(false);
@@ -2444,17 +1837,10 @@
         layer.innerHTML = '';
 
         const tierCards = savedCardsData.filter(({ card }) => resolveCategoryKey(card) === cfg.key);
-        const subCountMap = {};
         const maxVisibleSpines = 14;
         const visibleCards = tierCards.slice(-maxVisibleSpines);
-        const catIcon = (CATEGORY_ICON_MAP[cfg.key] || CATEGORY_ICON_MAP.history).src;
 
         visibleCards.forEach(({ card }, idx) => {
-          const subName = card.subCategory || CATEGORY_ICON_MAP[cfg.key].label;
-          subCountMap[subName] = (subCountMap[subName] || 0) + 1;
-          const volLabel = subCountMap[subName] >= 6 ? 'VOL II' : 'VOL I';
-          const spineLabel = `${subName} ${volLabel}`;
-
           const spine = document.createElement('button');
           spine.type = 'button';
           spine.className = 'book-spine';
@@ -2462,17 +1848,14 @@
             if (idx === visibleCards.length - 1) spine.classList.add('lean-last');
             else if (idx === visibleCards.length - 2 && visibleCards.length >= 2) spine.classList.add('lean-prev');
           }
-          spine.title = `${subName} ${volLabel} · ${card.cardNo} ${card.title}`;
+          spine.title = `${card.cardNo} · ${card.title}`;
           spine.innerHTML = `
             <img class="spine-base-layer" src="spine-base.png" alt="" draggable="false" />
             <span class="spine-tint-layer" style="background:${cfg.tint};"></span>
-            <img class="spine-gold-layer" src="spine-gold.png" alt="" draggable="false" />
-            <span class="spine-title-text">${spineLabel}</span>
-            <span class="spine-sloth-emblem" aria-hidden="true">
-              <img src="${catIcon}" alt="" draggable="false" />
-            </span>
+            <img class="spine-gold-layer" src="spine-gold.jpg" alt="" draggable="false" />
+            <span class="spine-title-text">${card.title}</span>
           `;
-          spine.addEventListener('click', () => openInspectCard(card, `${CATEGORY_ICON_MAP[cfg.key].label} · ${volLabel}`));
+          spine.addEventListener('click', () => openInspectCard(card, `${CATEGORY_ICON_MAP[cfg.key].label} · 藏書閣書脊`));
           layer.appendChild(spine);
         });
       });
@@ -2553,245 +1936,153 @@
       setBossLine(BOSS_LINES.enter);
     }
   </script>
-  <!-- === 萬用 Debug 調色＋定位面板（貼喺 </body> 前即可） === -->
-<style>
-  #universal-debug-toggle {
-    position: fixed; bottom: 16px; right: 16px; z-index: 99999;
-    padding: 8px 12px; border-radius: 999px; border: 1px solid #9E473B;
-    background: #FAF7F2; color: #9E473B; font-size: 13px; cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  }
-  #universal-debug-panel {
-    position: fixed; bottom: 60px; right: 16px; z-index: 99999;
-    width: 260px; max-height: 70vh; overflow-y: auto;
-    padding: 14px; border-radius: 10px; border: 1px solid #d6c8be;
-    background: rgba(250, 247, 242, 0.96); color: #3a322c;
-    font-family: system-ui, sans-serif; font-size: 12px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.18); display: none;
-  }
-  #universal-debug-panel.open { display: block; }
-  .dbg-row { margin-bottom: 10px; }
-  .dbg-row label { display: flex; justify-content: space-between; margin-bottom: 3px; }
-  .dbg-row input[type="range"] { width: 100%; accent-color: #9E473B; }
-  .dbg-row input[type="color"] { width: 38px; height: 22px; border: none; padding: 0; cursor: pointer; }
-  .dbg-section { font-weight: bold; margin: 10px 0 6px; padding-top: 6px; border-top: 1px dashed #d6c8be; color: #9E473B; }
-  #dbg-copy {
-    width: 100%; padding: 7px; margin-top: 6px; border: none; border-radius: 6px;
-    background: #9E473B; color: #FAF7F2; cursor: pointer; font-weight: bold;
-  }
-  #dbg-clear-storage {
-    width: 100%; padding: 7px; margin-top: 6px; border: 1px solid #9E473B; border-radius: 6px;
-    background: transparent; color: #9E473B; cursor: pointer; font-weight: bold;
-  }
-  #dbg-clear-storage:active {
-    background: #F3E6E3;
-  }
-</style>
 
-<button id="universal-debug-toggle">🛠 Debug</button>
-<div id="universal-debug-panel">
-  <div style="font-weight:bold; font-size:13px; margin-bottom:8px;">視覺微調面板</div>
-  <div id="dbg-device-info" style="background:#F3E6E3;border:1px solid rgba(158,71,59,0.22);border-radius:6px;padding:7px 8px;margin-bottom:10px;line-height:1.5;font-size:11px;font-variant-numeric:tabular-nums;">載入裝置資訊中…</div>
-  <div id="dbg-colors"></div>
-  <div class="dbg-section">定位微調（可改目標 ID）</div>
-  <div class="dbg-row">
-    <label><span>目標 selector</span></label>
-    <input id="dbg-target" type="text" value="#sloth-boss" style="width:100%; padding:3px 6px; box-sizing:border-box;" />
-  </div>
-  <div class="dbg-row">
-    <label><span>Top (%)</span></label>
-    <div style="display:flex;align-items:center;gap:6px;">
+  <!-- === 萬用 Debug 調色＋定位面板 === -->
+  <style>
+    #universal-debug-toggle {
+      position: fixed; bottom: 16px; right: 16px; z-index: 99999;
+      padding: 8px 12px; border-radius: 999px; border: 1px solid #9E473B;
+      background: #FAF7F2; color: #9E473B; font-size: 13px; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    #universal-debug-panel {
+      position: fixed; bottom: 60px; right: 16px; z-index: 99999;
+      width: 260px; max-height: 70vh; overflow-y: auto;
+      padding: 14px; border-radius: 10px; border: 1px solid #d6c8be;
+      background: rgba(250, 247, 242, 0.96); color: #3a322c;
+      font-family: system-ui, sans-serif; font-size: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18); display: none;
+    }
+    #universal-debug-panel.open { display: block; }
+    .dbg-row { margin-bottom: 10px; }
+    .dbg-row label { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .dbg-row input[type="range"] { width: 100%; accent-color: #9E473B; }
+    .dbg-row input[type="color"] { width: 38px; height: 22px; border: none; padding: 0; cursor: pointer; }
+    .dbg-section { font-weight: bold; margin: 10px 0 6px; padding-top: 6px; border-top: 1px dashed #d6c8be; color: #9E473B; }
+    #dbg-copy {
+      width: 100%; padding: 7px; margin-top: 6px; border: none; border-radius: 6px;
+      background: #9E473B; color: #FAF7F2; cursor: pointer; font-weight: bold;
+    }
+    #dbg-clear-storage {
+      width: 100%; padding: 7px; margin-top: 6px; border: 1px solid #9E473B; border-radius: 6px;
+      background: transparent; color: #9E473B; cursor: pointer; font-weight: bold;
+    }
+    #dbg-clear-storage:active { background: #F3E6E3; }
+  </style>
+
+  <button id="universal-debug-toggle">🛠 Debug</button>
+  <div id="universal-debug-panel">
+    <div style="font-weight:bold; font-size:13px; margin-bottom:8px;">視覺微調面板</div>
+    <div id="dbg-colors"></div>
+    <div class="dbg-section">定位微調（可改目標 ID）</div>
+    <div class="dbg-row">
+      <label><span>目標 selector</span></label>
+      <input id="dbg-target" type="text" value="#sloth-boss" style="width:100%; padding:3px 6px; box-sizing:border-box;" />
+    </div>
+    <div class="dbg-row">
+      <label><span>Top</span><span id="val-top">50%</span></label>
       <input id="dbg-top" type="range" min="-100" max="100" step="0.5" value="50" />
-      <input id="dbg-top-num" type="number" step="0.5" value="50" style="width:62px;padding:2px 4px;font-size:11px;text-align:right;" />
     </div>
-  </div>
-  <div class="dbg-row">
-    <label><span>Left (%)</span></label>
-    <div style="display:flex;align-items:center;gap:6px;">
+    <div class="dbg-row">
+      <label><span>Left</span><span id="val-left">50%</span></label>
       <input id="dbg-left" type="range" min="-100" max="100" step="0.5" value="50" />
-      <input id="dbg-left-num" type="number" step="0.5" value="50" style="width:62px;padding:2px 4px;font-size:11px;text-align:right;" />
     </div>
-  </div>
-  <div class="dbg-row">
-    <label><span>Width (%)</span></label>
-    <div style="display:flex;align-items:center;gap:6px;">
+    <div class="dbg-row">
+      <label><span>Width</span><span id="val-width">40%</span></label>
       <input id="dbg-width" type="range" min="-100" max="120" step="0.5" value="40" />
-      <input id="dbg-width-num" type="number" step="0.5" value="40" style="width:62px;padding:2px 4px;font-size:11px;text-align:right;" />
     </div>
-  </div>
-  <div class="dbg-row">
-    <label><span>Bottom (%)</span></label>
-    <div style="display:flex;align-items:center;gap:6px;">
+    <div class="dbg-row">
+      <label><span>Bottom</span><span id="val-bottom">6.5%</span></label>
       <input id="dbg-bottom" type="range" min="-20" max="60" step="0.5" value="6.5" />
-      <input id="dbg-bottom-num" type="number" step="0.5" value="6.5" style="width:62px;padding:2px 4px;font-size:11px;text-align:right;" />
     </div>
+    <button id="dbg-copy">一鍵複製 CSS 數值</button>
+    <button id="dbg-clear-storage" type="button">🧹 清空 localStorage</button>
   </div>
-  <button id="dbg-copy">一鍵複製 CSS 數值</button>
-  <button id="dbg-clear-storage" type="button">🧹 清空 localStorage</button>
-</div>
 
-<script>
-(() => {
-  // ★ 你只需喺度改你想調嘅 CSS 顏色變數（預設配好你常用嘅復古配色）
-  const COLOR_VARS = [
-    { name: '--bg-color',     label: '背景底色', default: '#FAF7F2' },
-    { name: '--accent-color', label: '主強調色', default: '#9E473B' },
-    { name: '--text-color',   label: '文字顏色', default: '#3A322C' }
-  ];
+  <script>
+  (() => {
+    const COLOR_VARS = [
+      { name: '--bg-color',     label: '背景底色', default: '#FAF7F2' },
+      { name: '--accent-color', label: '主強調色', default: '#9E473B' },
+      { name: '--text-color',   label: '文字顏色', default: '#3A322C' }
+    ];
 
-  const toggleBtn = document.getElementById('universal-debug-toggle');
-  const panel = document.getElementById('universal-debug-panel');
-  const colorBox = document.getElementById('dbg-colors');
-  const root = document.documentElement;
+    const toggleBtn = document.getElementById('universal-debug-toggle');
+    const panel = document.getElementById('universal-debug-panel');
+    const colorBox = document.getElementById('dbg-colors');
+    const root = document.documentElement;
 
-  toggleBtn.onclick = () => panel.classList.toggle('open');
+    toggleBtn.onclick = () => panel.classList.toggle('open');
 
-  // 產生顏色欄
-  COLOR_VARS.forEach(v => {
-    const current = getComputedStyle(root).getPropertyValue(v.name).trim() || v.default;
-    const row = document.createElement('div');
-    row.className = 'dbg-row';
-    row.innerHTML = `<label><span>${v.label} (${v.name})</span><code id="hex-${v.name}">${current}</code></label>
-                     <input type="color" value="${/^#/.test(current) ? current : v.default}" data-var="${v.name}" />`;
-    colorBox.appendChild(row);
-    const input = row.querySelector('input');
-    input.oninput = (e) => {
-      root.style.setProperty(v.name, e.target.value);
-      row.querySelector('code').textContent = e.target.value.toUpperCase();
-    };
-  });
+    COLOR_VARS.forEach(v => {
+      const current = getComputedStyle(root).getPropertyValue(v.name).trim() || v.default;
+      const row = document.createElement('div');
+      row.className = 'dbg-row';
+      row.innerHTML = `<label><span>${v.label} (${v.name})</span><code id="hex-${v.name}">${current}</code></label>
+                       <input type="color" value="${/^#/.test(current) ? current : v.default}" data-var="${v.name}" />`;
+      colorBox.appendChild(row);
+      const input = row.querySelector('input');
+      input.oninput = (e) => {
+        root.style.setProperty(v.name, e.target.value);
+        row.querySelector('code').textContent = e.target.value.toUpperCase();
+      };
+    });
 
-  // 實時顯示 innerWidth / innerHeight / 比例 / safe-area-inset-*
-  const devInfoEl = document.getElementById('dbg-device-info');
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);';
-  document.body.appendChild(probe);
+    const tInput = document.getElementById('dbg-target');
+    const sTop = document.getElementById('dbg-top');
+    const sLeft = document.getElementById('dbg-left');
+    const sWidth = document.getElementById('dbg-width');
+    const sBottom = document.getElementById('dbg-bottom');
 
-  function matchAspectTier(ratio) {
-    if (ratio <= 0.44) return '≤44/100 (超修長)';
-    if (ratio <= 0.456) return '1A-1 (44.01–45.6)';
-    if (ratio <= 0.48) return '1A-2 (45.61–48)';
-    if (ratio <= 0.53) return '1B (48.01–53)';
-    if (ratio <= 0.64) return '1C (53.01–64)';
-    if (ratio <= 0.85) return '平板直向 (65–85)';
-    return '≥86/100 (超闊/橫向)';
-  }
-
-  function updateDeviceInfo() {
-    if (!devInfoEl) return;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const ratio = h ? (w / h) : 0;
-    const cs = getComputedStyle(probe);
-    const mode = window.matchMedia('(display-mode: standalone)').matches ? 'standalone' : 'browser';
-    devInfoEl.innerHTML = [
-      `W×H: <b>${w} × ${h}</b> (${mode})`,
-      `比例: <b>${ratio.toFixed(3)}</b> · ${matchAspectTier(ratio)}`,
-      `Safe: T <b>${cs.paddingTop}</b> / B <b>${cs.paddingBottom}</b> / L <b>${cs.paddingLeft}</b> / R <b>${cs.paddingRight}</b>`
-    ].join('<br>');
-  }
-  updateDeviceInfo();
-  window.addEventListener('resize', updateDeviceInfo);
-  window.addEventListener('orientationchange', () => setTimeout(updateDeviceInfo, 120));
-  toggleBtn.addEventListener('click', updateDeviceInfo);
-
-  // 定位滑桿 + % 數字框雙向同步
-  const tInput = document.getElementById('dbg-target');
-  const axes = [
-    ['top', document.getElementById('dbg-top'), document.getElementById('dbg-top-num')],
-    ['left', document.getElementById('dbg-left'), document.getElementById('dbg-left-num')],
-    ['width', document.getElementById('dbg-width'), document.getElementById('dbg-width-num')],
-    ['bottom', document.getElementById('dbg-bottom'), document.getElementById('dbg-bottom-num')]
-  ];
-  const sTop = axes[0][1];
-  const sLeft = axes[1][1];
-  const sWidth = axes[2][1];
-  const sBottom = axes[3][1];
-
-  function applyPos() {
-    const sel = tInput.value.trim();
-    const el = document.querySelector(sel);
-    const topVal = sTop.value + '%';
-    const leftVal = sLeft.value + '%';
-    const widthVal = sWidth.value + '%';
-    const bottomVal = sBottom.value + '%';
-
-    // 如果係藏書閣牌匾／書脊，順便更新對應 CSS 變數，避免被 @media 蓋走
-    const viewCol = document.getElementById('viewCollection');
-    const plaqueMatch = sel.match(/\.shelf-brass-plaque\[data-plaque="(\d+)"\]/);
-    const shelfMatch = sel.match(/\.shelf-layer\[data-shelf="(\d+)"\]/);
-    if (viewCol && plaqueMatch) {
-      viewCol.style.setProperty(`--plaque-${plaqueMatch[1]}-top`, topVal);
-      viewCol.style.setProperty('--col-shelf-plaque-left', leftVal);
-      viewCol.style.setProperty('--col-shelf-plaque-width', widthVal);
-    }
-    if (viewCol && shelfMatch) {
-      viewCol.style.setProperty(`--col-shelf-${shelfMatch[1]}-top`, topVal);
-      viewCol.style.setProperty('--col-shelf-left', leftVal);
-      viewCol.style.setProperty('--col-shelf-width', widthVal);
-    }
-
-    if (!el) return;
-    el.style.position = 'absolute';
-    if (sel === '.stage-area') {
-      el.style.top = 'auto';
-      el.style.bottom = bottomVal;
-      el.style.left = leftVal;
-      el.style.right = leftVal;
-      el.style.width = 'auto';
-    } else {
-      el.style.bottom = 'auto';
-      el.style.right = 'auto';
-      el.style.top = topVal;
-      el.style.left = leftVal;
-      el.style.width = widthVal;
-      if (el.classList.contains('shelf-brass-plaque') || el.classList.contains('bookcase-top-plaque')) {
-        el.style.transform = 'translateX(-50%)';
+    function applyPos() {
+      const el = document.querySelector(tInput.value);
+      document.getElementById('val-top').textContent = sTop.value + '%';
+      document.getElementById('val-left').textContent = sLeft.value + '%';
+      document.getElementById('val-width').textContent = sWidth.value + '%';
+      document.getElementById('val-bottom').textContent = sBottom.value + '%';
+      if (!el) return;
+      el.style.position = 'absolute';
+      if (tInput.value.trim() === '.stage-area') {
+        el.style.top = 'auto';
+        el.style.bottom = sBottom.value + '%';
+        el.style.left = sLeft.value + '%';
+        el.style.right = sLeft.value + '%';
+        el.style.width = 'auto';
+      } else {
+        el.style.bottom = 'auto';
+        el.style.right = 'auto';
+        el.style.top = sTop.value + '%';
+        el.style.left = sLeft.value + '%';
+        el.style.width = sWidth.value + '%';
       }
     }
-  }
+    [sTop, sLeft, sWidth, sBottom].forEach(s => s.oninput = applyPos);
 
-  axes.forEach(([, range, num]) => {
-    range.oninput = () => {
-      num.value = range.value;
-      applyPos();
+    document.getElementById('dbg-copy').onclick = () => {
+      const colorsCss = COLOR_VARS.map(v => {
+        const val = getComputedStyle(root).getPropertyValue(v.name).trim() || v.default;
+        return `  ${v.name}: ${val};`;
+      }).join('\n');
+      const posCss = tInput.value.trim() === '.stage-area'
+        ? `  left: ${sLeft.value}%;\n  right: ${sLeft.value}%;\n  bottom: ${sBottom.value}%;`
+        : `  top: ${sTop.value}%;\n  left: ${sLeft.value}%;\n  width: ${sWidth.value}%;`;
+      const out = `:root {\n${colorsCss}\n}\n\n${tInput.value} {\n  position: absolute;\n${posCss}\n}`;
+      navigator.clipboard.writeText(out).then(() => {
+        const btn = document.getElementById('dbg-copy');
+        btn.textContent = '✅ 已複製！去貼入 CSS 啦';
+        setTimeout(() => btn.textContent = '一鍵複製 CSS 數值', 1800);
+      });
     };
-    const syncFromNum = () => {
-      if (num.value === '' || Number.isNaN(Number(num.value))) return;
-      range.value = num.value;
-      applyPos();
-    };
-    num.oninput = syncFromNum;
-    num.onchange = syncFromNum;
-  });
 
-  // 一鍵複製結果
-  document.getElementById('dbg-copy').onclick = () => {
-    const colorsCss = COLOR_VARS.map(v => {
-      const val = getComputedStyle(root).getPropertyValue(v.name).trim() || v.default;
-      return `  ${v.name}: ${val};`;
-    }).join('\n');
-    const posCss = tInput.value.trim() === '.stage-area'
-      ? `  left: ${sLeft.value}%;\n  right: ${sLeft.value}%;\n  bottom: ${sBottom.value}%;`
-      : `  top: ${sTop.value}%;\n  left: ${sLeft.value}%;\n  width: ${sWidth.value}%;`;
-    const out = `:root {\n${colorsCss}\n}\n\n${tInput.value} {\n  position: absolute;\n${posCss}\n}`;
-    navigator.clipboard.writeText(out).then(() => {
-      const btn = document.getElementById('dbg-copy');
-      btn.textContent = '✅ 已複製！去貼入 CSS 啦';
-      setTimeout(() => btn.textContent = '一鍵複製 CSS 數值', 1800);
-    });
-  };
-
-  const clearBtn = document.getElementById('dbg-clear-storage');
-  if (clearBtn) {
-    clearBtn.onclick = () => {
-      if (!confirm('確定執行 localStorage.clear()？會清空呢個網域所有本機儲存資料並重整。')) return;
-      localStorage.clear();
-      location.reload();
-    };
-  }
-})();
-</script>
-
+    const clearBtn = document.getElementById('dbg-clear-storage');
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        if (!confirm('確定執行 localStorage.clear()？會清空呢個網域所有本機儲存資料並重整。')) return;
+        localStorage.clear();
+        location.reload();
+      };
+    }
+  })();
+  </script>
 </body>
 </html>
