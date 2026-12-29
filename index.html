@@ -2164,12 +2164,15 @@
         ], { duration: DEAL_DURATION_MS, delay: idx * DEAL_STAGGER_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' });
         activeAnimations.push(anim);
         return anim.finished.catch(() => {}).then(() => {
-          try { anim.commitStyles(); } catch (e) {}
           anim.cancel();
+          el.style.opacity = '1';
           el.style.transform = `translate3d(0, 0, 0) rotate(${tilt})`;
         });
       });
       Promise.all(promises).then(() => {
+        cards.forEach(el => {
+          el.style.opacity = '1';
+        });
         activeAnimations = [];
         deckAnchor.classList.remove('is-riffing');
         setShuffleLock(false);
