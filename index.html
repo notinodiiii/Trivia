@@ -602,6 +602,19 @@
       perspective: 1200px;
     }
 
+    /* 手機 Safari（有上下工具列、可用高度細）：卡闊跟可用高度計，
+       保持 2:3 比例置中，唔再壓扁同迫爆按鈕。
+       電腦網頁同手機 PWA 高度夠，唔入呢個 media query，完全唔受影響 */
+    @media (max-width: 600px) and (max-height: 760px) {
+      .flip-scene {
+        width: min(92vw, calc((100dvh - 200px) * 2 / 3));
+        max-height: none;
+      }
+      .modal-outer-actions {
+        width: min(92vw, calc((100dvh - 200px) * 2 / 3));
+      }
+    }
+
     /* 藏書閣撳書脊：多過一張時，卡面後面疊住後面啲卡 */
     .inspect-stack-card {
       display: none;
