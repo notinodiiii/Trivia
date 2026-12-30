@@ -1590,7 +1590,6 @@
       ready: '準備好就開始洗牌啦。',
       dealt: '嚟啦，揀返張。',
       pickRandom: [
-        '揀呢張？算你有眼光。',
         '慢慢揀，我唔趕時間。',
         '今日摸魚摸得幾勤力喎。',
         '揀左唔好後悔啊～',
@@ -1864,8 +1863,8 @@
     /* ===== 老闆閒置瞓覺：30 秒眨眼想瞓，60 秒合埋眼瞓教，篤佢會開眼 ===== */
     const BOSS_EYES_OPEN_SRC = 'sloth-boss.webp';
     const BOSS_EYES_CLOSED_SRC = 'sloth-boss-eyes%20close.webp';
-    const BOSS_SLEEPY_AFTER_MS = 30000;
-    const BOSS_SLEEP_AFTER_MS = 60000;
+    const BOSS_SLEEPY_AFTER_MS = 50000;
+    const BOSS_SLEEP_AFTER_MS = 90000;
     let bossState = 'awake'; /* awake | sleepy | sleeping */
     let bossIdleTimers = [];
     let bossBlinkTimers = [];
@@ -1930,16 +1929,26 @@
       if (!bossIdleEligible() || bossState === 'sleeping') return;
       bossState = 'sleepy';
       setBossEyes(false);
-      /* 30 秒後唔講嘢，三不五時慢速眨眼，營造眼瞓感 */
+      setBossLine(BOSS_LINES.sleepy);
+      /* 50 秒後眨眼越嚟越密：隔 10 秒、7 秒、之後每 4 秒一次；
+         1 分 28、29 秒連眨兩次，接 1 分半合埋眼瞓教 */
       clearBossBlinkTimers();
-      for (let t = 0; t < BOSS_SLEEP_AFTER_MS - BOSS_SLEEPY_AFTER_MS; t += 4500) {
+      [10000, 17000, 21000, 25000, 29000, 33000].forEach(t => {
         bossBlinkTimers.push(setTimeout(() => {
           if (bossState === 'sleepy') setBossEyes(true);
         }, t));
         bossBlinkTimers.push(setTimeout(() => {
           if (bossState === 'sleepy') setBossEyes(false);
         }, t + 800));
-      }
+      });
+      [38000, 39000].forEach(t => {
+        bossBlinkTimers.push(setTimeout(() => {
+          if (bossState === 'sleepy') setBossEyes(true);
+        }, t));
+        bossBlinkTimers.push(setTimeout(() => {
+          if (bossState === 'sleepy') setBossEyes(false);
+        }, t + 400));
+      });
     }
 
     function onBossSleep() {
@@ -1955,8 +1964,9 @@
       if (!bossIdleEligible()) return;
       bossState = 'awake';
       setBossEyes(false);
-      /* 發完牌前 30 秒：每 7 秒隨機講一句，3 秒後消失 */
-      [7000, 14000, 21000, 28000].forEach(delay => {
+      /* 發完牌後隨機對白：講完 3 秒消失，消失後隔 7 秒先下一句，
+         即每 10 秒一句，持續到 50 秒接 sleepy 嗰句 */
+      [10000, 20000, 30000, 40000].forEach(delay => {
         bossIdleTimers.push(setTimeout(() => {
           if (bossIdleEligible() && bossState === 'awake') setBossLine(randomLine());
         }, delay));
