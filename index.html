@@ -2160,28 +2160,28 @@
         modalNotice.classList.remove('show');
         updateInspectChrome();
       };
-      if (prefersReducedMotion() || typeof flipCard.animate !== 'function') {
+      if (prefersReducedMotion() || typeof flipScene.animate !== 'function') {
         applySwitch();
         return;
       }
       isSwitchingInspect = true;
       flipScene.classList.add('is-switching');
-      flipCard.style.transition = 'none';
       const outX = direction > 0 ? -52 : 52;
-      const outAnim = flipCard.animate([
-        { transform: 'translateX(0) rotateZ(0deg) rotateY(180deg)', opacity: 1 },
-        { transform: `translateX(${outX}px) rotateZ(${direction > 0 ? -4 : 4}deg) rotateY(180deg)`, opacity: 0.25 }
+      /* 動畫做喺外層 flipScene，唔好喺 preserve-3d 嘅 flipCard 上面郁 opacity：
+         Safari 會將 3D 壓平，卡面成張消失 */
+      const outAnim = flipScene.animate([
+        { transform: 'translateX(0) rotateZ(0deg)', opacity: 1 },
+        { transform: `translateX(${outX}px) rotateZ(${direction > 0 ? -4 : 4}deg)`, opacity: 0.25 }
       ], { duration: 150, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)', fill: 'forwards' });
       const finishOut = () => {
         applySwitch();
-        const inAnim = flipCard.animate([
-          { transform: `translateX(${-outX}px) rotateZ(${direction > 0 ? 4 : -4}deg) rotateY(180deg)`, opacity: 0.25 },
-          { transform: 'translateX(0) rotateZ(0deg) rotateY(180deg)', opacity: 1 }
+        const inAnim = flipScene.animate([
+          { transform: `translateX(${-outX}px) rotateZ(${direction > 0 ? 4 : -4}deg)`, opacity: 0.25 },
+          { transform: 'translateX(0) rotateZ(0deg)', opacity: 1 }
         ], { duration: 230, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
         const done = () => {
           isSwitchingInspect = false;
           flipScene.classList.remove('is-switching');
-          flipCard.style.transition = '';
           inAnim.cancel(); outAnim.cancel();
         };
         inAnim.onfinish = done;
@@ -2191,7 +2191,6 @@
       outAnim.oncancel = () => {
         isSwitchingInspect = false;
         flipScene.classList.remove('is-switching');
-        flipCard.style.transition = '';
       };
     }
 
