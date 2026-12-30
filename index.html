@@ -34,11 +34,14 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-      /* 設計基準高 784（iPhone 14 扣除底部導覽列 60px）；
-         舞台闊度唔再鎖死 390，而係跟畫面伸展，睇多啲 4:3 extended 底圖兩邊。
-         核心元素一律用「舞台中心 + 設計 px 偏移」定位，唔同型號都唔會同底圖走位。 */
-      --stage-base-w: 390px;
+      /* 舞台唔鎖闊度、鎖比例同中心錨點：
+         設計高度 784px（iPhone 14 扣底部導覽列），舞台闊度 = 完整 extended 底圖 4:3。
+         所有前景（老闆、書脊、掛牌）都以舞台中心做錨點用 px 定位，
+         縮放倍率仍然以 iPhone 14 闊度 390px / 高度 784px 計，邊個細用邊個。
+         寬屏就露到 extended 底圖兩邊；窄屏舞台兩邊俾畫面裁走，
+         中央 390px 範圍同 iPhone 14 完全一樣，書脊同層板相對位置永遠唔變，唔會凌空。 */
       --stage-base-h: 784px;
+      --stage-base-w: calc(var(--stage-base-h) * 4 / 3);
 
       /* 牌疊起點 */
       --deck-center-x: 50%;
@@ -57,9 +60,9 @@
       --bubble-top: 13%;
       --bubble-left: calc(50% + 52.7px);
 
-      --deck-top: 35.2%;
-      --deck-left: calc(50% + 126px);
-      --deck-w: 62px;
+      --deck-top: 34.9%;
+      --deck-left: calc(50% + 124px);
+      --deck-w: 45px;
       --stage-bottom: 18.5%;
 
       /* 卡面頂部花環徽章與 5 分類樹懶倍率 */
@@ -136,16 +139,14 @@
       justify-content: center;
     }
 
-    /* ===== 抽卡櫃檯：高度等比例縮放，闊度跟畫面伸展 ===== */
+    /* ===== 抽卡櫃檯：完整 4:3 舞台 + 中心錨點等比例縮放，寬屏露 extended 兩邊 ===== */
     #viewCounter {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
-      /* 縮放跟以前一樣取細者，保證設計闊度最少 390、核心元素唔會俾裁走；
-         舞台闊度伸展到成個畫面，畫面比例闊過設計時 extended 底圖兩邊會露多啲 */
       --stage-scale: min(
         calc(100vw / 390px),
         calc(var(--stage-avail-h) / 784px)
       );
-      --stage-w: calc(100vw / var(--stage-scale));
+      --stage-w: var(--stage-base-w);
       overflow: hidden;
       touch-action: none;
       padding: 0;
@@ -157,16 +158,17 @@
     }
 
     .game-stage {
-      position: relative;
-      flex: 0 0 auto;
+      position: absolute;
+      left: 50%;
+      top: 50%;
       width: var(--stage-w);
       height: var(--stage-base-h);
-      transform: scale(var(--stage-scale));
+      transform: translate(-50%, -50%) scale(var(--stage-scale));
       transform-origin: center center;
       overflow: hidden;
       background-color: var(--bg);
       background-image: url('table-bg-extended.webp');
-      background-size: auto 100%;
+      background-size: 100% 100%;
       background-position: center center;
       background-repeat: no-repeat;
       box-shadow: 0 0 24px rgba(44, 37, 34, 0.08);
@@ -273,7 +275,7 @@
       -webkit-backdrop-filter: blur(4px);
       transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
       white-space: nowrap;
-      max-width: 90%;
+      max-width: 351px; /* 390px 中央範圍嘅 90%，舞台變闊都唔跟住拉長 */
     }
 
     .speech-bubble.is-hidden {
@@ -367,14 +369,14 @@
     }
 
     /* 八層牌由底到面逐層升高，正面望落去見到一疊牌嘅厚度 */
-    .deck-layer:nth-child(1) { --lx: -1.2px; --ly: 6.3px; --lz: 0px;    --lr: -0.8deg; }
-    .deck-layer:nth-child(2) { --lx: -0.9px; --ly: 5.4px; --lz: 1.4px;  --lr: -0.5deg; }
-    .deck-layer:nth-child(3) { --lx: -0.6px; --ly: 4.5px; --lz: 2.8px;  --lr: -0.3deg; }
-    .deck-layer:nth-child(4) { --lx: -0.3px; --ly: 3.6px; --lz: 4.2px;  --lr: 0deg; }
-    .deck-layer:nth-child(5) { --lx: 0px;    --ly: 2.7px; --lz: 5.6px;  --lr: 0.2deg; }
-    .deck-layer:nth-child(6) { --lx: 0.3px;  --ly: 1.8px; --lz: 7px;    --lr: 0.3deg; }
-    .deck-layer:nth-child(7) { --lx: 0.6px;  --ly: 0.9px; --lz: 8.4px;  --lr: 0.2deg; }
-    .deck-layer:nth-child(8) { --lx: 0.8px;  --ly: 0px;   --lz: 9.8px;  --lr: 0deg; }
+    .deck-layer:nth-child(1) { --lx: -1px;   --ly: 5.25px; --lz: 0px;    --lr: -0.8deg; }
+    .deck-layer:nth-child(2) { --lx: -0.75px; --ly: 4.5px;  --lz: 1.05px; --lr: -0.5deg; }
+    .deck-layer:nth-child(3) { --lx: -0.5px;  --ly: 3.75px; --lz: 2.1px;  --lr: -0.3deg; }
+    .deck-layer:nth-child(4) { --lx: -0.25px; --ly: 3px;    --lz: 3.15px; --lr: 0deg; }
+    .deck-layer:nth-child(5) { --lx: 0px;     --ly: 2.25px; --lz: 4.2px;  --lr: 0.2deg; }
+    .deck-layer:nth-child(6) { --lx: 0.25px;  --ly: 1.5px;  --lz: 5.25px; --lr: 0.3deg; }
+    .deck-layer:nth-child(7) { --lx: 0.5px;   --ly: 0.75px; --lz: 6.3px;  --lr: 0.2deg; }
+    .deck-layer:nth-child(8) { --lx: 0.6px;   --ly: 0px;    --lz: 7.35px; --lr: 0deg; }
 
     .deck-anchor.is-riffing .deck-layer:nth-child(odd) {
       animation: riffleLeft 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 3 both;
@@ -515,11 +517,16 @@
       background: #FAF7F2;
     }
     .grid-mini-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }
-    .grid-mini-badge { position: relative; width: 56%; aspect-ratio: 1 / 1; display: grid; place-items: center; z-index: 1; }
-    .grid-mini-badge img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0.7) sepia(0.55) saturate(1.7) contrast(1.15); mix-blend-mode: multiply; }
+    .grid-mini-badge { position: relative; width: 56%; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; z-index: 1; }
+    .grid-mini-badge img {
+      /* 同卡面徽章一樣 3 倍渲染再縮細，避免部分型號濛；顏色、大小、位置不變 */
+      width: 300%; height: 300%; max-width: none; flex: none;
+      object-fit: contain; transform: scale(calc(1 / 3)); transform-origin: center center;
+      filter: brightness(0.7) sepia(0.55) saturate(1.7) contrast(1.15); mix-blend-mode: multiply;
+    }
     .grid-mini-no { position: relative; z-index: 1; margin-top: -6px; font-family: var(--font-serif); font-size: 6.5px; color: #855A44; }
 
-    /* 3D 翻牌 / 圖鑑詳情浮層 */
+    /* 3D 翻牌 / 藏書閣詳情浮層 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -585,16 +592,41 @@
     .card-nav-btn--next { right: max(2px, calc(50% - 218px)); }
 
     .flip-scene {
+      position: relative;
       width: min(380px, 92vw);
       aspect-ratio: 2 / 3;
       max-height: 76dvh;
       perspective: 1200px;
     }
 
+    /* 藏書閣撳書脊：多過一張時，卡面後面疊住後面啲卡 */
+    .inspect-stack-card {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background-image: url('card-back.webp');
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-elevated);
+      pointer-events: none;
+    }
+    .flip-scene.has-stack .inspect-stack-card--1 {
+      display: block;
+      transform: translate(-11px, 8px) rotate(-3.5deg);
+      opacity: 0.85;
+    }
+    .flip-scene.has-stack-2 .inspect-stack-card--2 {
+      display: block;
+      transform: translate(12px, 11px) rotate(3deg);
+      opacity: 0.62;
+    }
+
     .flip-card {
       width: 100%;
       height: 100%;
       position: relative;
+      z-index: 2;
       transform-style: preserve-3d;
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -690,13 +722,18 @@
     }
 
     .card-category-badge img {
-      width: 100%;
-      height: 100%;
+      /* 以 3 倍尺寸渲染再縮返落嚟：部分型號喺 3D 翻卡＋filter＋blend 之下
+         會用 CSS 像素解像度光柵化令 icon 濛；咁做顏色、大小、位置完全不變，
+         iPhone 14 效果維持一樣，其他型號就唔再濛 */
+      width: 300%;
+      height: 300%;
+      max-width: none;
+      flex: none;
       object-fit: contain;
       object-position: center;
-      transform: scale(var(--icon-scale, var(--icon-scale-default)));
+      transform: scale(calc(var(--icon-scale, var(--icon-scale-default)) / 3));
       transform-origin: center center;
-      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 0.55px #9A6B3F);
+      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 1.65px #9A6B3F);
       mix-blend-mode: multiply;
       pointer-events: none;
       user-select: none;
@@ -839,16 +876,14 @@
     .post-action-btns { display: flex; gap: 10px; justify-content: center; }
     .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
 
-    /* ===== 我的圖鑑／藏書閣：高度等比例縮放，闊度跟畫面伸展 ===== */
+    /* ===== 藏書閣：完整 4:3 舞台 + 中心錨點等比例縮放，寬屏露 extended 兩邊 ===== */
     #viewCollection {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
-      /* 縮放跟以前一樣取細者，保證設計闊度最少 390、核心元素唔會俾裁走；
-         舞台闊度伸展到成個畫面，畫面比例闊過設計時 extended 底圖兩邊會露多啲 */
       --stage-scale: min(
         calc(100vw / 390px),
         calc(var(--stage-avail-h) / 784px)
       );
-      --stage-w: calc(100vw / var(--stage-scale));
+      --stage-w: var(--stage-base-w);
 
       /* 鎖死 iPhone 14 (檔位 1A-2) 座標 */
       --col-shelf-left: calc(50% - 101.4px);
@@ -889,17 +924,18 @@
     }
 
     .bookcase-stage {
-      position: relative;
-      flex: 0 0 auto;
+      position: absolute;
+      left: 50%;
+      top: 50%;
       width: var(--stage-w);
       height: var(--stage-base-h);
-      transform: scale(var(--stage-scale));
+      transform: translate(-50%, -50%) scale(var(--stage-scale));
       transform-origin: center center;
       margin: 0;
       overflow: hidden;
       background-color: var(--bg);
       background-image: url('bookcase-bg-extended.webp');
-      background-size: auto 100%;
+      background-size: 100% 100%;
       background-position: center center;
       background-repeat: no-repeat;
       box-shadow: 0 0 24px rgba(44, 37, 34, 0.08);
@@ -979,11 +1015,10 @@
       --spine-dark: #38121A;
       position: relative;
       flex: 0 0 auto;
-      /* 跟 spine-gold.webp / spine-base.webp 原圖 896:4480 = 1:5 比例，
-         金箔圖案同下方圓位先唔會俾 object-fit 裁走或拉變形 */
+      /* 書脊闊度按每層最多有幾多本嚟分：大分類收滿嗰陣成排啱啱好塞滿書架。
+         金箔圖案層保持原圖 1:5 比例置中，唔會俾拉變形 */
       height: 93%;
-      aspect-ratio: 1 / 5;
-      width: auto;
+      width: var(--spine-w, 17px);
       padding: 0;
       border-radius: 2px 3px 1px 1px;
       overflow: hidden;
@@ -1014,21 +1049,24 @@
 
     /* 只有一至兩本時企直；三本或以上，最右一本向左斜靠住前一本 */
     .book-spine.lean-last {
-      /* 向上補返斜起時底角跌出木板嗰幾 px，書底啱啱好貼住層板面 */
-      transform: translateY(-2.6px) rotate(-7.5deg);
+      /* 向上補返斜起時底角跌出木板嗰幾 px（闊書補多啲），書底貼住層板面 */
+      transform: translateY(calc(var(--spine-w, 17px) * -0.14)) rotate(-7.5deg);
       transform-origin: bottom right;
       margin-left: 5px;
     }
     .book-spine.lean-prev {
-      transform: translateY(-0.9px) rotate(-2.6deg);
+      transform: translateY(calc(var(--spine-w, 17px) * -0.045)) rotate(-2.6deg);
       transform-origin: bottom right;
     }
 
     .spine-base-layer {
       position: absolute;
-      inset: 0;
-      width: 100%;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
       height: 100%;
+      aspect-ratio: 1 / 5;
       object-fit: fill;
       pointer-events: none;
       /* 皮紋只做質感，唔再用奶白底色沖淡深色精裝色 */
@@ -1067,9 +1105,12 @@
 
     .spine-gold-layer {
       position: absolute;
-      inset: 0;
-      width: 100%;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
       height: 100%;
+      aspect-ratio: 1 / 5;
       object-fit: fill;
       mix-blend-mode: normal;
       opacity: 1;
@@ -1091,7 +1132,7 @@
       writing-mode: vertical-rl;
       text-orientation: upright;
       font-family: var(--font-serif);
-      font-size: 8px;
+      font-size: clamp(8px, calc(var(--spine-w, 17px) * 0.42), 11px);
       font-weight: 700;
       line-height: 1;
       letter-spacing: 0.06em;
@@ -1107,7 +1148,7 @@
 
     /* 六字細分類（例如流行文化幕後）縮細少少，唔好頂住上下金箔圖案 */
     .book-spine[data-title-length="6"] .spine-title-text {
-      font-size: 7.2px;
+      font-size: clamp(7.2px, calc(var(--spine-w, 17px) * 0.38), 10px);
       letter-spacing: 0.02em;
     }
 
@@ -1121,7 +1162,7 @@
       flex-direction: column;
       align-items: center;
       font-family: var(--font-serif);
-      font-size: 5.7px;
+      font-size: clamp(5.7px, calc(var(--spine-w, 17px) * 0.3), 8px);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: 0.05em;
@@ -1129,6 +1170,46 @@
       background: transparent;
       pointer-events: none;
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 書脊款式對比（Debug 面板切換，預設 B 款就咁 I）：
+       A = VOL I；B = 就咁 I；C = 書名由頂落到底、唔理金箔框 */
+    body[data-spine-style="roman"] .spine-vol-word { display: none; }
+    /* B 款字體按書脊高度定死、唔跟闊度放大：金箔上下花紋之間淨空位
+       約佔書脊高 53%（約 45px），書名加羅馬數字要一齊入到去，
+       闊書脊（文化層）都唔會頂出上下界。 */
+    body[data-spine-style="roman"] .spine-vol-text {
+      top: 68%;
+      font-size: 7px;
+      line-height: 1;
+    }
+    body[data-spine-style="roman"] .spine-title-text {
+      top: 22.5%;
+      height: 43%;
+      font-size: 7px;
+      letter-spacing: 0.01em;
+    }
+    body[data-spine-style="roman"] .book-spine[data-title-length="4"] .spine-title-text {
+      font-size: 8px;
+      letter-spacing: 0.04em;
+    }
+    body[data-spine-style="roman"] .book-spine[data-title-length="6"] .spine-title-text {
+      font-size: 6px;
+      letter-spacing: 0;
+    }
+    body[data-spine-style="full-title"] .spine-gold-layer { opacity: 0.16; }
+    body[data-spine-style="full-title"] .spine-vol-text { display: none; }
+    body[data-spine-style="full-title"] .spine-icon-layer { opacity: 0.35; }
+    body[data-spine-style="full-title"] .spine-title-text {
+      top: 3%;
+      height: 94%;
+      font-size: clamp(9px, calc(var(--spine-w, 17px) * 0.48), 12px);
+      letter-spacing: 0.62em;
+    }
+    body[data-spine-style="full-title"] .book-spine[data-title-length="4"] .spine-title-text { letter-spacing: 0.98em; }
+    body[data-spine-style="full-title"] .book-spine[data-title-length="6"] .spine-title-text {
+      font-size: clamp(8.5px, calc(var(--spine-w, 17px) * 0.44), 11px);
+      letter-spacing: 0.42em;
     }
 
     .bookcase-anchor {
@@ -1250,6 +1331,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
+      max-width: min(100vw, calc((100dvh - 60px - var(--safe-bottom)) * 4 / 3)); /* 跟舞台可見闊度，手機版即係全闊 */
       height: calc(60px + var(--safe-bottom));
       padding-bottom: var(--safe-bottom);
       background: rgba(250, 247, 242, 0.94);
@@ -1279,7 +1361,7 @@
     .nav-icon { width: 22px; height: 22px; }
   </style>
 </head>
-<body>
+<body data-spine-style="roman">
   <div class="app-shell" id="appShell">
     <!-- 分頁 1：抽卡櫃檯 -->
     <main id="viewCounter" class="view-section active">
@@ -1326,13 +1408,13 @@
           <div class="done-panel" id="donePanel" style="display:none;">
             <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--primary);" id="doneTitle">今日收舖</div>
             <p id="doneDesc">五張額度已經用晒，聽日再嚟摸魚啦。</p>
-            <button class="btn-secondary" id="btnGoCollection">去睇我嘅圖鑑</button>
+            <button class="btn-secondary" id="btnGoCollection">去藏書閣</button>
           </div>
         </section>
       </div>
     </main>
 
-    <!-- 分頁 2：我的圖鑑／藏書閣 -->
+    <!-- 分頁 2：藏書閣 -->
     <main id="viewCollection" class="view-section">
       <div class="bookcase-stage" id="bookcaseStage">
         <div class="bookcase-top-plaque" id="albumProgressText">已收錄 0 / 200</div>
@@ -1366,12 +1448,12 @@
         </svg>
         <span>抽卡櫃檯</span>
       </button>
-      <button class="nav-item" id="navCollection" aria-label="我的圖鑑">
+      <button class="nav-item" id="navCollection" aria-label="藏書閣">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
         </svg>
-        <span>我的圖鑑</span>
+        <span>藏書閣</span>
       </button>
     </nav>
   </div>
@@ -1387,12 +1469,14 @@
     </div>
   </div>
 
-  <!-- 3D 翻牌 / 圖鑑詳情浮層 -->
+  <!-- 3D 翻牌 / 藏書閣詳情浮層 -->
   <div class="modal-backdrop" id="cardModal">
     <div class="owned-count" id="ownedCount" aria-live="polite"></div>
     <button class="card-nav-btn card-nav-btn--prev" id="btnPrevCard" type="button" aria-label="上一張收藏卡">‹</button>
     <button class="card-nav-btn card-nav-btn--next" id="btnNextCard" type="button" aria-label="下一張收藏卡">›</button>
     <div class="flip-scene" id="flipScene">
+      <div class="inspect-stack-card inspect-stack-card--2" aria-hidden="true"></div>
+      <div class="inspect-stack-card inspect-stack-card--1" aria-hidden="true"></div>
       <div class="flip-card" id="flipCard">
         <div class="flip-face flip-back">
           <img class="flip-back-img" src="card-back.webp" alt="慢半拍卡背" draggable="false" />
@@ -1998,6 +2082,9 @@
       const canSwitch = hasContext && inspectContext.cards.length > 1;
       btnPrevCard.classList.toggle('show', canSwitch);
       btnNextCard.classList.toggle('show', canSwitch);
+      /* 多過一張先喺卡面後面疊卡；三張或以上疊兩張喺後面 */
+      flipScene.classList.toggle('has-stack', canSwitch);
+      flipScene.classList.toggle('has-stack-2', hasContext && inspectContext.cards.length > 2);
     }
 
     function openDrawCard(slotIdx) {
@@ -2041,22 +2128,42 @@
       cardModal.classList.add('open');
     }
 
-    /* 書脊入面左右切換同一細分類嘅收藏卡（循環切換） */
+    /* 書脊入面左右切換同一細分類嘅收藏卡（循環切換）：
+       舊卡向一邊滑走、新卡由另一邊入嚟，似換咗一張卡咁 */
+    let isSwitchingInspect = false;
     function switchInspectCard(direction) {
-      if (!inspectContext || inspectContext.cards.length < 2) return;
-      const total = inspectContext.cards.length;
-      inspectContext.index = (inspectContext.index + direction + total) % total;
-      const card = inspectContext.cards[inspectContext.index];
-      activeCard = card;
-      setCardFace(card);
-      modalNotice.classList.remove('show');
-      updateInspectChrome();
-      if (!prefersReducedMotion() && typeof flipScene.animate === 'function') {
-        flipScene.animate([
-          { transform: `translateX(${direction > 0 ? 18 : -18}px)`, opacity: 0.55 },
-          { transform: 'translateX(0)', opacity: 1 }
-        ], { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      if (!inspectContext || inspectContext.cards.length < 2 || isSwitchingInspect) return;
+      const applySwitch = () => {
+        const total = inspectContext.cards.length;
+        inspectContext.index = (inspectContext.index + direction + total) % total;
+        const card = inspectContext.cards[inspectContext.index];
+        activeCard = card;
+        setCardFace(card);
+        modalNotice.classList.remove('show');
+        updateInspectChrome();
+      };
+      if (prefersReducedMotion() || typeof flipCard.animate !== 'function') {
+        applySwitch();
+        return;
       }
+      isSwitchingInspect = true;
+      const outX = direction > 0 ? -52 : 52;
+      const outAnim = flipCard.animate([
+        { transform: 'translateX(0) rotateZ(0deg) rotateY(180deg)', opacity: 1 },
+        { transform: `translateX(${outX}px) rotateZ(${direction > 0 ? -4 : 4}deg) rotateY(180deg)`, opacity: 0.25 }
+      ], { duration: 150, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)', fill: 'forwards' });
+      const finishOut = () => {
+        applySwitch();
+        const inAnim = flipCard.animate([
+          { transform: `translateX(${-outX}px) rotateZ(${direction > 0 ? 4 : -4}deg) rotateY(180deg)`, opacity: 0.25 },
+          { transform: 'translateX(0) rotateZ(0deg) rotateY(180deg)', opacity: 1 }
+        ], { duration: 230, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+        const done = () => { isSwitchingInspect = false; inAnim.cancel(); outAnim.cancel(); };
+        inAnim.onfinish = done;
+        inAnim.oncancel = done;
+      };
+      outAnim.onfinish = finishOut;
+      outAnim.oncancel = () => { isSwitchingInspect = false; };
     }
 
     function markSlotDrawn(idx, card, status = 'saved') {
@@ -2220,13 +2327,21 @@
       });
     }
 
+    /* Debug 滿架預覽：唔寫入存檔，淨係俾你睇收滿嗰陣成排書塞滿嘅效果 */
+    let collectionPreviewFull = false;
+
     function renderCollection() {
-      albumProgressText.textContent = `已收錄 ${state.savedCards.length} / ${TOTAL_SLOTS}`;
+      const savedForRender = collectionPreviewFull
+        ? ACTIVE_CARDS.map(card => ({ id: card.id, count: 1 }))
+        : state.savedCards;
+      albumProgressText.textContent = collectionPreviewFull
+        ? `已收錄 ${TOTAL_SLOTS} / ${TOTAL_SLOTS}（滿架預覽）`
+        : `已收錄 ${state.savedCards.length} / ${TOTAL_SLOTS}`;
 
       const dislikeCount = state.dislikedIds.length;
       trashBinImg.src = getTrashImageByCount(dislikeCount);
 
-      const savedCardsData = state.savedCards
+      const savedCardsData = savedForRender
         .map(s => ({ saved: s, card: findCardById(s.id) }))
         .filter(x => x.card);
 
@@ -2270,6 +2385,17 @@
           }
         });
 
+        /* 呢層最多可以有幾多本書脊：每個細分類嘅卡數除 5 向上取整加埋。
+           書脊闊度就按呢個數分勻成層闊度，收滿嗰陣成排啱啱好塞滿。 */
+        const maxVolumes = CATEGORIES
+          .filter(c => c.mainCategory === mainLabel)
+          .reduce((sum, c) => {
+            const subCardCount = ACTIVE_CARDS.filter(card => card.subCategory === c.subCategory).length;
+            return sum + Math.max(1, Math.ceil(subCardCount / CARDS_PER_VOLUME));
+          }, 0) || volumes.length || 1;
+        const shelfContentWidth = 202.8 * (1 - 0.012 * 2);
+        const spineWidth = (shelfContentWidth - 2 * (maxVolumes - 1) - 5) / maxVolumes;
+
         volumes.forEach((vol, idx) => {
           const spine = document.createElement('button');
           spine.type = 'button';
@@ -2286,7 +2412,10 @@
           spine.style.setProperty('--spine-dark', colors.dark);
 
           const iconCfg = CATEGORY_ICON_MAP[cfg.key];
-          spine.style.setProperty('--spine-icon-w', iconCfg.spineIcon.w);
+          spine.style.setProperty('--spine-w', `${spineWidth.toFixed(2)}px`);
+          /* icon 大細跟金箔圖案層（書脊高 ÷ 5）計，闊書都唔會超出圓位 */
+          const ornamentWidth = (784 * 0.122 * 0.93) / 5;
+          spine.style.setProperty('--spine-icon-w', `${(ornamentWidth * parseFloat(iconCfg.spineIcon.w) / 100).toFixed(2)}px`);
           spine.style.setProperty('--spine-icon-x', iconCfg.spineIcon.x);
           spine.style.setProperty('--spine-icon-y', iconCfg.spineIcon.y);
 
@@ -2300,7 +2429,7 @@
             <img class="spine-icon-layer" src="${iconCfg.src}" alt="" draggable="false" />
             <img class="spine-gold-layer" src="spine-gold.webp" alt="" draggable="false" />
             <span class="spine-title-text">${escapeHtml(vol.subCategory)}</span>
-            <span class="spine-vol-text"><span>VOL</span><span>${toRoman(vol.volume)}</span></span>
+            <span class="spine-vol-text"><span class="spine-vol-word">VOL</span><span>${toRoman(vol.volume)}</span></span>
           `;
           spine.addEventListener('click', () => {
             /* 由呢卷第一張開始，之後可以左右切換同一細分類全部收藏卡；
@@ -2406,6 +2535,25 @@
     navCollection.addEventListener('click', () => switchTab('collection'));
     btnGoCollection.addEventListener('click', () => switchTab('collection'));
 
+    window.toggleFullShelfPreview = function () {
+      collectionPreviewFull = !collectionPreviewFull;
+      if (collectionPreviewFull) {
+        switchTab('collection');
+      } else {
+        renderCollection();
+      }
+      return collectionPreviewFull;
+    };
+
+    /* 書脊款式對比：'vol' = VOL I、'roman' = 就咁 I、'full-title' = 書名頂到底 */
+    window.setSpineStyle = function (style, preview = false) {
+      const next = ['vol', 'roman', 'full-title'].includes(style) ? style : 'vol';
+      document.body.dataset.spineStyle = next;
+      renderCollection();
+      if (preview) switchTab('collection');
+      return next;
+    };
+
     updateQuotaUI();
     renderCollection();
     if (state.drawnTodayCount >= DAILY_LIMIT || getAvailablePool().length === 0) {
@@ -2476,6 +2624,13 @@
       <input id="dbg-bottom" type="range" min="-20" max="60" step="0.5" value="6.5" />
     </div>
     <button id="dbg-copy">一鍵複製 CSS 數值</button>
+    <button id="dbg-full-shelf" type="button" style="width:100%; padding:7px; margin-top:6px; border:1px solid #9E473B; border-radius:6px; background:transparent; color:#9E473B; cursor:pointer; font-weight:bold;">📚 滿架預覽開／關（唔影響存檔）</button>
+    <div class="dbg-section">書脊款式對比</div>
+    <div style="display:flex; gap:6px;">
+      <button class="dbg-spine-style" data-style="vol" type="button" style="flex:1; padding:7px 2px; border:1px solid #9E473B; border-radius:6px; background:transparent; color:#9E473B; cursor:pointer; font-weight:bold;">A：VOL I</button>
+      <button class="dbg-spine-style" data-style="roman" type="button" style="flex:1; padding:7px 2px; border:1px solid #9E473B; border-radius:6px; background:transparent; color:#9E473B; cursor:pointer; font-weight:bold;">B：就咁 I</button>
+      <button class="dbg-spine-style" data-style="full-title" type="button" style="flex:1; padding:7px 2px; border:1px solid #9E473B; border-radius:6px; background:transparent; color:#9E473B; cursor:pointer; font-weight:bold;">C：書名頂到底</button>
+    </div>
     <button id="dbg-clear-storage" type="button">🧹 清空 localStorage</button>
   </div>
 
@@ -2553,6 +2708,18 @@
         setTimeout(() => btn.textContent = '一鍵複製 CSS 數值', 1800);
       });
     };
+
+    const fullShelfBtn = document.getElementById('dbg-full-shelf');
+    if (fullShelfBtn) {
+      fullShelfBtn.onclick = () => {
+        if (typeof window.toggleFullShelfPreview === 'function') window.toggleFullShelfPreview();
+      };
+    }
+    document.querySelectorAll('.dbg-spine-style').forEach(btn => {
+      btn.onclick = () => {
+        if (typeof window.setSpineStyle === 'function') window.setSpineStyle(btn.dataset.style, true);
+      };
+    });
 
     const clearBtn = document.getElementById('dbg-clear-storage');
     if (clearBtn) {
