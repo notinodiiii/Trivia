@@ -12,6 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="冷知識抽卡" />
   <meta name="theme-color" content="#FAF7F2" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="preload" as="image" href="./card-front-rubbish.webp" />
 
   <!-- Google Fonts: Noto Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -653,31 +654,17 @@
       transform: rotateY(180deg);
     }
 
-    /* 廢紙簍入面張卡：皺紋紋 + 甩色，似俾人揸皺咗咁 */
+    /* 廢紙簍入面張卡：用皺紋甩色版卡面圖 */
     .flip-scene.is-trashed .flip-front {
-      filter: saturate(0.42) contrast(0.92) brightness(1.06) sepia(0.28);
+      background-image: url('./card-front-rubbish.webp');
     }
-    .flip-scene.is-trashed .flip-front::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-      mix-blend-mode: overlay;
-      opacity: 0.85;
-      background:
-        repeating-linear-gradient(24deg, rgba(255,255,255,0.20) 0 2px, rgba(70,45,25,0.20) 3px 5px, transparent 6px 17px),
-        repeating-linear-gradient(-38deg, rgba(255,255,255,0.16) 0 2px, rgba(70,45,25,0.18) 3px 4px, transparent 5px 23px),
-        repeating-linear-gradient(83deg, rgba(70,45,25,0.14) 0 1px, transparent 2px 13px),
-        radial-gradient(ellipse 70% 45% at 28% 22%, rgba(255,255,255,0.28), transparent 65%),
-        radial-gradient(ellipse 60% 40% at 76% 82%, rgba(60,38,20,0.26), transparent 65%);
-    }
+    .flip-scene.is-trashed .flip-front-bg-img { opacity: 0; }
+    .flip-scene.is-trashed .card-title,
+    .flip-scene.is-trashed .card-body,
+    .flip-scene.is-trashed .card-footer-meta { opacity: 0.82; }
     .trash-modal-body .col-card {
       filter: saturate(0.55) sepia(0.22) brightness(1.03);
-      background:
-        repeating-linear-gradient(24deg, rgba(255,255,255,0.35) 0 2px, rgba(120,90,60,0.10) 3px 5px, transparent 6px 19px),
-        repeating-linear-gradient(-38deg, rgba(120,90,60,0.08) 0 2px, transparent 3px 23px),
-        #F6F0E4;
+      background: #F6F0E4;
     }
 
     /* 書脊入面換卡：唔顯示卡背同後面疊卡，直接換另一張卡面 */
@@ -895,7 +882,8 @@
 
     .modal-outer-actions .btn-save { background: var(--primary); color: #FAF7F2; border: 1.5px solid var(--primary); }
     .modal-outer-actions .btn-skip { background: #FAF7F2; color: var(--text-main); border: 1.5px solid rgba(235, 202, 168, 0.85); }
-    .modal-outer-actions .btn-close-modal { width: 100%; background: var(--primary); color: #FAF7F2; border: none; }
+    .modal-outer-actions .btn-close-modal { flex: 1; background: var(--primary); color: #FAF7F2; border: none; }
+    .modal-outer-actions .btn-restore-card { flex: 1; background: #FAF7F2; color: var(--primary); border: 1.5px solid var(--primary); }
 
     .card-notice {
       font-size: 12px;
@@ -1550,6 +1538,7 @@
       <button class="btn-skip" id="btnSkipCard">無興趣</button>
     </div>
     <div class="modal-outer-actions" id="modalInspectActions" style="display:none;">
+      <button class="btn-restore-card" id="btnRestoreCard" type="button" style="display:none;">執返收藏</button>
       <button class="btn-close-modal" id="btnCloseInspect">關閉卡面</button>
     </div>
 
@@ -1800,6 +1789,7 @@
     const btnSaveCard = document.getElementById('btnSaveCard');
     const btnSkipCard = document.getElementById('btnSkipCard');
     const btnCloseInspect = document.getElementById('btnCloseInspect');
+    const btnRestoreCard = document.getElementById('btnRestoreCard');
     const ownedCount = document.getElementById('ownedCount');
     const btnPrevCard = document.getElementById('btnPrevCard');
     const btnNextCard = document.getElementById('btnNextCard');
@@ -2129,7 +2119,10 @@
 
     function updateInspectChrome() {
       const hasContext = !!(inspectContext && inspectContext.cards.length > 0);
-      if (hasContext) {
+      if (hasContext && inspectContext.trashed) {
+        ownedCount.textContent = '';
+        ownedCount.classList.remove('show');
+      } else if (hasContext) {
         /* 已擁有係指眼前呢張卡有幾張（重複卡會計 2），唔係成個細分類總數 */
         const currentCard = inspectContext.cards[inspectContext.index];
         const saved = state.savedCards.find(item => item.id === currentCard.id);
@@ -2170,7 +2163,7 @@
 
     function setInspectFlip(card, context) {
       /* 未擁有嘅卡顯示卡背；已擁有顯示卡面。唔好俾翻卡 transition 插手 */
-      const owned = !context || state.savedCards.some(item => item.id === card.id);
+      const owned = !context || context.trashed || state.savedCards.some(item => item.id === card.id);
       flipCard.style.transition = 'none';
       flipCard.classList.toggle('is-flipped', owned);
       void flipCard.offsetWidth;
@@ -2195,6 +2188,7 @@
       postActionBar.classList.remove('show');
       flipScene.style.display = 'block';
       flipScene.classList.toggle('is-trashed', trashed);
+      btnRestoreCard.style.display = trashed ? 'block' : 'none';
       setInspectFlip(card, context);
       cardModal.classList.add('open');
     }
@@ -2567,8 +2561,30 @@
     });
 
     trashBinBtn.addEventListener('click', () => {
-      renderTrashModal();
-      trashModal.classList.add('open');
+      /* 撳垃圾桶直接出卡面，唔經廢紙簍總覽；左右可以換其他丟棄卡 */
+      const dislikeCards = ACTIVE_CARDS.filter(c => state.dislikedIds.includes(c.id));
+      if (dislikeCards.length === 0) { bounceTrashBin(); return; }
+      openInspectCard(dislikeCards[0], '', {
+        cards: dislikeCards,
+        index: 0,
+        subCategory: '廢紙簍',
+        trashed: true
+      }, true);
+    });
+
+    /* 3 執返收藏：移出廢紙簍，仲有其他丟棄卡就跳去下一張，冇就關閉 */
+    btnRestoreCard.addEventListener('click', () => {
+      if (!activeCard) return;
+      const oldIndex = inspectContext ? inspectContext.index : 0;
+      removeDislike(activeCard.id);
+      const remaining = ACTIVE_CARDS.filter(c => state.dislikedIds.includes(c.id));
+      if (remaining.length === 0) { closeModal(); return; }
+      const nextIndex = Math.min(oldIndex, remaining.length - 1);
+      inspectContext = { cards: remaining, index: nextIndex, subCategory: '廢紙簍', trashed: true };
+      activeCard = remaining[nextIndex];
+      setCardFace(activeCard);
+      setInspectFlip(activeCard, inspectContext);
+      updateInspectChrome();
     });
     btnCloseTrashModal.addEventListener('click', () => trashModal.classList.remove('open'));
     trashModal.addEventListener('click', (e) => {
