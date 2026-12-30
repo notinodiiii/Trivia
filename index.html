@@ -34,7 +34,9 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-      /* 鎖死 iPhone 14 基準比例 (390 x 844，扣除底部導覽列 60px 後舞台為 390 x 784) */
+      /* 設計基準高 784（iPhone 14 扣除底部導覽列 60px）；
+         舞台闊度唔再鎖死 390，而係跟畫面伸展，睇多啲 4:3 extended 底圖兩邊。
+         核心元素一律用「舞台中心 + 設計 px 偏移」定位，唔同型號都唔會同底圖走位。 */
       --stage-base-w: 390px;
       --stage-base-h: 784px;
 
@@ -45,24 +47,23 @@
 
       /* ===== 固定 iPhone 14 抽卡櫃檯座標 ===== */
       --sign-top: 1.5%;
-      --sign-left: -0.5%;
-      --sign-w: 43.5%;
-      
+      --sign-left: calc(50% - 197px);
+      --sign-w: 169.7px;
+
       --boss-top: 14.5%;
-      --boss-left: 38%;
-      --boss-w: 51%;
-      
+      --boss-left: calc(50% - 46.8px);
+      --boss-w: 198.9px;
+
       --bubble-top: 13%;
-      --bubble-left: 63.5%;
-      
-      --deck-top: 35.5%;
-      --deck-left: 84.8%;
-      --deck-w: 12%;
-      --stage-side: 2%;
+      --bubble-left: calc(50% + 52.7px);
+
+      --deck-top: 35.2%;
+      --deck-left: calc(50% + 126px);
+      --deck-w: 62px;
       --stage-bottom: 18.5%;
 
       /* 卡面頂部花環徽章與 5 分類樹懶倍率 */
-      --card-front-bg: url('./card-front.jpg');
+      --card-front-bg: url('./card-front.webp');
       --badge-top: 12.5%;
       --badge-size: 18%;
       --icon-scale-history: 1;
@@ -73,8 +74,8 @@
       --icon-scale-default: 1;
 
       /* ===== 固定 iPhone 14 藏書閣 5 層書架內籠與廢紙簍座標 ===== */
-      --shelf-left: 15.2%;
-      --shelf-width: 52%;
+      --shelf-left: calc(50% - 135.7px);
+      --shelf-width: 202.8px;
       --shelf-height: 12.2%;
       --shelf-1-top: 20%;
       --shelf-2-top: 32.3%;
@@ -135,13 +136,16 @@
       justify-content: center;
     }
 
-    /* ===== 抽卡櫃檯：鎖死 iPhone 14 比例舞台 + 等比例縮放置中 ===== */
+    /* ===== 抽卡櫃檯：高度等比例縮放，闊度跟畫面伸展 ===== */
     #viewCounter {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
+      /* 縮放跟以前一樣取細者，保證設計闊度最少 390、核心元素唔會俾裁走；
+         舞台闊度伸展到成個畫面，畫面比例闊過設計時 extended 底圖兩邊會露多啲 */
       --stage-scale: min(
         calc(100vw / 390px),
         calc(var(--stage-avail-h) / 784px)
       );
+      --stage-w: calc(100vw / var(--stage-scale));
       overflow: hidden;
       touch-action: none;
       padding: 0;
@@ -155,14 +159,13 @@
     .game-stage {
       position: relative;
       flex: 0 0 auto;
-      width: var(--stage-base-w);
+      width: var(--stage-w);
       height: var(--stage-base-h);
-      container-type: inline-size;
       transform: scale(var(--stage-scale));
       transform-origin: center center;
       overflow: hidden;
       background-color: var(--bg);
-      background-image: url('table-bg-extended.jpg');
+      background-image: url('table-bg-extended.webp');
       background-size: auto 100%;
       background-position: center center;
       background-repeat: no-repeat;
@@ -207,7 +210,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'LXGW WenKai TC', var(--font-serif);
-      font-size: clamp(10px, 2.8cqw, 26px);
+      font-size: 11px;
       font-weight: 700;
       line-height: 1.2;
       color: #4A2B1D;
@@ -258,7 +261,7 @@
       border-radius: 14px;
       padding: 6px 14px;
       font-family: var(--font-serif);
-      font-size: clamp(10.5px, 3cqw, 13.5px);
+      font-size: 11.7px;
       line-height: 1.38;
       color: #4A372F;
       box-shadow: 0 4px 12px rgba(74, 55, 47, 0.12);
@@ -307,8 +310,8 @@
       left: var(--deck-left);
       width: var(--deck-w);
       aspect-ratio: 2 / 3;
-      /* 跟櫃檯枱面同一透視：成疊牌平放喺枱面，唔再直立浮喺平面 */
-      transform: translate3d(-50%, -50%, 0) perspective(340px) rotateZ(-7deg) rotateX(64deg);
+      /* 正面平放喺櫃檯枱面：唔打斜，牌面朝上、正面見到牌疊厚度 */
+      transform: translate3d(-50%, -50%, 0) perspective(430px) rotateX(58deg);
       transform-origin: center center;
       transform-style: preserve-3d;
       z-index: 3;
@@ -336,11 +339,10 @@
       inset: 0;
       border-radius: 5px;
       overflow: hidden;
-      box-shadow:
-        0 1px 0 rgba(250, 238, 218, 0.85),
-        0 2px 0 rgba(196, 158, 118, 0.75),
-        0 3px 6px rgba(20, 8, 5, 0.38);
-      border: 1px solid rgba(235, 202, 168, 0.55);
+      /* 牌邊奶白紙色，層層疊起先見到正面厚度 */
+      background: #F1E3C8;
+      box-shadow: 0 1px 2px rgba(20, 8, 5, 0.35);
+      border: 1px solid rgba(214, 186, 148, 0.9);
       transform: translate3d(var(--lx, 0px), var(--ly, 0px), var(--lz, 0px)) rotate(var(--lr, 0deg));
     }
 
@@ -364,10 +366,15 @@
       pointer-events: none;
     }
 
-    .deck-layer:nth-child(1) { --lx: -1.6px; --ly: 1.5px; --lz: 0px; --lr: -1.6deg; }
-    .deck-layer:nth-child(2) { --lx: -0.8px; --ly: 0.8px; --lz: 1.5px; --lr: -0.7deg; }
-    .deck-layer:nth-child(3) { --lx: 0.5px; --ly: -0.4px; --lz: 3px; --lr: 0.8deg; }
-    .deck-layer:nth-child(4) { --lx: 1.3px; --ly: -1px; --lz: 4.5px; --lr: 1.7deg; }
+    /* 八層牌由底到面逐層升高，正面望落去見到一疊牌嘅厚度 */
+    .deck-layer:nth-child(1) { --lx: -1.2px; --ly: 6.3px; --lz: 0px;    --lr: -0.8deg; }
+    .deck-layer:nth-child(2) { --lx: -0.9px; --ly: 5.4px; --lz: 1.4px;  --lr: -0.5deg; }
+    .deck-layer:nth-child(3) { --lx: -0.6px; --ly: 4.5px; --lz: 2.8px;  --lr: -0.3deg; }
+    .deck-layer:nth-child(4) { --lx: -0.3px; --ly: 3.6px; --lz: 4.2px;  --lr: 0deg; }
+    .deck-layer:nth-child(5) { --lx: 0px;    --ly: 2.7px; --lz: 5.6px;  --lr: 0.2deg; }
+    .deck-layer:nth-child(6) { --lx: 0.3px;  --ly: 1.8px; --lz: 7px;    --lr: 0.3deg; }
+    .deck-layer:nth-child(7) { --lx: 0.6px;  --ly: 0.9px; --lz: 8.4px;  --lr: 0.2deg; }
+    .deck-layer:nth-child(8) { --lx: 0.8px;  --ly: 0px;   --lz: 9.8px;  --lr: 0deg; }
 
     .deck-anchor.is-riffing .deck-layer:nth-child(odd) {
       animation: riffleLeft 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 3 both;
@@ -392,8 +399,8 @@
 
     .stage-area {
       position: absolute;
-      left: var(--stage-side);
-      right: var(--stage-side);
+      left: calc(50% - 187.2px);
+      width: 374.4px;
       bottom: var(--stage-bottom);
       display: flex;
       flex-direction: column;
@@ -405,8 +412,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      gap: 2cqw;
-      padding: 2.2cqw 1cqw 0;
+      gap: 7.8px;
+      padding: 8.6px 3.9px 0;
     }
     .deck-toolbar.show { display: flex; }
 
@@ -467,8 +474,8 @@
     .card-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 2.2cqw 1.6cqw;
-      padding: 0 0.5cqw 1cqw;
+      gap: 8.6px 6.2px;
+      padding: 0 2px 3.9px;
       align-content: end;
       width: 100%;
     }
@@ -510,7 +517,7 @@
     .grid-mini-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }
     .grid-mini-badge { position: relative; width: 56%; aspect-ratio: 1 / 1; display: grid; place-items: center; z-index: 1; }
     .grid-mini-badge img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0.7) sepia(0.55) saturate(1.7) contrast(1.15); mix-blend-mode: multiply; }
-    .grid-mini-no { position: relative; z-index: 1; margin-top: -6px; font-family: var(--font-serif); font-size: clamp(6.5px, 1.5cqw, 8.5px); color: #855A44; }
+    .grid-mini-no { position: relative; z-index: 1; margin-top: -6px; font-family: var(--font-serif); font-size: 6.5px; color: #855A44; }
 
     /* 3D 翻牌 / 圖鑑詳情浮層 */
     .modal-backdrop {
@@ -832,33 +839,36 @@
     .post-action-btns { display: flex; gap: 10px; justify-content: center; }
     .post-action-btns button { flex: 1; padding: 10px 12px; font-size: 14px; }
 
-    /* ===== 我的圖鑑／藏書閣：鎖死 iPhone 14 比例舞台 + 等比例縮放置中 ===== */
+    /* ===== 我的圖鑑／藏書閣：高度等比例縮放，闊度跟畫面伸展 ===== */
     #viewCollection {
       --stage-avail-h: calc(100dvh - 60px - var(--safe-bottom));
+      /* 縮放跟以前一樣取細者，保證設計闊度最少 390、核心元素唔會俾裁走；
+         舞台闊度伸展到成個畫面，畫面比例闊過設計時 extended 底圖兩邊會露多啲 */
       --stage-scale: min(
         calc(100vw / 390px),
         calc(var(--stage-avail-h) / 784px)
       );
+      --stage-w: calc(100vw / var(--stage-scale));
 
       /* 鎖死 iPhone 14 (檔位 1A-2) 座標 */
-      --col-shelf-left: 24%;
-      --col-shelf-width: 52%;
+      --col-shelf-left: calc(50% - 101.4px);
+      --col-shelf-width: 202.8px;
       --col-shelf-1-top: 23.5%;
       --col-anchor-bottom: 13.5%;
-      --col-trash-left: 94%;
+      --col-trash-left: 190.6px;
       --col-trash-bottom: -18.5%;
-      --col-trash-width: 47%;
+      --col-trash-width: 95.3px;
 
       --col-top-plaque-top: 14.2%;
       --col-top-plaque-left: 50%;
-      --col-top-plaque-width: 47%;
+      --col-top-plaque-width: 183.3px;
       --col-top-plaque-height: 6%;
-      --col-top-plaque-font: clamp(10px, 3cqw, 13px);
+      --col-top-plaque-font: 11.7px;
 
       --col-shelf-plaque-left: 50%;
-      --col-shelf-plaque-width: 28%;
+      --col-shelf-plaque-width: 109.2px;
       --col-shelf-plaque-height: 3%;
-      --col-shelf-plaque-font: clamp(7.5px, 2.2cqw, 10px);
+      --col-shelf-plaque-font: 8.6px;
       --plaque-1-top: 31%;
       --plaque-2-top: 43.3%;
       --plaque-3-top: 55.8%;
@@ -881,15 +891,14 @@
     .bookcase-stage {
       position: relative;
       flex: 0 0 auto;
-      width: var(--stage-base-w);
+      width: var(--stage-w);
       height: var(--stage-base-h);
-      container-type: inline-size;
       transform: scale(var(--stage-scale));
       transform-origin: center center;
       margin: 0;
       overflow: hidden;
       background-color: var(--bg);
-      background-image: url('bookcase-bg-extended.jpg');
+      background-image: url('bookcase-bg-extended.webp');
       background-size: auto 100%;
       background-position: center center;
       background-repeat: no-repeat;
@@ -921,7 +930,7 @@
       left: var(--col-top-plaque-left);
       width: var(--col-top-plaque-width);
       height: var(--col-top-plaque-height);
-      background-image: url('./nameplate.png');
+      background-image: url('./nameplate.webp');
       z-index: 6;
       font-size: var(--col-top-plaque-font);
       letter-spacing: 0.08em;
@@ -932,7 +941,7 @@
       left: var(--col-shelf-plaque-left);
       width: var(--col-shelf-plaque-width);
       height: var(--col-shelf-plaque-height);
-      background-image: url('./small_nameplate.png');
+      background-image: url('./small_nameplate.webp');
       z-index: 5;
       font-size: var(--col-shelf-plaque-font);
       padding: 0 10px;
@@ -970,7 +979,7 @@
       --spine-dark: #38121A;
       position: relative;
       flex: 0 0 auto;
-      /* 跟 spine-gold.png / spine-base.png 原圖 896:4480 = 1:5 比例，
+      /* 跟 spine-gold.webp / spine-base.webp 原圖 896:4480 = 1:5 比例，
          金箔圖案同下方圓位先唔會俾 object-fit 裁走或拉變形 */
       height: 93%;
       aspect-ratio: 1 / 5;
@@ -1005,12 +1014,13 @@
 
     /* 只有一至兩本時企直；三本或以上，最右一本向左斜靠住前一本 */
     .book-spine.lean-last {
-      transform: rotate(-8deg);
+      /* 向上補返斜起時底角跌出木板嗰幾 px，書底啱啱好貼住層板面 */
+      transform: translateY(-2.6px) rotate(-7.5deg);
       transform-origin: bottom right;
       margin-left: 5px;
     }
     .book-spine.lean-prev {
-      transform: rotate(-2.6deg);
+      transform: translateY(-0.9px) rotate(-2.6deg);
       transform-origin: bottom right;
     }
 
@@ -1038,7 +1048,7 @@
         linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 26%, rgba(255, 233, 190, 0.13) 50%, transparent 74%, rgba(0, 0, 0, 0.5));
     }
 
-    /* 分類樹懶 icon：中心對準 spine-gold.png 下方圓位
+    /* 分類樹懶 icon：中心對準 spine-gold.webp 下方圓位
        （原圖圓心約 x 50%、y 87.5%，內圓直徑約書脊闊度 50%） */
     .spine-icon-layer {
       position: absolute;
@@ -1081,7 +1091,7 @@
       writing-mode: vertical-rl;
       text-orientation: upright;
       font-family: var(--font-serif);
-      font-size: clamp(7.5px, 2.05cqw, 8.5px);
+      font-size: 8px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: 0.06em;
@@ -1097,7 +1107,7 @@
 
     /* 六字細分類（例如流行文化幕後）縮細少少，唔好頂住上下金箔圖案 */
     .book-spine[data-title-length="6"] .spine-title-text {
-      font-size: clamp(6.8px, 1.85cqw, 7.4px);
+      font-size: 7.2px;
       letter-spacing: 0.02em;
     }
 
@@ -1111,7 +1121,7 @@
       flex-direction: column;
       align-items: center;
       font-family: var(--font-serif);
-      font-size: clamp(5px, 1.45cqw, 6px);
+      font-size: 5.7px;
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: 0.05em;
@@ -1233,14 +1243,13 @@
     .btn-text-action { background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 2px 4px; }
     .empty-state { text-align: center; color: var(--text-muted); font-size: 13px; padding: 28px 16px; line-height: 1.6; }
 
-    /* 底部雙 Tab 導覽列：鎖死 iPhone 14 闊度置中 */
+    /* 底部雙 Tab 導覽列 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 390px;
       height: calc(60px + var(--safe-bottom));
       padding-bottom: var(--safe-bottom);
       background: rgba(250, 247, 242, 0.94);
@@ -1277,24 +1286,28 @@
       <div class="game-stage" id="gameStage">
         <div class="signboard-quota-wrap">
           <button class="quota-sign-btn" id="quotaSignBtn" type="button" aria-label="今日抽卡額度">
-            <img class="quota-sign-img" src="quota-sign.png" alt="今日額度掛牌" draggable="false" />
+            <img class="quota-sign-img" src="quota-sign.webp" alt="今日額度掛牌" draggable="false" />
             <span class="quota-sign-text" id="quotaBadge">今日額度：0 / 5</span>
           </button>
         </div>
 
         <div class="boss-avatar-wrap" id="bossAvatar" title="點擊樹懶老闆" role="button" aria-label="樹懶老闆">
-          <img class="boss-layer sloth-boss boss-layer--body" src="sloth-boss.png" alt="老闆樹懶本體" draggable="false" />
-          <img class="boss-layer boss-layer--scarf" src="sloth-scarf.png" alt="磚紅針織頸巾" draggable="false" />
-          <img class="boss-layer boss-layer--glasses" src="sloth-glasses.png" alt="金絲圓框眼鏡" draggable="false" />
+          <img class="boss-layer sloth-boss boss-layer--body" id="bossBodyImg" src="sloth-boss.webp" alt="老闆樹懶本體" draggable="false" />
+          <img class="boss-layer boss-layer--scarf" src="sloth-scarf.webp" alt="磚紅針織頸巾" draggable="false" />
+          <img class="boss-layer boss-layer--glasses" src="sloth-glasses.webp" alt="金絲圓框眼鏡" draggable="false" />
         </div>
 
         <div class="speech-bubble" id="bossBubble">今日又嚟聽冷知識呀？</div>
 
         <div class="deck-anchor visible" id="deckAnchor" aria-hidden="true">
-          <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
-          <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
-          <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
-          <div class="deck-layer"><img src="card-back.jpg" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.webp" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.webp" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.webp" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.webp" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.webp" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.webp" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.webp" alt="" draggable="false" /></div>
+          <div class="deck-layer"><img src="card-back.webp" alt="" draggable="false" /></div>
         </div>
 
         <section class="stage-area">
@@ -1338,7 +1351,7 @@
 
         <div class="bookcase-anchor" aria-hidden="false">
           <button class="trash-bin-btn" id="trashBinBtn" type="button" aria-label="無興趣廢紙簍">
-            <img id="trashBinImg" src="trash-empty.png" alt="廢紙簍" draggable="false" />
+            <img id="trashBinImg" src="trash-empty.webp" alt="廢紙簍" draggable="false" />
           </button>
         </div>
       </div>
@@ -1382,12 +1395,12 @@
     <div class="flip-scene" id="flipScene">
       <div class="flip-card" id="flipCard">
         <div class="flip-face flip-back">
-          <img class="flip-back-img" src="card-back.jpg" alt="慢半拍卡背" draggable="false" />
+          <img class="flip-back-img" src="card-back.webp" alt="慢半拍卡背" draggable="false" />
         </div>
         <div class="flip-face flip-front" id="flipFront" data-cat-key="history">
-          <img class="flip-front-bg-img" src="./card-front.jpg" alt="" draggable="false" />
+          <img class="flip-front-bg-img" src="./card-front.webp" alt="" draggable="false" />
           <div class="card-category-badge" aria-hidden="true">
-            <img id="cardCategoryIcon" src="./sloth-cat-history.png" alt="" draggable="false" />
+            <img id="cardCategoryIcon" src="./sloth-cat-history.webp" alt="" draggable="false" />
           </div>
           <h2 class="card-title" id="modalTitle">標題</h2>
           <p class="card-body" id="modalBody">內容</p>
@@ -1459,6 +1472,9 @@
         '呢張我啱啱先抹乾淨。',
         '你個手氣，唔知今日點呢。'
       ],
+      sleepy: '揀到未……仲慢過我……',
+      sleeping: '你慢慢揀，我瞓陣先。',
+      wake: '揀到啦？睇下咩黎先。',
       doneToday: '今日講夠啦，留返聽日先再聽啦～',
       soldOut: '哇，我呢度啲貨都被你搬空晒啦～留返聽日或者等新貨到啦！'
     };
@@ -1523,6 +1539,7 @@
     const quotaBadge = document.getElementById('quotaBadge');
     const bossBubble = document.getElementById('bossBubble');
     const bossAvatar = document.getElementById('bossAvatar');
+    const bossBodyImg = document.getElementById('bossBodyImg');
     const deckAnchor = document.getElementById('deckAnchor');
     const deckToolbar = document.getElementById('deckToolbar');
     const btnReshuffle = document.getElementById('btnReshuffle');
@@ -1537,11 +1554,11 @@
 
     const CATEGORY_ICON_MAP = {
       /* spineIcon 按每張 icon 實際圖案邊界微調，令圖案中心對準書脊下方圓位 */
-      history: { src: './sloth-cat-history.png', varName: '--icon-scale-history', label: '歷史與社會', spineIcon: { w: '52.9%', x: '2%', y: '-0.9%' } },
-      nature:  { src: './sloth-cat-nature.png',  varName: '--icon-scale-nature',  label: '自然與身體', spineIcon: { w: '52.6%', x: '-0.9%', y: '4.3%' } },
-      space:   { src: './sloth-cat-space.png',   varName: '--icon-scale-space',   label: '空間與物質', spineIcon: { w: '52.8%', x: '1.4%', y: '6.4%' } },
-      culture: { src: './sloth-cat-culture.png', varName: '--icon-scale-culture', label: '文化、語言與飲食', spineIcon: { w: '54.7%', x: '4.6%', y: '2.9%' } },
-      mind:    { src: './sloth-cat-mind.png',    varName: '--icon-scale-mind',    label: '現代運作與心智', spineIcon: { w: '54.2%', x: '6.2%', y: '-1.9%' } }
+      history: { src: './sloth-cat-history.webp', varName: '--icon-scale-history', label: '歷史與社會', spineIcon: { w: '52.9%', x: '2%', y: '5%' } },
+      nature:  { src: './sloth-cat-nature.webp',  varName: '--icon-scale-nature',  label: '自然與身體', spineIcon: { w: '52.6%', x: '4%', y: '9%' } },
+      space:   { src: './sloth-cat-space.webp',   varName: '--icon-scale-space',   label: '空間與物質', spineIcon: { w: '52.8%', x: '1.4%', y: '6.4%' } },
+      culture: { src: './sloth-cat-culture.webp', varName: '--icon-scale-culture', label: '文化、語言與飲食', spineIcon: { w: '54.7%', x: '-2%', y: '2.9%' } },
+      mind:    { src: './sloth-cat-mind.webp',    varName: '--icon-scale-mind',    label: '現代運作與心智', spineIcon: { w: '54.2%', x: '-1%', y: '5%' } }
     };
     const CATEGORY_KEYS = ['history', 'nature', 'space', 'culture', 'mind'];
 
@@ -1574,7 +1591,7 @@
     function getSpineColors(mainKey, subCategory, volume = 1) {
       const palette = SPINE_PALETTES[mainKey] || SPINE_PALETTES.history;
       const base = palette[getSubCategoryIndex(mainKey, subCategory) % palette.length];
-      /* VOL.2 用同色系再深一級，同 VOL.1 成對但一眼分到 */
+      /* VOL II 用同色系再深一級，同 VOL I 成對但一眼分到 */
       const volumeFactor = volume > 1 ? 0.78 : 1;
       return {
         base: shadeHex(base, volumeFactor),
@@ -1693,16 +1710,97 @@
       bossBubble.classList.remove('is-hidden', 'pop');
       void bossBubble.offsetWidth;
       bossBubble.classList.add('pop');
-      /* 講完 5 秒自動消失；期間再講新一句會重新計時 */
+      /* 講完 3 秒自動消失；期間再講新一句會重新計時 */
       bossBubbleTimer = setTimeout(() => {
         bossBubble.classList.add('is-hidden');
         bossBubbleTimer = null;
-      }, 5000);
+      }, 3000);
     }
 
     function randomLine() {
       const list = BOSS_LINES.pickRandom;
       return list[Math.floor(Math.random() * list.length)];
+    }
+
+    /* ===== 老闆閒置瞓覺：30 秒眨眼想瞓，60 秒合埋眼瞓教，篤佢會開眼 ===== */
+    const BOSS_EYES_OPEN_SRC = 'sloth-boss.webp';
+    const BOSS_EYES_CLOSED_SRC = 'sloth-boss-eyes%20close.webp';
+    const BOSS_SLEEPY_AFTER_MS = 30000;
+    const BOSS_SLEEP_AFTER_MS = 60000;
+    let bossState = 'awake'; /* awake | sleepy | sleeping */
+    let bossIdleTimers = [];
+    let bossBlinkTimers = [];
+    /* 預載合眼圖，瞓嗰陣唔使等載入先換到樣 */
+    const bossEyesClosedPreload = new Image();
+    bossEyesClosedPreload.src = BOSS_EYES_CLOSED_SRC;
+
+    function setBossEyes(closed) {
+      if (bossBodyImg) bossBodyImg.src = closed ? BOSS_EYES_CLOSED_SRC : BOSS_EYES_OPEN_SRC;
+      if (bossAvatar) bossAvatar.dataset.state = bossState;
+    }
+
+    function clearBossBlinkTimers() {
+      bossBlinkTimers.forEach(id => clearTimeout(id));
+      bossBlinkTimers = [];
+    }
+
+    function clearBossIdleTimers() {
+      bossIdleTimers.forEach(id => clearTimeout(id));
+      bossIdleTimers = [];
+      clearBossBlinkTimers();
+    }
+
+    function wakeBoss(line) {
+      clearBossIdleTimers();
+      bossState = 'awake';
+      setBossEyes(false);
+      if (line) setBossLine(line);
+    }
+
+    function bossIdleEligible() {
+      return viewCounter.classList.contains('active')
+        && !cardModal.classList.contains('open')
+        && state.drawnTodayCount < DAILY_LIMIT
+        && getAvailablePool().length > 0;
+    }
+
+    function onBossSleepy() {
+      if (!bossIdleEligible() || bossState === 'sleeping') return;
+      bossState = 'sleepy';
+      setBossLine(BOSS_LINES.sleepy);
+      /* 眨三次眼想瞓，之後開返眼等到 60 秒先真瞓 */
+      clearBossBlinkTimers();
+      [[0, true], [550, false], [950, true], [1500, false], [1900, true], [2450, false]]
+        .forEach(([delay, closed]) => {
+          bossBlinkTimers.push(setTimeout(() => {
+            if (bossState === 'sleepy') setBossEyes(closed);
+          }, delay));
+        });
+    }
+
+    function onBossSleep() {
+      if (!bossIdleEligible()) return;
+      clearBossBlinkTimers();
+      bossState = 'sleeping';
+      setBossEyes(true);
+      setBossLine(BOSS_LINES.sleeping);
+    }
+
+    function startBossIdleTimers() {
+      clearBossIdleTimers();
+      if (!bossIdleEligible()) return;
+      bossIdleTimers.push(setTimeout(onBossSleepy, BOSS_SLEEPY_AFTER_MS));
+      bossIdleTimers.push(setTimeout(onBossSleep, BOSS_SLEEP_AFTER_MS));
+    }
+
+    /* 用戶有互動就重新計閒置時間；瞓緊俾人篤醒就講醒咗嗰句 */
+    function pokeBoss() {
+      if (bossState === 'sleepy' || bossState === 'sleeping') {
+        wakeBoss(BOSS_LINES.wake);
+      } else {
+        setBossLine(randomLine());
+      }
+      startBossIdleTimers();
     }
 
     function updateQuotaUI() {
@@ -1735,6 +1833,7 @@
         donePanel.style.display = 'block';
         doneTitle.textContent = '今日收舖';
         doneDesc.textContent = '今日五張額度已經用晒，聽日再嚟摸魚啦。';
+        wakeBoss();
         setBossLine(BOSS_LINES.doneToday);
         return;
       }
@@ -1748,11 +1847,13 @@
         donePanel.style.display = 'block';
         doneTitle.textContent = '櫃檯清倉完畢';
         doneDesc.textContent = '目前已上線嘅卡片都被你集滿或移入無興趣區啦！';
+        wakeBoss();
         setBossLine(BOSS_LINES.soldOut);
         return;
       }
       donePanel.style.display = 'none';
       deckAnchor.classList.add('visible');
+      startBossIdleTimers();
     }
 
     function getDeckOriginCenter() {
@@ -1771,7 +1872,7 @@
         el.className = 'grid-card';
         const tilt = ((Math.random() - 0.5) * 2.4).toFixed(2);
         el.style.setProperty('--tilt', `${tilt}deg`);
-        el.innerHTML = `<img class="grid-card-img" src="card-back.jpg" alt="冷知識卡背" draggable="false" />`;
+        el.innerHTML = `<img class="grid-card-img" src="card-back.webp" alt="冷知識卡背" draggable="false" />`;
         el.addEventListener('click', () => {
           if (drawnSlotIndexes.has(idx)) {
             const meta = drawnSlotMeta.get(idx);
@@ -1829,6 +1930,7 @@
         return;
       }
       clearAnimTimers();
+      wakeBoss();
       setShuffleLock(true);
       const isIdleVisible = idlePanel.style.display !== 'none';
       const fadeDelay = isIdleVisible && !prefersReducedMotion() ? IDLE_FADEOUT_MS : 0;
@@ -1851,7 +1953,10 @@
         void deckAnchor.offsetWidth;
         deckAnchor.classList.add('is-riffing');
 
-        const t2 = setTimeout(() => dealCardsFromDeck(cards, () => setBossLine(BOSS_LINES.dealt)), RIFFLE_MS);
+        const t2 = setTimeout(() => dealCardsFromDeck(cards, () => {
+          setBossLine(BOSS_LINES.dealt);
+          startBossIdleTimers();
+        }), RIFFLE_MS);
         animTimers.push(t2);
       }, fadeDelay);
       animTimers.push(t1);
@@ -1870,8 +1975,8 @@
     function setCardFace(card) {
       applyCardCategoryBadge(card);
       modalTag.textContent = card.subCategory;
-      /* 細分類字色跟返書脊所屬大分類色系 */
-      modalTag.style.color = getSpineColors(resolveCategoryKey(card), card.subCategory, 1).base;
+      /* 分類名用返卡面標題隻色（.card-tag 既定色），唔跟書脊色變 */
+      modalTag.style.color = '';
       modalNo.textContent = card.cardNo;
       modalTitle.textContent = card.title;
       modalBody.textContent = card.content;
@@ -1881,7 +1986,10 @@
     function updateInspectChrome() {
       const hasContext = !!(inspectContext && inspectContext.cards.length > 0);
       if (hasContext) {
-        ownedCount.textContent = `已擁有 x ${inspectContext.cards.length}`;
+        /* 已擁有係指眼前呢張卡有幾張（重複卡會計 2），唔係成個細分類總數 */
+        const currentCard = inspectContext.cards[inspectContext.index];
+        const saved = state.savedCards.find(item => item.id === currentCard.id);
+        ownedCount.textContent = `已擁有 x ${saved ? (saved.count || 1) : 1}`;
         ownedCount.classList.add('show');
       } else {
         ownedCount.textContent = '';
@@ -1899,6 +2007,7 @@
       updateInspectChrome();
       activeSlotIndex = slotIdx;
       activeCard = currentDeck[slotIdx];
+      wakeBoss();
       setBossLine(randomLine());
       setCardFace(activeCard);
       modalNotice.classList.remove('show');
@@ -1912,6 +2021,7 @@
     }
 
     function openInspectCard(card, extraNotice = '', context = null) {
+      clearBossIdleTimers();
       modalMode = 'inspect';
       activeCard = card;
       inspectContext = context;
@@ -1959,7 +2069,7 @@
       const iconSrc = (CATEGORY_ICON_MAP[catKey] || CATEGORY_ICON_MAP.history).src;
       el.innerHTML = `
         <div class="grid-mini-face">
-          <img class="grid-mini-bg" src="./card-front.jpg" alt="" draggable="false" />
+          <img class="grid-mini-bg" src="./card-front.webp" alt="" draggable="false" />
           <div class="grid-mini-badge"><img src="${iconSrc}" alt="" draggable="false" /></div>
           <div class="grid-mini-no">${card.cardNo}</div>
         </div>
@@ -2060,10 +2170,20 @@
 
     const CARDS_PER_VOLUME = 5;
 
+    function toRoman(num) {
+      const table = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+      let rest = num;
+      let out = '';
+      table.forEach(([value, glyph]) => {
+        while (rest >= value) { out += glyph; rest -= value; }
+      });
+      return out || 'I';
+    }
+
     function getTrashImageByCount(count) {
-      if (count >= 141) return 'trash-full.png';
-      if (count >= 41)  return 'trash-half.png';
-      return 'trash-empty.png';
+      if (count >= 141) return 'trash-full.webp';
+      if (count >= 41)  return 'trash-half.webp';
+      return 'trash-empty.webp';
     }
 
     function renderTrashModal() {
@@ -2136,7 +2256,7 @@
         });
 
         /* 每個細分類每收藏 5 張出一本書脊：
-           第 1-5 張 VOL.1、第 6-10 張另出 VOL.2，如此類推 */
+           第 1-5 張 VOL I、第 6-10 張另出 VOL II，如此類推 */
         const volumes = [];
         orderedSubs.forEach(subCategory => {
           const cards = groupsBySub.get(subCategory);
@@ -2170,17 +2290,17 @@
           spine.style.setProperty('--spine-icon-x', iconCfg.spineIcon.x);
           spine.style.setProperty('--spine-icon-y', iconCfg.spineIcon.y);
 
-          const label = `${vol.subCategory} VOL.${vol.volume}`;
+          const label = `${vol.subCategory} VOL ${toRoman(vol.volume)}`;
           spine.title = label;
           spine.dataset.titleLength = String([...vol.subCategory].length);
-          spine.setAttribute('aria-label', `${label}，已擁有 ${vol.cards.length} 張`);
+          spine.setAttribute('aria-label', `${label}，呢個細分類共收藏 ${vol.cards.length} 張`);
           spine.innerHTML = `
-            <img class="spine-base-layer" src="spine-base.png" alt="" draggable="false" />
+            <img class="spine-base-layer" src="spine-base.webp" alt="" draggable="false" />
             <span class="spine-tint-layer"></span>
             <img class="spine-icon-layer" src="${iconCfg.src}" alt="" draggable="false" />
-            <img class="spine-gold-layer" src="spine-gold.png" alt="" draggable="false" />
+            <img class="spine-gold-layer" src="spine-gold.webp" alt="" draggable="false" />
             <span class="spine-title-text">${escapeHtml(vol.subCategory)}</span>
-            <span class="spine-vol-text"><span>VOL</span><span>.${vol.volume}</span></span>
+            <span class="spine-vol-text"><span>VOL</span><span>${toRoman(vol.volume)}</span></span>
           `;
           spine.addEventListener('click', () => {
             /* 由呢卷第一張開始，之後可以左右切換同一細分類全部收藏卡；
@@ -2196,9 +2316,11 @@
       });
     }
 
-    bossAvatar.addEventListener('click', () => setBossLine(randomLine()));
+    bossAvatar.addEventListener('click', pokeBoss);
     document.getElementById('quotaSignBtn')?.addEventListener('click', () => {
+      wakeBoss();
       setBossLine(state.drawnTodayCount >= DAILY_LIMIT ? BOSS_LINES.doneToday : `今日仲可以抽 ${DAILY_LIMIT - state.drawnTodayCount} 張，慢慢揀。`);
+      startBossIdleTimers();
     });
     btnStartShuffle.addEventListener('click', startShuffle);
     btnReshuffle.addEventListener('click', startShuffle);
@@ -2267,6 +2389,7 @@
         renderCounterState();
       } else {
         clearAnimTimers();
+        wakeBoss();
         setShuffleLock(false);
         deckAnchor.classList.remove('visible', 'is-riffing');
         appShell.classList.add('collection-mode');
@@ -2290,6 +2413,7 @@
     } else {
       deckAnchor.classList.add('visible');
       setBossLine(BOSS_LINES.enter);
+      startBossIdleTimers();
     }
   </script>
 
