@@ -13,6 +13,7 @@
   <meta name="theme-color" content="#FAF7F2" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preload" as="image" href="./card-front-rubbish.webp" />
+  <link rel="preload" as="image" href="./card-back-rubbish.webp" />
 
   <!-- Google Fonts: Noto Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -659,6 +660,8 @@
       background-image: url('./card-front-rubbish.webp');
     }
     .flip-scene.is-trashed .flip-front-bg-img { opacity: 0; }
+    .flip-scene.is-trashed .flip-back-img { content: url('./card-back-rubbish.webp'); }
+    .flip-scene.is-trashed .inspect-stack-card { background-image: url('./card-back-rubbish.webp'); }
     .flip-scene.is-trashed .card-title,
     .flip-scene.is-trashed .card-body,
     .flip-scene.is-trashed .card-footer-meta { opacity: 0.82; }
@@ -669,7 +672,6 @@
 
     /* 書脊入面換卡：唔顯示卡背同後面疊卡，直接換另一張卡面 */
     .flip-scene.is-switching .inspect-stack-card { display: none !important; }
-    .flip-scene.is-switching .flip-back { visibility: hidden; }
 
     .flip-face {
       position: absolute;
@@ -2032,14 +2034,19 @@
       const origin = getDeckOriginCenter();
       const promises = cards.map((el, idx) => {
         const rect = el.getBoundingClientRect();
-        const dx = origin.x - (rect.left + rect.width / 2);
-        const dy = origin.y - (rect.top + rect.height / 2);
+        /* rect 係螢幕像素，transform 係舞台內座標，要除返舞台縮放倍率，
+           唔係發牌起點會 overshoot 疊牌上面 */
+        const stageScale = el.offsetWidth ? rect.width / el.offsetWidth : 1;
+        const dx = (origin.x - (rect.left + rect.width / 2)) / stageScale;
+        const dy = (origin.y - (rect.top + rect.height / 2)) / stageScale;
         const tilt = el.style.getPropertyValue('--tilt') || '0deg';
         const fromRot = `${((idx % 2 === 0 ? -1 : 1) * 8).toFixed(1)}deg`;
         el.style.opacity = '1';
         const anim = el.animate([
-          { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${fromRot}) scale(0.45)`, opacity: 0.35 },
-          { transform: `translate3d(0px, 0px, 0) rotate(${tilt}) scale(1)`, opacity: 1 }
+          /* 等待發牌期間完全隱藏，唔好喺疊牌上面留半透明影 */
+          { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${fromRot}) scale(0.45)`, opacity: 0, offset: 0 },
+          { opacity: 1, offset: 0.18 },
+          { transform: `translate3d(0px, 0px, 0) rotate(${tilt}) scale(1)`, opacity: 1, offset: 1 }
         ], { duration: DEAL_DURATION_MS, delay: idx * DEAL_STAGGER_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' });
         activeAnimations.push(anim);
         return anim.finished.catch(() => {}).then(() => {
