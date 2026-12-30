@@ -536,7 +536,7 @@
       background: rgba(44, 37, 34, 0.62);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
-      z-index: 100;
+      z-index: 130; /* 高過廢紙簍清單（120），查看全文張卡唔會跳去後面 */
       display: none;
       flex-direction: column;
       align-items: center;
@@ -567,6 +567,8 @@
       text-align: center;
       pointer-events: none;
       z-index: 2;
+      white-space: pre-line;
+      line-height: 1.4;
     }
     .owned-count.show { display: block; }
 
@@ -649,6 +651,33 @@
 
     .flip-card.is-flipped {
       transform: rotateY(180deg);
+    }
+
+    /* 廢紙簍入面張卡：皺紋紋 + 甩色，似俾人揸皺咗咁 */
+    .flip-scene.is-trashed .flip-front {
+      filter: saturate(0.42) contrast(0.92) brightness(1.06) sepia(0.28);
+    }
+    .flip-scene.is-trashed .flip-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      opacity: 0.85;
+      background:
+        repeating-linear-gradient(24deg, rgba(255,255,255,0.20) 0 2px, rgba(70,45,25,0.20) 3px 5px, transparent 6px 17px),
+        repeating-linear-gradient(-38deg, rgba(255,255,255,0.16) 0 2px, rgba(70,45,25,0.18) 3px 4px, transparent 5px 23px),
+        repeating-linear-gradient(83deg, rgba(70,45,25,0.14) 0 1px, transparent 2px 13px),
+        radial-gradient(ellipse 70% 45% at 28% 22%, rgba(255,255,255,0.28), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 76% 82%, rgba(60,38,20,0.26), transparent 65%);
+    }
+    .trash-modal-body .col-card {
+      filter: saturate(0.55) sepia(0.22) brightness(1.03);
+      background:
+        repeating-linear-gradient(24deg, rgba(255,255,255,0.35) 0 2px, rgba(120,90,60,0.10) 3px 5px, transparent 6px 19px),
+        repeating-linear-gradient(-38deg, rgba(120,90,60,0.08) 0 2px, transparent 3px 23px),
+        #F6F0E4;
     }
 
     /* 書脊入面換卡：唔顯示卡背同後面疊卡，直接換另一張卡面 */
@@ -2104,7 +2133,7 @@
         /* 已擁有係指眼前呢張卡有幾張（重複卡會計 2），唔係成個細分類總數 */
         const currentCard = inspectContext.cards[inspectContext.index];
         const saved = state.savedCards.find(item => item.id === currentCard.id);
-        ownedCount.textContent = `已擁有 x ${saved ? (saved.count || 1) : 1}`;
+        ownedCount.textContent = `${currentCard.cardNo}\n${saved ? `已擁有 x ${saved.count || 1}` : '未擁有'}`;
         ownedCount.classList.add('show');
       } else {
         ownedCount.textContent = '';
@@ -2133,12 +2162,22 @@
       modalInspectActions.style.display = 'none';
       postActionBar.classList.remove('show');
       flipScene.style.display = 'block';
+      flipScene.classList.remove('is-trashed');
       flipCard.classList.remove('is-flipped');
       cardModal.classList.add('open');
       setTimeout(() => flipCard.classList.add('is-flipped'), 120);
     }
 
-    function openInspectCard(card, extraNotice = '', context = null) {
+    function setInspectFlip(card, context) {
+      /* 未擁有嘅卡顯示卡背；已擁有顯示卡面。唔好俾翻卡 transition 插手 */
+      const owned = !context || state.savedCards.some(item => item.id === card.id);
+      flipCard.style.transition = 'none';
+      flipCard.classList.toggle('is-flipped', owned);
+      void flipCard.offsetWidth;
+      flipCard.style.transition = '';
+    }
+
+    function openInspectCard(card, extraNotice = '', context = null, trashed = false) {
       clearBossIdleTimers();
       modalMode = 'inspect';
       activeCard = card;
@@ -2155,7 +2194,8 @@
       modalInspectActions.style.display = 'flex';
       postActionBar.classList.remove('show');
       flipScene.style.display = 'block';
-      flipCard.classList.add('is-flipped');
+      flipScene.classList.toggle('is-trashed', trashed);
+      setInspectFlip(card, context);
       cardModal.classList.add('open');
     }
 
@@ -2170,6 +2210,7 @@
         const card = inspectContext.cards[inspectContext.index];
         activeCard = card;
         setCardFace(card);
+        setInspectFlip(card, inspectContext);
         modalNotice.classList.remove('show');
         updateInspectChrome();
       };
@@ -2268,7 +2309,7 @@
       saveState();
       updateQuotaUI();
       bounceTrashBin();
-      showPostAction(`已丟入廢紙簍，之後唔會再抽到 ${activeCard.cardNo}。`);
+      showPostAction(`之後唔會再抽到 ${activeCard.cardNo}。`);
     }
 
     function showPostAction(message) {
@@ -2359,7 +2400,7 @@
             <button class="btn-text-action" type="button">救回卡片</button>
           </div>
         `;
-        el.addEventListener('click', () => openInspectCard(card, '已丟入廢紙簍'));
+        el.addEventListener('click', () => openInspectCard(card, '', null, true));
         el.querySelector('.btn-text-action').addEventListener('click', (e) => {
           e.stopPropagation();
           removeDislike(card.id);
@@ -2474,11 +2515,16 @@
             <span class="spine-vol-text"><span class="spine-vol-word">VOL</span><span>${toRoman(vol.volume)}</span></span>
           `;
           spine.addEventListener('click', () => {
-            /* 由呢卷第一張開始，之後可以左右切換同一細分類全部收藏卡；
-               唔再顯示「分類 · 藏書閣書脊」嗰行字 */
-            openInspectCard(vol.cards[vol.startIndex], '', {
-              cards: vol.cards,
-              index: vol.startIndex,
+            /* 由呢卷第一張已擁有卡開始，左右切換同一細分類全部卡，
+               未獲得嘅都加埋，嗰啲會顯示卡背同「未擁有」 */
+            const allCards = ACTIVE_CARDS
+              .filter(card => card.subCategory === vol.subCategory)
+              .slice()
+              .sort((a, b) => a.id - b.id);
+            const startCard = vol.cards[vol.startIndex];
+            openInspectCard(startCard, '', {
+              cards: allCards,
+              index: Math.max(0, allCards.findIndex(card => card.id === startCard.id)),
               subCategory: vol.subCategory
             });
           });
