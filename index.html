@@ -55,9 +55,9 @@
       --bubble-top: 13%;
       --bubble-left: 63.5%;
       
-      --deck-top: 35%;
-      --deck-left: 84%;
-      --deck-w: 7%;
+      --deck-top: 35.5%;
+      --deck-left: 84.8%;
+      --deck-w: 12%;
       --stage-side: 2%;
       --stage-bottom: 18.5%;
 
@@ -268,9 +268,16 @@
       text-align: center;
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
       white-space: nowrap;
       max-width: 90%;
+    }
+
+    .speech-bubble.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-4px) scale(0.97);
     }
 
     .speech-bubble::after {
@@ -300,7 +307,10 @@
       left: var(--deck-left);
       width: var(--deck-w);
       aspect-ratio: 2 / 3;
-      transform: translate3d(-50%, -50%, 0);
+      /* 跟櫃檯枱面同一透視：成疊牌平放喺枱面，唔再直立浮喺平面 */
+      transform: translate3d(-50%, -50%, 0) perspective(340px) rotateZ(-7deg) rotateX(64deg);
+      transform-origin: center center;
+      transform-style: preserve-3d;
       z-index: 3;
       pointer-events: none;
       opacity: 0;
@@ -309,14 +319,29 @@
 
     .deck-anchor.visible { opacity: 1; }
 
+    /* 枱面接觸陰影：喺牌疊平面之下、跟住透視拉長 */
+    .deck-anchor::before {
+      content: "";
+      position: absolute;
+      inset: 4% -7% -5% -3%;
+      border-radius: 9px;
+      background: rgba(35, 14, 6, 0.48);
+      filter: blur(5px);
+      transform: translate3d(3px, 7px, -3px);
+      pointer-events: none;
+    }
+
     .deck-layer {
       position: absolute;
       inset: 0;
-      border-radius: 6px;
+      border-radius: 5px;
       overflow: hidden;
-      box-shadow: 0 4px 10px rgba(20, 8, 5, 0.42);
-      border: 1px solid rgba(235, 202, 168, 0.4);
-      transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) rotate(var(--lr, 0deg));
+      box-shadow:
+        0 1px 0 rgba(250, 238, 218, 0.85),
+        0 2px 0 rgba(196, 158, 118, 0.75),
+        0 3px 6px rgba(20, 8, 5, 0.38);
+      border: 1px solid rgba(235, 202, 168, 0.55);
+      transform: translate3d(var(--lx, 0px), var(--ly, 0px), var(--lz, 0px)) rotate(var(--lr, 0deg));
     }
 
     .deck-layer img {
@@ -327,12 +352,22 @@
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
+      /* 枱面光影：近邊較亮、遠邊稍暗，令牌面貼合櫃檯角度 */
+      filter: brightness(1.02) saturate(0.96);
     }
 
-    .deck-layer:nth-child(1) { --lx: -3px; --ly: 2px; --lr: -3deg; }
-    .deck-layer:nth-child(2) { --lx: -1.5px; --ly: 1px; --lr: -1.2deg; }
-    .deck-layer:nth-child(3) { --lx: 1px; --ly: -0.8px; --lr: 1.4deg; }
-    .deck-layer:nth-child(4) { --lx: 2.5px; --ly: -1.8px; --lr: 3deg; }
+    .deck-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(58, 28, 14, 0.22), rgba(255, 236, 205, 0.02) 48%, rgba(255, 240, 214, 0.16));
+      pointer-events: none;
+    }
+
+    .deck-layer:nth-child(1) { --lx: -1.6px; --ly: 1.5px; --lz: 0px; --lr: -1.6deg; }
+    .deck-layer:nth-child(2) { --lx: -0.8px; --ly: 0.8px; --lz: 1.5px; --lr: -0.7deg; }
+    .deck-layer:nth-child(3) { --lx: 0.5px; --ly: -0.4px; --lz: 3px; --lr: 0.8deg; }
+    .deck-layer:nth-child(4) { --lx: 1.3px; --ly: -1px; --lz: 4.5px; --lr: 1.7deg; }
 
     .deck-anchor.is-riffing .deck-layer:nth-child(odd) {
       animation: riffleLeft 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 3 both;
@@ -342,17 +377,17 @@
     }
 
     @keyframes riffleLeft {
-      0% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
-      30% { transform: translate3d(calc(var(--lx) - 18px), calc(var(--ly) - 4px), 0) rotate(-10deg) scale(1.04); }
-      65% { transform: translate3d(calc(var(--lx) + 10px), calc(var(--ly) + 2px), 0) rotate(5deg) scale(0.98); }
-      100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
+      0% { transform: translate3d(var(--lx), var(--ly), var(--lz)) rotate(var(--lr)) scale(1); }
+      30% { transform: translate3d(calc(var(--lx) - 15px), calc(var(--ly) - 5px), calc(var(--lz) + 7px)) rotate(-9deg) scale(1.04); }
+      65% { transform: translate3d(calc(var(--lx) + 8px), calc(var(--ly) + 2px), calc(var(--lz) + 3px)) rotate(4deg) scale(0.98); }
+      100% { transform: translate3d(var(--lx), var(--ly), var(--lz)) rotate(var(--lr)) scale(1); }
     }
 
     @keyframes riffleRight {
-      0% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
-      30% { transform: translate3d(calc(var(--lx) + 18px), calc(var(--ly) - 4px), 0) rotate(10deg) scale(1.04); }
-      65% { transform: translate3d(calc(var(--lx) - 10px), calc(var(--ly) + 2px), 0) rotate(-5deg) scale(0.98); }
-      100% { transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lr)) scale(1); }
+      0% { transform: translate3d(var(--lx), var(--ly), var(--lz)) rotate(var(--lr)) scale(1); }
+      30% { transform: translate3d(calc(var(--lx) + 15px), calc(var(--ly) - 5px), calc(var(--lz) + 7px)) rotate(9deg) scale(1.04); }
+      65% { transform: translate3d(calc(var(--lx) - 8px), calc(var(--ly) + 2px), calc(var(--lz) + 3px)) rotate(-4deg) scale(0.98); }
+      100% { transform: translate3d(var(--lx), var(--ly), var(--lz)) rotate(var(--lr)) scale(1); }
     }
 
     .stage-area {
@@ -498,6 +533,49 @@
       display: flex;
       opacity: 1;
     }
+
+    /* 書脊收藏卡：卡上方已擁有數量（透明底、只有字） */
+    .owned-count {
+      display: none;
+      margin: 0 0 10px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FAF3E8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .owned-count.show { display: block; }
+
+    .card-nav-btn {
+      display: none;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 42px;
+      height: 64px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #FAF3E8;
+      font-family: var(--font-serif);
+      font-size: 38px;
+      line-height: 1;
+      cursor: pointer;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-nav-btn.show { display: block; }
+    .card-nav-btn:active { transform: translateY(-50%) scale(0.92); }
+    .card-nav-btn--prev { left: max(2px, calc(50% - 218px)); }
+    .card-nav-btn--next { right: max(2px, calc(50% - 218px)); }
 
     .flip-scene {
       width: min(380px, 92vw);
@@ -887,38 +965,94 @@
     .shelf-layer[data-shelf="5"] { top: var(--shelf-5-top); }
 
     .book-spine {
+      --spine: #5E1F28;
+      --spine-light: #7A2E38;
+      --spine-dark: #38121A;
       position: relative;
       flex: 0 0 auto;
-      width: clamp(13px, 3.6cqw, 19px);
-      height: 88%;
+      /* 跟 spine-gold.png / spine-base.png 原圖 896:4480 = 1:5 比例，
+         金箔圖案同下方圓位先唔會俾 object-fit 裁走或拉變形 */
+      height: 93%;
+      aspect-ratio: 1 / 5;
+      width: auto;
+      padding: 0;
       border-radius: 2px 3px 1px 1px;
       overflow: hidden;
       cursor: pointer;
-      border: 1px solid rgba(46, 26, 15, 0.55);
-      box-shadow: 1px 0 2px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(24, 10, 6, 0.72);
+      /* 深色精裝皮面：中間隆起受光、兩邊入陰影 */
+      background: linear-gradient(90deg,
+        var(--spine-dark) 0%,
+        var(--spine) 24%,
+        var(--spine-light) 48%,
+        var(--spine) 72%,
+        var(--spine-dark) 100%);
+      box-shadow:
+        inset 1px 0 1px rgba(255, 226, 170, 0.28),
+        inset -2px 0 3px rgba(0, 0, 0, 0.48),
+        inset 0 3px 4px rgba(255, 232, 190, 0.16),
+        inset 0 -5px 7px rgba(0, 0, 0, 0.42),
+        1px 0 2px rgba(0, 0, 0, 0.32);
       transition: transform 0.16s ease, filter 0.16s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
     }
 
     .book-spine:hover,
     .book-spine:active {
-      filter: brightness(1.08);
+      filter: brightness(1.1);
       z-index: 4;
     }
 
-    .book-spine.lean-last { transform: rotate(7deg); transform-origin: bottom left; }
-    .book-spine.lean-prev { transform: rotate(3.5deg); transform-origin: bottom left; }
+    /* 只有一至兩本時企直；三本或以上，最右一本向左斜靠住前一本 */
+    .book-spine.lean-last {
+      transform: rotate(-8deg);
+      transform-origin: bottom right;
+      margin-left: 5px;
+    }
+    .book-spine.lean-prev {
+      transform: rotate(-2.6deg);
+      transform-origin: bottom right;
+    }
 
-    .spine-base-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .spine-base-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      /* 皮紋只做質感，唔再用奶白底色沖淡深色精裝色 */
+      opacity: 0.52;
+      mix-blend-mode: multiply;
+      filter: contrast(1.18) brightness(0.92);
+      z-index: 1;
+    }
+
     .spine-tint-layer {
       position: absolute;
       inset: 0;
-      opacity: 0.42;
       pointer-events: none;
-      mix-blend-mode: multiply;
-      z-index: 1;
+      z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(255, 224, 165, 0.14), transparent 9%, transparent 88%, rgba(0, 0, 0, 0.34)),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 26%, rgba(255, 233, 190, 0.13) 50%, transparent 74%, rgba(0, 0, 0, 0.5));
+    }
+
+    /* 分類樹懶 icon：中心對準 spine-gold.png 下方圓位
+       （原圖圓心約 x 50%、y 87.5%，內圓直徑約書脊闊度 50%） */
+    .spine-icon-layer {
+      position: absolute;
+      left: 50%;
+      top: 87.5%;
+      width: var(--spine-icon-w, 50%);
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      z-index: 3;
+      transform: translate(calc(-50% + var(--spine-icon-x, 0%)), calc(-50% + var(--spine-icon-y, 0%)));
+      filter: brightness(1.48) contrast(1.05) drop-shadow(0 0 2px rgba(232, 190, 105, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.72));
     }
 
     .spine-gold-layer {
@@ -926,33 +1060,65 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: fill;
       mix-blend-mode: normal;
       opacity: 1;
-      filter: contrast(1.25) brightness(0.88) drop-shadow(0 0 0.5px rgba(58, 37, 20, 0.55));
+      filter: brightness(1.14) contrast(1.12) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.62));
       pointer-events: none;
-      z-index: 2;
+      z-index: 4;
     }
 
     .spine-title-text {
-      position: relative;
-      z-index: 3;
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      top: 19.5%;
+      height: 51%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       writing-mode: vertical-rl;
-      text-orientation: mixed;
+      text-orientation: upright;
       font-family: var(--font-serif);
-      font-size: clamp(8.5px, 2.3cqw, 10.5px);
+      font-size: clamp(7.5px, 2.05cqw, 8.5px);
       font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-      color: #24150C;
-      background: rgba(250, 247, 242, 0.72);
-      border-radius: 2px;
-      padding: 3px 1px;
-      max-height: 72%;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      /* 燙金字，唔再加奶白底牌 */
+      color: #EFD08A;
+      background: transparent;
       pointer-events: none;
-      text-shadow: 0 1px 0 rgba(250, 247, 242, 0.9);
+      text-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.85),
+        0 0 3px rgba(232, 190, 105, 0.35);
+    }
+
+    /* 六字細分類（例如流行文化幕後）縮細少少，唔好頂住上下金箔圖案 */
+    .book-spine[data-title-length="6"] .spine-title-text {
+      font-size: clamp(6.8px, 1.85cqw, 7.4px);
+      letter-spacing: 0.02em;
+    }
+
+    .spine-vol-text {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      top: 72%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: var(--font-serif);
+      font-size: clamp(5px, 1.45cqw, 6px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.05em;
+      color: #EFD08A;
+      background: transparent;
+      pointer-events: none;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
     }
 
     .bookcase-anchor {
@@ -986,24 +1152,6 @@
 
     .trash-bin-btn img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 
-    .trash-count-badge {
-      position: absolute;
-      top: 4%;
-      right: 6%;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #FAF7F2;
-      font-family: var(--font-serif);
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 18px;
-      text-align: center;
-      border: 1px solid #FAF7F2;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
-    }
 
     .trash-bin-btn.bounce { animation: trashBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
 
@@ -1191,7 +1339,6 @@
         <div class="bookcase-anchor" aria-hidden="false">
           <button class="trash-bin-btn" id="trashBinBtn" type="button" aria-label="無興趣廢紙簍">
             <img id="trashBinImg" src="trash-empty.png" alt="廢紙簍" draggable="false" />
-            <span class="trash-count-badge" id="trashCountBadge">0</span>
           </button>
         </div>
       </div>
@@ -1229,6 +1376,9 @@
 
   <!-- 3D 翻牌 / 圖鑑詳情浮層 -->
   <div class="modal-backdrop" id="cardModal">
+    <div class="owned-count" id="ownedCount" aria-live="polite"></div>
+    <button class="card-nav-btn card-nav-btn--prev" id="btnPrevCard" type="button" aria-label="上一張收藏卡">‹</button>
+    <button class="card-nav-btn card-nav-btn--next" id="btnNextCard" type="button" aria-label="下一張收藏卡">›</button>
     <div class="flip-scene" id="flipScene">
       <div class="flip-card" id="flipCard">
         <div class="flip-face flip-back">
@@ -1386,18 +1536,69 @@
     const btnGoCollection = document.getElementById('btnGoCollection');
 
     const CATEGORY_ICON_MAP = {
-      history: { src: './sloth-cat-history.png', varName: '--icon-scale-history', label: '歷史與社會' },
-      nature:  { src: './sloth-cat-nature.png',  varName: '--icon-scale-nature',  label: '自然與身體' },
-      space:   { src: './sloth-cat-space.png',   varName: '--icon-scale-space',   label: '空間與物質' },
-      culture: { src: './sloth-cat-culture.png', varName: '--icon-scale-culture', label: '文化、語言與飲食' },
-      mind:    { src: './sloth-cat-mind.png',    varName: '--icon-scale-mind',    label: '現代運作與心智' }
+      /* spineIcon 按每張 icon 實際圖案邊界微調，令圖案中心對準書脊下方圓位 */
+      history: { src: './sloth-cat-history.png', varName: '--icon-scale-history', label: '歷史與社會', spineIcon: { w: '52.9%', x: '2%', y: '-0.9%' } },
+      nature:  { src: './sloth-cat-nature.png',  varName: '--icon-scale-nature',  label: '自然與身體', spineIcon: { w: '52.6%', x: '-0.9%', y: '4.3%' } },
+      space:   { src: './sloth-cat-space.png',   varName: '--icon-scale-space',   label: '空間與物質', spineIcon: { w: '52.8%', x: '1.4%', y: '6.4%' } },
+      culture: { src: './sloth-cat-culture.png', varName: '--icon-scale-culture', label: '文化、語言與飲食', spineIcon: { w: '54.7%', x: '4.6%', y: '2.9%' } },
+      mind:    { src: './sloth-cat-mind.png',    varName: '--icon-scale-mind',    label: '現代運作與心智', spineIcon: { w: '54.2%', x: '6.2%', y: '-1.9%' } }
     };
     const CATEGORY_KEYS = ['history', 'nature', 'space', 'culture', 'mind'];
+
+    /* 每個大分類一個色系；同層細分類用唔同深淺／色相偏移區分，
+       顏色取向參考精裝書：深酒紅、深綠、深藍、焦糖啡、深紫配燙金 */
+    const SPINE_PALETTES = {
+      history: ['#571E28', '#742633', '#8A3A2C', '#63303A'],
+      nature:  ['#173F2E', '#245C3D', '#406B34', '#1F5248'],
+      space:   ['#172F4A', '#1F4A6B', '#2A5F7A', '#273A63'],
+      culture: ['#5A3018', '#74431E', '#663A20'],
+      mind:    ['#3B234D', '#512E63', '#65407A', '#472A5A', '#5E3550']
+    };
+
+    function shadeHex(hex, factor) {
+      const n = parseInt(String(hex).replace('#', ''), 16);
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+      const r = clamp(((n >> 16) & 255) * factor);
+      const g = clamp(((n >> 8) & 255) * factor);
+      const b = clamp((n & 255) * factor);
+      return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    function getSubCategoryIndex(mainKey, subCategory) {
+      const label = (CATEGORY_ICON_MAP[mainKey] || {}).label;
+      const subs = CATEGORIES.filter(c => c.mainCategory === label);
+      const idx = subs.findIndex(c => c.subCategory === subCategory);
+      return idx >= 0 ? idx : 0;
+    }
+
+    function getSpineColors(mainKey, subCategory, volume = 1) {
+      const palette = SPINE_PALETTES[mainKey] || SPINE_PALETTES.history;
+      const base = palette[getSubCategoryIndex(mainKey, subCategory) % palette.length];
+      /* VOL.2 用同色系再深一級，同 VOL.1 成對但一眼分到 */
+      const volumeFactor = volume > 1 ? 0.78 : 1;
+      return {
+        base: shadeHex(base, volumeFactor),
+        light: shadeHex(base, volumeFactor * 1.32),
+        dark: shadeHex(base, volumeFactor * 0.58)
+      };
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
 
     function resolveCategoryKey(cardOrSub = '') {
       const card = typeof cardOrSub === 'object' && cardOrSub !== null ? cardOrSub : null;
       const subCategory = card ? (card.subCategory || '') : String(cardOrSub || '');
       const mainCategory = card ? (card.mainCategory || card.category || '') : '';
+
+      /* 先認大分類，避免「法律與漏洞」「流行文化幕後」等細分類名
+         俾關鍵字誤分去其他書架／色系 */
+      const mainKey = CATEGORY_KEYS.find(key => CATEGORY_ICON_MAP[key].label === mainCategory);
+      if (mainKey) return mainKey;
+
       const combined = `${mainCategory} ${subCategory}`;
 
       if (/歷史|社會|制度|法律|漏洞|政治|經濟|軍事|皇室|戰爭/.test(combined)) return 'history';
@@ -1438,6 +1639,12 @@
     const btnSaveCard = document.getElementById('btnSaveCard');
     const btnSkipCard = document.getElementById('btnSkipCard');
     const btnCloseInspect = document.getElementById('btnCloseInspect');
+    const ownedCount = document.getElementById('ownedCount');
+    const btnPrevCard = document.getElementById('btnPrevCard');
+    const btnNextCard = document.getElementById('btnNextCard');
+
+    /* 撳書脊入嚟時，記住同一細分類已擁有嘅卡，俾左右切換用 */
+    let inspectContext = null;
 
     const postActionBar = document.getElementById('postActionBar');
     const postActionMsg = document.getElementById('postActionMsg');
@@ -1451,7 +1658,6 @@
     const albumProgressText = document.getElementById('albumProgressText');
     const trashBinBtn = document.getElementById('trashBinBtn');
     const trashBinImg = document.getElementById('trashBinImg');
-    const trashCountBadge = document.getElementById('trashCountBadge');
     const trashModal = document.getElementById('trashModal');
     const trashModalTitle = document.getElementById('trashModalTitle');
     const trashModalBody = document.getElementById('trashModalBody');
@@ -1479,11 +1685,19 @@
       cardGrid.classList.toggle('is-shuffling', locked);
     }
 
+    let bossBubbleTimer = null;
+
     function setBossLine(text) {
+      if (bossBubbleTimer) clearTimeout(bossBubbleTimer);
       bossBubble.textContent = text;
-      bossBubble.classList.remove('pop');
+      bossBubble.classList.remove('is-hidden', 'pop');
       void bossBubble.offsetWidth;
       bossBubble.classList.add('pop');
+      /* 講完 5 秒自動消失；期間再講新一句會重新計時 */
+      bossBubbleTimer = setTimeout(() => {
+        bossBubble.classList.add('is-hidden');
+        bossBubbleTimer = null;
+      }, 5000);
     }
 
     function randomLine() {
@@ -1653,17 +1867,40 @@
       }
     }
 
+    function setCardFace(card) {
+      applyCardCategoryBadge(card);
+      modalTag.textContent = card.subCategory;
+      /* 細分類字色跟返書脊所屬大分類色系 */
+      modalTag.style.color = getSpineColors(resolveCategoryKey(card), card.subCategory, 1).base;
+      modalNo.textContent = card.cardNo;
+      modalTitle.textContent = card.title;
+      modalBody.textContent = card.content;
+      modalBody.scrollTop = 0;
+    }
+
+    function updateInspectChrome() {
+      const hasContext = !!(inspectContext && inspectContext.cards.length > 0);
+      if (hasContext) {
+        ownedCount.textContent = `已擁有 x ${inspectContext.cards.length}`;
+        ownedCount.classList.add('show');
+      } else {
+        ownedCount.textContent = '';
+        ownedCount.classList.remove('show');
+      }
+      const canSwitch = hasContext && inspectContext.cards.length > 1;
+      btnPrevCard.classList.toggle('show', canSwitch);
+      btnNextCard.classList.toggle('show', canSwitch);
+    }
+
     function openDrawCard(slotIdx) {
       if (isShufflingDeck || drawnSlotIndexes.has(slotIdx) || state.drawnTodayCount >= DAILY_LIMIT) return;
       modalMode = 'draw';
+      inspectContext = null;
+      updateInspectChrome();
       activeSlotIndex = slotIdx;
       activeCard = currentDeck[slotIdx];
       setBossLine(randomLine());
-      applyCardCategoryBadge(activeCard);
-      modalTag.textContent = activeCard.subCategory;
-      modalNo.textContent = activeCard.cardNo;
-      modalTitle.textContent = activeCard.title;
-      modalBody.textContent = activeCard.content;
+      setCardFace(activeCard);
       modalNotice.classList.remove('show');
       modalActions.style.display = 'flex';
       modalInspectActions.style.display = 'none';
@@ -1674,14 +1911,12 @@
       setTimeout(() => flipCard.classList.add('is-flipped'), 120);
     }
 
-    function openInspectCard(card, extraNotice = '') {
+    function openInspectCard(card, extraNotice = '', context = null) {
       modalMode = 'inspect';
       activeCard = card;
-      applyCardCategoryBadge(card);
-      modalTag.textContent = card.subCategory;
-      modalNo.textContent = card.cardNo;
-      modalTitle.textContent = card.title;
-      modalBody.textContent = card.content;
+      inspectContext = context;
+      updateInspectChrome();
+      setCardFace(card);
       if (extraNotice) {
         modalNotice.textContent = extraNotice;
         modalNotice.classList.add('show');
@@ -1694,6 +1929,24 @@
       flipScene.style.display = 'block';
       flipCard.classList.add('is-flipped');
       cardModal.classList.add('open');
+    }
+
+    /* 書脊入面左右切換同一細分類嘅收藏卡（循環切換） */
+    function switchInspectCard(direction) {
+      if (!inspectContext || inspectContext.cards.length < 2) return;
+      const total = inspectContext.cards.length;
+      inspectContext.index = (inspectContext.index + direction + total) % total;
+      const card = inspectContext.cards[inspectContext.index];
+      activeCard = card;
+      setCardFace(card);
+      modalNotice.classList.remove('show');
+      updateInspectChrome();
+      if (!prefersReducedMotion() && typeof flipScene.animate === 'function') {
+        flipScene.animate([
+          { transform: `translateX(${direction > 0 ? 18 : -18}px)`, opacity: 0.55 },
+          { transform: 'translateX(0)', opacity: 1 }
+        ], { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      }
     }
 
     function markSlotDrawn(idx, card, status = 'saved') {
@@ -1782,6 +2035,8 @@
       flipCard.classList.remove('is-flipped');
       activeCard = null;
       activeSlotIndex = null;
+      inspectContext = null;
+      updateInspectChrome();
       if (modalMode === 'draw') renderCounterState();
     }
 
@@ -1796,12 +2051,14 @@
     }
 
     const SHELF_CONFIG = [
-      { key: 'history', shelf: 1, tint: '#9E473B' },
-      { key: 'nature',  shelf: 2, tint: '#4B6B53' },
-      { key: 'space',   shelf: 3, tint: '#465F7A' },
-      { key: 'culture', shelf: 4, tint: '#8F5B36' },
-      { key: 'mind',    shelf: 5, tint: '#6E5375' }
+      { key: 'history', shelf: 1 },
+      { key: 'nature',  shelf: 2 },
+      { key: 'space',   shelf: 3 },
+      { key: 'culture', shelf: 4 },
+      { key: 'mind',    shelf: 5 }
     ];
+
+    const CARDS_PER_VOLUME = 5;
 
     function getTrashImageByCount(count) {
       if (count >= 141) return 'trash-full.png';
@@ -1847,7 +2104,6 @@
       albumProgressText.textContent = `已收錄 ${state.savedCards.length} / ${TOTAL_SLOTS}`;
 
       const dislikeCount = state.dislikedIds.length;
-      trashCountBadge.textContent = String(dislikeCount);
       trashBinImg.src = getTrashImageByCount(dislikeCount);
 
       const savedCardsData = state.savedCards
@@ -1859,26 +2115,82 @@
         if (!layer) return;
         layer.innerHTML = '';
 
-        const tierCards = savedCardsData.filter(({ card }) => resolveCategoryKey(card) === cfg.key);
-        const maxVisibleSpines = 14;
-        const visibleCards = tierCards.slice(-maxVisibleSpines);
+        const tierCards = savedCardsData
+          .filter(({ card }) => resolveCategoryKey(card) === cfg.key)
+          .map(({ card }) => card);
 
-        visibleCards.forEach(({ card }, idx) => {
+        /* 按細分類分組（保留收藏先後次序，決定邊啲卡入 VOL.1 / VOL.2），
+           書架上就按細分類既定次序排列，方便搵書 */
+        const groupsBySub = new Map();
+        tierCards.forEach(card => {
+          if (!groupsBySub.has(card.subCategory)) groupsBySub.set(card.subCategory, []);
+          groupsBySub.get(card.subCategory).push(card);
+        });
+        const mainLabel = CATEGORY_ICON_MAP[cfg.key].label;
+        const orderedSubs = CATEGORIES
+          .filter(c => c.mainCategory === mainLabel)
+          .map(c => c.subCategory)
+          .filter(sub => groupsBySub.has(sub));
+        groupsBySub.forEach((_, sub) => {
+          if (!orderedSubs.includes(sub)) orderedSubs.push(sub);
+        });
+
+        /* 每個細分類每收藏 5 張出一本書脊：
+           第 1-5 張 VOL.1、第 6-10 張另出 VOL.2，如此類推 */
+        const volumes = [];
+        orderedSubs.forEach(subCategory => {
+          const cards = groupsBySub.get(subCategory);
+          for (let start = 0; start < cards.length; start += CARDS_PER_VOLUME) {
+            volumes.push({
+              subCategory,
+              cards,
+              startIndex: start,
+              volume: Math.floor(start / CARDS_PER_VOLUME) + 1
+            });
+          }
+        });
+
+        volumes.forEach((vol, idx) => {
           const spine = document.createElement('button');
           spine.type = 'button';
           spine.className = 'book-spine';
-          if (visibleCards.length < maxVisibleSpines) {
-            if (idx === visibleCards.length - 1) spine.classList.add('lean-last');
-            else if (idx === visibleCards.length - 2 && visibleCards.length >= 2) spine.classList.add('lean-prev');
+          /* 一至兩本企直；三本或以上最右一本向左斜 */
+          if (volumes.length >= 3) {
+            if (idx === volumes.length - 1) spine.classList.add('lean-last');
+            else if (idx === volumes.length - 2) spine.classList.add('lean-prev');
           }
-          spine.title = `${card.cardNo} · ${card.title}`;
+
+          const colors = getSpineColors(cfg.key, vol.subCategory, vol.volume);
+          spine.style.setProperty('--spine', colors.base);
+          spine.style.setProperty('--spine-light', colors.light);
+          spine.style.setProperty('--spine-dark', colors.dark);
+
+          const iconCfg = CATEGORY_ICON_MAP[cfg.key];
+          spine.style.setProperty('--spine-icon-w', iconCfg.spineIcon.w);
+          spine.style.setProperty('--spine-icon-x', iconCfg.spineIcon.x);
+          spine.style.setProperty('--spine-icon-y', iconCfg.spineIcon.y);
+
+          const label = `${vol.subCategory} VOL.${vol.volume}`;
+          spine.title = label;
+          spine.dataset.titleLength = String([...vol.subCategory].length);
+          spine.setAttribute('aria-label', `${label}，已擁有 ${vol.cards.length} 張`);
           spine.innerHTML = `
             <img class="spine-base-layer" src="spine-base.png" alt="" draggable="false" />
-            <span class="spine-tint-layer" style="background:${cfg.tint};"></span>
+            <span class="spine-tint-layer"></span>
+            <img class="spine-icon-layer" src="${iconCfg.src}" alt="" draggable="false" />
             <img class="spine-gold-layer" src="spine-gold.png" alt="" draggable="false" />
-            <span class="spine-title-text">${card.title}</span>
+            <span class="spine-title-text">${escapeHtml(vol.subCategory)}</span>
+            <span class="spine-vol-text"><span>VOL</span><span>.${vol.volume}</span></span>
           `;
-          spine.addEventListener('click', () => openInspectCard(card, `${CATEGORY_ICON_MAP[cfg.key].label} · 藏書閣書脊`));
+          spine.addEventListener('click', () => {
+            /* 由呢卷第一張開始，之後可以左右切換同一細分類全部收藏卡；
+               唔再顯示「分類 · 藏書閣書脊」嗰行字 */
+            openInspectCard(vol.cards[vol.startIndex], '', {
+              cards: vol.cards,
+              index: vol.startIndex,
+              subCategory: vol.subCategory
+            });
+          });
           layer.appendChild(spine);
         });
       });
@@ -1893,6 +2205,27 @@
     btnSaveCard.addEventListener('click', handleSave);
     btnSkipCard.addEventListener('click', handleSkip);
     btnCloseInspect.addEventListener('click', closeModal);
+    btnPrevCard.addEventListener('click', () => switchInspectCard(-1));
+    btnNextCard.addEventListener('click', () => switchInspectCard(1));
+
+    /* 收藏卡左右滑動切換同一細分類 */
+    let inspectTouchStartX = null;
+    flipScene.addEventListener('touchstart', (e) => {
+      inspectTouchStartX = e.changedTouches[0]?.clientX ?? null;
+    }, { passive: true });
+    flipScene.addEventListener('touchend', (e) => {
+      if (inspectTouchStartX === null || !inspectContext) return;
+      const dx = (e.changedTouches[0]?.clientX ?? inspectTouchStartX) - inspectTouchStartX;
+      inspectTouchStartX = null;
+      if (Math.abs(dx) >= 45) switchInspectCard(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (!cardModal.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') switchInspectCard(-1);
+      else if (e.key === 'ArrowRight') switchInspectCard(1);
+      else if (e.key === 'Escape' && modalMode === 'inspect') closeModal();
+    });
 
     trashBinBtn.addEventListener('click', () => {
       renderTrashModal();
