@@ -671,6 +671,7 @@
     }
 
     /* 書脊入面換卡：唔顯示卡背同後面疊卡，直接換另一張卡面 */
+    .flip-scene.is-switching { will-change: transform, opacity; }
     .flip-scene.is-switching .inspect-stack-card { display: none !important; }
 
     .flip-face {
@@ -1586,6 +1587,7 @@
 
     const BOSS_LINES = {
       enter: '今日又嚟聽冷知識呀？',
+      ready: '準備好就開始洗牌啦。',
       dealt: '嚟啦，揀返張。',
       pickRandom: [
         '揀呢張？算你有眼光。',
@@ -1854,8 +1856,9 @@
     }
 
     function randomLine() {
-      const list = BOSS_LINES.pickRandom;
-      return list[Math.floor(Math.random() * list.length)];
+      const list = BOSS_LINES.pickRandom.filter(line => line !== lastRandomLine);
+      lastRandomLine = list[Math.floor(Math.random() * list.length)];
+      return lastRandomLine;
     }
 
     /* ===== 老闆閒置瞓覺：30 秒眨眼想瞓，60 秒合埋眼瞓教，篤佢會開眼 ===== */
@@ -1866,9 +1869,14 @@
     let bossState = 'awake'; /* awake | sleepy | sleeping */
     let bossIdleTimers = [];
     let bossBlinkTimers = [];
+    let bossDealt = false; /* 發完牌先開始閒置計時 */
+    let bossEnterTimer = null;
+    let lastRandomLine = '';
     /* 預載合眼圖，瞓嗰陣唔使等載入先換到樣 */
     const bossEyesClosedPreload = new Image();
     bossEyesClosedPreload.src = BOSS_EYES_CLOSED_SRC;
+    /* 預載分類 icon，換卡嗰陣唔使即時解碼，動畫順啲 */
+    Object.values(CATEGORY_ICON_MAP).forEach(cfg => { const im = new Image(); im.src = cfg.src; });
 
     function setBossEyes(closed) {
       if (bossBodyImg) bossBodyImg.src = closed ? BOSS_EYES_CLOSED_SRC : BOSS_EYES_OPEN_SRC;
@@ -1884,6 +1892,23 @@
       bossIdleTimers.forEach(id => clearTimeout(id));
       bossIdleTimers = [];
       clearBossBlinkTimers();
+      if (bossEnterTimer) { clearTimeout(bossEnterTimer); bossEnterTimer = null; }
+    }
+
+    /* 未撳開始洗牌之前：先講入場句，10 秒後提洗牌 */
+    function startBossEnterSequence() {
+      clearBossIdleTimers();
+      bossState = 'awake';
+      setBossEyes(false);
+      setBossLine(BOSS_LINES.enter);
+      bossEnterTimer = setTimeout(() => {
+        bossEnterTimer = null;
+        if (!bossDealt && idlePanel.style.display !== 'none'
+          && viewCounter.classList.contains('active')
+          && !cardModal.classList.contains('open')) {
+          setBossLine(BOSS_LINES.ready);
+        }
+      }, 10000);
     }
 
     function wakeBoss(line) {
@@ -1894,7 +1919,8 @@
     }
 
     function bossIdleEligible() {
-      return viewCounter.classList.contains('active')
+      return bossDealt
+        && viewCounter.classList.contains('active')
         && !cardModal.classList.contains('open')
         && state.drawnTodayCount < DAILY_LIMIT
         && getAvailablePool().length > 0;
@@ -1903,15 +1929,17 @@
     function onBossSleepy() {
       if (!bossIdleEligible() || bossState === 'sleeping') return;
       bossState = 'sleepy';
-      setBossLine(BOSS_LINES.sleepy);
-      /* 眨三次眼想瞓，之後開返眼等到 60 秒先真瞓 */
+      setBossEyes(false);
+      /* 30 秒後唔講嘢，三不五時慢速眨眼，營造眼瞓感 */
       clearBossBlinkTimers();
-      [[0, true], [550, false], [950, true], [1500, false], [1900, true], [2450, false]]
-        .forEach(([delay, closed]) => {
-          bossBlinkTimers.push(setTimeout(() => {
-            if (bossState === 'sleepy') setBossEyes(closed);
-          }, delay));
-        });
+      for (let t = 0; t < BOSS_SLEEP_AFTER_MS - BOSS_SLEEPY_AFTER_MS; t += 4500) {
+        bossBlinkTimers.push(setTimeout(() => {
+          if (bossState === 'sleepy') setBossEyes(true);
+        }, t));
+        bossBlinkTimers.push(setTimeout(() => {
+          if (bossState === 'sleepy') setBossEyes(false);
+        }, t + 800));
+      }
     }
 
     function onBossSleep() {
@@ -1925,6 +1953,14 @@
     function startBossIdleTimers() {
       clearBossIdleTimers();
       if (!bossIdleEligible()) return;
+      bossState = 'awake';
+      setBossEyes(false);
+      /* 發完牌前 30 秒：每 7 秒隨機講一句，3 秒後消失 */
+      [7000, 14000, 21000, 28000].forEach(delay => {
+        bossIdleTimers.push(setTimeout(() => {
+          if (bossIdleEligible() && bossState === 'awake') setBossLine(randomLine());
+        }, delay));
+      });
       bossIdleTimers.push(setTimeout(onBossSleepy, BOSS_SLEEPY_AFTER_MS));
       bossIdleTimers.push(setTimeout(onBossSleep, BOSS_SLEEP_AFTER_MS));
     }
@@ -2071,6 +2107,7 @@
         return;
       }
       clearAnimTimers();
+      bossDealt = false;
       wakeBoss();
       setShuffleLock(true);
       const isIdleVisible = idlePanel.style.display !== 'none';
@@ -2095,6 +2132,7 @@
         deckAnchor.classList.add('is-riffing');
 
         const t2 = setTimeout(() => dealCardsFromDeck(cards, () => {
+          bossDealt = true; /* 發完牌先開始計時 */
           setBossLine(BOSS_LINES.dealt);
           startBossIdleTimers();
         }), RIFFLE_MS);
@@ -2173,8 +2211,7 @@
       const owned = !context || context.trashed || state.savedCards.some(item => item.id === card.id);
       flipCard.style.transition = 'none';
       flipCard.classList.toggle('is-flipped', owned);
-      void flipCard.offsetWidth;
-      flipCard.style.transition = '';
+      requestAnimationFrame(() => { flipCard.style.transition = ''; });
     }
 
     function openInspectCard(card, extraNotice = '', context = null, trashed = false) {
@@ -2221,19 +2258,19 @@
       }
       isSwitchingInspect = true;
       flipScene.classList.add('is-switching');
-      const outX = direction > 0 ? -52 : 52;
+      const outX = direction > 0 ? -44 : 44;
       /* 動畫做喺外層 flipScene，唔好喺 preserve-3d 嘅 flipCard 上面郁 opacity：
          Safari 會將 3D 壓平，卡面成張消失 */
       const outAnim = flipScene.animate([
-        { transform: 'translateX(0) rotateZ(0deg)', opacity: 1 },
-        { transform: `translateX(${outX}px) rotateZ(${direction > 0 ? -4 : 4}deg)`, opacity: 0.25 }
-      ], { duration: 150, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)', fill: 'forwards' });
+        { transform: 'translate3d(0,0,0) rotateZ(0deg)', opacity: 1 },
+        { transform: `translate3d(${outX}px,0,0) rotateZ(${direction > 0 ? -3 : 3}deg)`, opacity: 0.35 }
+      ], { duration: 120, easing: 'cubic-bezier(0.55, 0, 1, 0.45)', fill: 'forwards' });
       const finishOut = () => {
         applySwitch();
         const inAnim = flipScene.animate([
-          { transform: `translateX(${-outX}px) rotateZ(${direction > 0 ? 4 : -4}deg)`, opacity: 0.25 },
-          { transform: 'translateX(0) rotateZ(0deg)', opacity: 1 }
-        ], { duration: 230, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+          { transform: `translate3d(${-outX}px,0,0) rotateZ(${direction > 0 ? 3 : -3}deg)`, opacity: 0.35 },
+          { transform: 'translate3d(0,0,0) rotateZ(0deg)', opacity: 1 }
+        ], { duration: 200, easing: 'cubic-bezier(0, 0.55, 0.45, 1)', fill: 'forwards' });
         const done = () => {
           isSwitchingInspect = false;
           flipScene.classList.remove('is-switching');
@@ -2615,7 +2652,8 @@
         cardGrid.style.display = 'none';
         idlePanel.classList.remove('fading-out');
         idlePanel.style.display = 'block';
-        setBossLine(BOSS_LINES.enter);
+        bossDealt = false;
+        startBossEnterSequence();
       }
     });
 
@@ -2671,8 +2709,7 @@
       renderCounterState();
     } else {
       deckAnchor.classList.add('visible');
-      setBossLine(BOSS_LINES.enter);
-      startBossIdleTimers();
+      startBossEnterSequence();
     }
   </script>
 
