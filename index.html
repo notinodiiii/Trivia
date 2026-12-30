@@ -44,15 +44,15 @@
       --deck-width: clamp(54px, 12vw, 76px);
 
       /* ===== 固定 iPhone 14 抽卡櫃檯座標 ===== */
-      --sign-top: -0.5%;
+      --sign-top: 3.5%;
       --sign-left: 8.5%;
       --sign-w: 37.5%;
 
-      --boss-top: 4.5%;
+      --boss-top: 10.5%;
       --boss-left: 56%;
       --boss-w: 42%;
 
-      --bubble-top: 1%;
+      --bubble-top: 8%;
       --bubble-left: 74.5%;
 
       --deck-top: 49%;
@@ -60,7 +60,7 @@
       --deck-w: 15%;
 
       --stage-side: 7%;
-      --stage-bottom: 6.5%;
+      --stage-bottom: 13.5%;
 
       /* 卡面頂部花環徽章與 5 分類樹懶倍率 */
       --card-front-bg: url('./card-front.jpg');
@@ -612,7 +612,7 @@
       object-position: center;
       transform: scale(var(--icon-scale, var(--icon-scale-default)));
       transform-origin: center center;
-      filter: drop-shadow(0 0 0.5px #8C6239) drop-shadow(0 0 0px #C59B5F) drop-shadow(0 0 0px #C59B5F);
+      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 0.55px #9A6B3F);
       mix-blend-mode: multiply;
       pointer-events: none;
       user-select: none;
