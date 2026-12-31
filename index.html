@@ -1603,6 +1603,105 @@
       soldOut: '哇，我呢度啲貨都被你搬空晒啦～留返聽日或者等新貨到啦！'
     };
 
+    /* 節日限定對白：按日期自動切換入場句同收舖句，其餘日子不變。
+       農曆節日用瀏覽器內置農曆換算，復活節用公式計，
+       母親節／父親節按星期計，唔使每年改 code */
+    function getHolidayBossLines(date) {
+      const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+      const md = `${m}-${d}`;
+      const nthWeekday = (month, weekday, n) => {
+        const first = new Date(y, month - 1, 1);
+        return 1 + ((weekday - first.getDay() + 7) % 7) + (n - 1) * 7;
+      };
+      /* 復活節（西方）公式 */
+      const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+      const dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30;
+      const i = Math.floor(c / 4), k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const mm = Math.floor((a + 11 * h + 22 * l) / 451);
+      const easter = new Date(y, Math.floor((h + l - 7 * mm + 114) / 31) - 1, ((h + l - 7 * mm + 114) % 31) + 1);
+      const dayDiff = Math.round((new Date(y, m - 1, d) - easter) / 86400000);
+      /* 農曆月日 */
+      let lunar = '';
+      try {
+        const parts = new Intl.DateTimeFormat('zh-Hant-u-ca-chinese', { month: 'numeric', day: 'numeric' }).formatToParts(date);
+        const lm = parts.find(p => p.type === 'month')?.value;
+        const ld = parts.find(p => p.type === 'day')?.value;
+        if (lm && ld) lunar = `${parseInt(lm, 10)}-${parseInt(ld, 10)}`;
+      } catch (err) { /* 舊瀏覽器唔支援農曆就跳過農曆節日 */ }
+      const lines = {
+        newYear: ['新年快樂呀……今年第一張，慢慢揀。', '今年第一日就講夠啦，留返聽日先再聽啦～'],
+        lunarNewYearEve: ['年三十都嚟聽冷知識呀？團年飯食咗未呀。', '年三十講夠啦，返去食團年飯啦～'],
+        lunarNewYear: ['恭喜發財……紅包就冇，冷知識就有。', '年初一講夠啦，留返聽日先再拜年啦～'],
+        lunarNewYear2: ['年初二，拜年拜到攰未呀？坐低聽張先。', '年初二講夠啦，留返聽日先再聽啦～'],
+        lunarNewYear3: ['年初三赤口，唔好嗌交，聽冷知識啦。', '年初三講夠啦，留返聽日先再聽啦～'],
+        valentine: ['情人節都嚟搵我……我都係一隻單身樹懶咋。', '情人節講夠啦，去陪下人啦～'],
+        chingMing: ['清明時節雨紛紛，掃完墓嚟聽張啦。', '清明講夠啦，留返聽日先再聽啦～'],
+        goodFriday: ['耶穌受難日，假期慢慢過，唔使急。', '假期講夠啦，留返聽日先再聽啦～'],
+        easter: ['復活節快樂，蛋就冇，卡就有。', '復活節講夠啦，留返聽日先再聽啦～'],
+        easterMonday: ['復活節假期最後一日，慢慢揀。', '假期講夠啦，留返聽日先再聽啦～'],
+        labour: ['勞動節呀，勞動嘅嘢交俾我洗牌啦。', '勞動節講夠啦，今日休息下啦～'],
+        buddha: ['佛誕快樂，心平氣和聽冷知識。', '佛誕講夠啦，留返聽日先再聽啦～'],
+        mothers: ['母親節呀，記得同媽媽講聲多謝。', '母親節講夠啦，去陪下媽媽啦～'],
+        dragonBoat: ['端午節快樂，糭食咗未呀？', '端午講夠啦，留返聽日先再聽啦～'],
+        fathers: ['父親節呀，記得同爸爸講聲多謝。', '父親節講夠啦，去陪下爸爸啦～'],
+        hksar: ['七一假期，慢慢嚟，唔使急。', '假期講夠啦，留返聽日先再聽啦～'],
+        midAutumn: ['中秋節快樂，月餅分我一嚿得唔得呀。', '中秋講夠啦，去賞月啦～'],
+        midAutumnNext: ['中秋翌日，月餅食滯咗未呀？', '假期講夠啦，留返聽日先再聽啦～'],
+        chungYeung: ['重陽登高，行完山坐低聽張啦。', '重陽講夠啦，留返聽日先再聽啦～'],
+        halloween: ['萬聖節呀，唔俾糖就……俾張冷知識你啦。', '萬聖節講夠啦，唔好嚇親人呀～'],
+        winterSolstice: ['冬至大過年，湯圓食咗未呀？', '冬至講夠啦，返去做節啦～'],
+        christmas: ['聖誕快樂，禮物就冇，冷知識就有。', '聖誕講夠啦，留返聽日先再聽啦～'],
+        boxingDay: ['拆禮物日，拆完禮物嚟拆卡啦。', '假期講夠啦，留返聽日先再聽啦～'],
+        newYearEve: ['除夕都嚟聽冷知識呀？今年最後一日啦。', '今年講夠啦，留返出年先再聽啦～']
+      };
+      let key = null;
+      if (lunar === '1-1') key = 'lunarNewYear';
+      else if (lunar === '1-2') key = 'lunarNewYear2';
+      else if (lunar === '1-3') key = 'lunarNewYear3';
+      else if (lunar === '4-8') key = 'buddha';
+      else if (lunar === '5-5') key = 'dragonBoat';
+      else if (lunar === '8-15') key = 'midAutumn';
+      else if (lunar === '8-16') key = 'midAutumnNext';
+      else if (lunar === '9-9') key = 'chungYeung';
+      else if (lunar === '12-29' || lunar === '12-30') {
+        /* 年三十：聽日係年初一先算，唔係就係普通日子 */
+        try {
+          const t = new Date(y, m - 1, d + 1);
+          const tp = new Intl.DateTimeFormat('zh-Hant-u-ca-chinese', { month: 'numeric', day: 'numeric' }).formatToParts(t);
+          const tm = parseInt(tp.find(p => p.type === 'month')?.value, 10);
+          const td = parseInt(tp.find(p => p.type === 'day')?.value, 10);
+          if (tm === 1 && td === 1) key = 'lunarNewYearEve';
+        } catch (err) {}
+      }
+      if (!key) {
+        if (md === '1-1') key = 'newYear';
+        else if (md === '2-14') key = 'valentine';
+        else if (md === '4-4' || md === '4-5') key = 'chingMing';
+        else if (dayDiff === -2) key = 'goodFriday';
+        else if (dayDiff === 0) key = 'easter';
+        else if (dayDiff === 1) key = 'easterMonday';
+        else if (md === '5-1') key = 'labour';
+        else if (m === 5 && d === nthWeekday(5, 0, 2)) key = 'mothers';
+        else if (m === 6 && d === nthWeekday(6, 0, 3)) key = 'fathers';
+        else if (md === '7-1') key = 'hksar';
+        else if (md === '10-31') key = 'halloween';
+        else if (md === '12-21' || md === '12-22') key = 'winterSolstice';
+        else if (md === '12-25') key = 'christmas';
+        else if (md === '12-26') key = 'boxingDay';
+        else if (md === '12-31') key = 'newYearEve';
+      }
+      return key ? { key, enter: lines[key][0], doneToday: lines[key][1] } : null;
+    }
+    (function applyHolidayBossLines() {
+      const holiday = getHolidayBossLines(new Date());
+      if (holiday) {
+        BOSS_LINES.enter = holiday.enter;
+        BOSS_LINES.doneToday = holiday.doneToday;
+      }
+    })();
+
     const ACTIVE_CARDS = (typeof TRIVIA_CARDS !== 'undefined' ? TRIVIA_CARDS : []).filter(c => c.active !== false);
     const CATEGORIES = typeof TRIVIA_CATEGORIES !== 'undefined' ? TRIVIA_CATEGORIES : [];
 
