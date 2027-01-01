@@ -1307,29 +1307,41 @@
     .book-modal-backdrop.open { display: flex; }
     .book-spread {
       position: relative;
-      width: min(94vw, 620px);
-      aspect-ratio: 4 / 3;
+      width: min(88vw, 430px);
+      aspect-ratio: 0.78;
+      overflow: hidden;
       filter: drop-shadow(0 18px 34px rgba(20, 10, 5, 0.45));
     }
+    /* 全圖係出血位：只顯示右頁加少少左邊，左右裁走 */
     .book-cover-img, .book-cover-tint, .book-page-img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; pointer-events: none; user-select: none;
+      position: absolute;
+      width: 178%; height: auto;
+      left: -75%; top: -3%;
+      pointer-events: none; user-select: none;
     }
-    .book-cover-tint { background: var(--book-color, #571E28); mix-blend-mode: multiply; opacity: 0.82; }
-    .book-page-img { inset: 7.5% 6.5%; width: 87%; height: 85%; }
+    .book-cover-tint {
+      aspect-ratio: 4 / 3;
+      background: var(--book-color, #571E28);
+      mix-blend-mode: multiply;
+      opacity: 0.9;
+      -webkit-mask-image: url('./book-cover.webp');
+      -webkit-mask-size: 100% 100%;
+      mask-image: url('./book-cover.webp');
+      mask-size: 100% 100%;
+    }
     .book-content {
-      position: absolute; inset: 11% 10% 10%;
+      position: absolute; inset: 15% 18% 13% 27%;
       display: flex; flex-direction: column; align-items: center;
     }
     .book-title {
       font-family: var(--font-serif); font-weight: 700;
-      font-size: clamp(15px, 4.2vw, 22px); color: #4A2B1D;
-      letter-spacing: 0.08em; margin-bottom: 3%;
+      font-size: clamp(15px, 4.2vw, 21px); color: #4A2B1D;
+      letter-spacing: 0.06em; margin-bottom: 4%; text-align: center;
     }
     .book-grid {
       flex: 1; width: 100%;
       display: grid; grid-template-columns: repeat(5, 1fr);
-      gap: 3.5% 3%; align-content: center;
+      gap: 6% 3.5%; align-content: center;
     }
     .book-card {
       position: relative; aspect-ratio: 2 / 3; cursor: pointer;
@@ -1349,21 +1361,23 @@
       color: #6B4A2F; white-space: nowrap;
     }
     .book-close {
-      margin-top: 4%; padding: 7px 22px; border-radius: 999px;
+      margin-top: 5%; padding: 7px 22px; border-radius: 999px;
       border: 1.5px solid var(--primary); background: #FAF7F2;
       color: var(--primary); font-weight: 700; cursor: pointer;
     }
-    /* 收藏／無興趣飛入目標：右下小書本、左下廢紙簍 */
+    /* 收藏／無興趣目標：撳掣先由右下／左下滑出，卡收入去之後一齊消失 */
     .fly-target {
-      position: absolute; bottom: 22px; width: 54px; height: 54px;
-      display: none; align-items: center; justify-content: center;
-      font-size: 38px; z-index: 3; pointer-events: none;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+      position: absolute; bottom: 18px; width: 92px; height: 92px;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 3; pointer-events: none;
+      opacity: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.4));
     }
-    .fly-target.show { display: flex; }
-    #flyBookTarget { right: 20px; }
-    #flyTrashTarget { left: 20px; }
-    #flyBookTarget img { width: 100%; height: 100%; object-fit: contain; }
+    #flyBookTarget { right: 14px; transform: translate(55%, 45%) rotate(8deg); }
+    #flyTrashTarget { left: 14px; transform: translate(-55%, 45%) rotate(-8deg); }
+    .fly-target.show { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    .fly-target img { width: 100%; height: 100%; object-fit: contain; }
 
     /* 廢紙簍清單 Modal */
     .trash-modal-backdrop {
@@ -1623,7 +1637,7 @@
       </div>
     </div>
 
-    <div class="fly-target" id="flyTrashTarget" aria-hidden="true">🗑️</div>
+    <div class="fly-target" id="flyTrashTarget" aria-hidden="true"><img src="./trash-empty.webp" alt="" draggable="false" /></div>
     <div class="fly-target" id="flyBookTarget" aria-hidden="true"><img src="./book-cover.webp" alt="" draggable="false" /></div>
     <div class="modal-outer-actions" id="modalActions">
       <button class="btn-save" id="btnSaveCard">收藏</button>
@@ -2467,8 +2481,8 @@
       flipScene.style.display = 'block';
       flipScene.style.visibility = 'visible';
       flipScene.classList.remove('is-trashed');
-      flyBookTarget.classList.add('show');
-      flyTrashTarget.classList.add('show');
+      flyBookTarget.classList.remove('show');
+      flyTrashTarget.classList.remove('show');
       flipCard.classList.remove('is-flipped');
       cardModal.classList.add('open');
       setTimeout(() => flipCard.classList.add('is-flipped'), 120);
@@ -2618,6 +2632,7 @@
       if (prefersReducedMotion() || typeof flipScene.animate !== 'function' || !target) { onDone(); return; }
       isFlyingCard = true;
       modalActions.style.display = 'none';
+      target.classList.add('show');
       const sceneRect = flipScene.getBoundingClientRect();
       const targetRect = target.getBoundingClientRect();
       const dx = (targetRect.left + targetRect.width / 2) - (sceneRect.left + sceneRect.width / 2);
@@ -2625,14 +2640,12 @@
       const anim = flipScene.animate([
         { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', opacity: 1 },
         { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(540deg) scale(0.08)`, opacity: 0.25 }
-      ], { duration: 650, easing: 'cubic-bezier(0.55, 0, 0.85, 0.36)', fill: 'forwards' });
+      ], { duration: 620, delay: 260, easing: 'cubic-bezier(0.55, 0, 0.85, 0.36)', fill: 'forwards' });
       const finish = () => {
-        isFlyingCard = false;
         flipScene.style.visibility = 'hidden';
-        flyBookTarget.classList.remove('show');
-        flyTrashTarget.classList.remove('show');
+        target.classList.remove('show');
         anim.cancel();
-        onDone();
+        setTimeout(() => { isFlyingCard = false; onDone(); }, 300);
       };
       anim.onfinish = finish;
       anim.oncancel = finish;
