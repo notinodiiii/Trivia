@@ -1387,15 +1387,15 @@
     }
     @media (max-width: 600px) {
       .book-modal-backdrop { padding: 0; }
-      .book-spread { width: 100vw; aspect-ratio: 0.78; }
+      .book-spread { width: 100vw; aspect-ratio: 0.70; }
       .book-cover-img, .book-cover-tint, .book-page-img {
-        width: 242%; height: auto; left: -120%; top: -14%; right: auto; bottom: auto;
+        width: 242%; height: auto; left: -120%; top: -9%; right: auto; bottom: auto;
       }
       .book-cover-tint { aspect-ratio: 4 / 3; }
       .book-left-title { display: none; }
       .book-content { inset: 12% 4% 13% 3%; }
     }
-    .bookcase-top-plaque { cursor: pointer; }
+    .bookcase-top-plaque { cursor: pointer; z-index: 20; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     .summary-content { position: absolute; inset: 12% 9% 10% 54%; display: flex; flex-direction: column; color: #3E2A20; font-family: var(--font-serif); }
     .summary-title { text-align: center; font-size: clamp(15px, 3.4vw, 24px); font-weight: 700; padding-bottom: 8px; border-bottom: 2px dashed rgba(62,42,32,0.55); }
     .summary-list { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
@@ -1595,7 +1595,7 @@
     <!-- 分頁 2：藏書閣 -->
     <main id="viewCollection" class="view-section">
       <div class="bookcase-stage" id="bookcaseStage">
-        <div class="bookcase-top-plaque" id="albumProgressText">已收錄 0 / 200</div>
+        <button type="button" class="bookcase-top-plaque" id="albumProgressText" aria-label="打開收藏總覽">已收錄 0 / 200</button>
 
         <div class="shelf-brass-plaque" data-plaque="1">歷史與社會</div>
         <div class="shelf-brass-plaque" data-plaque="2">自然與身體</div>
