@@ -1622,17 +1622,51 @@
       const mm = Math.floor((a + 11 * h + 22 * l) / 451);
       const easter = new Date(y, Math.floor((h + l - 7 * mm + 114) / 31) - 1, ((h + l - 7 * mm + 114) % 31) + 1);
       const dayDiff = Math.round((new Date(y, m - 1, d) - easter) / 86400000);
-      /* 農曆月日 */
-      let lunar = '';
-      try {
-        const parts = new Intl.DateTimeFormat('zh-Hant-u-ca-chinese', { month: 'numeric', day: 'numeric' }).formatToParts(date);
-        const lm = parts.find(p => p.type === 'month')?.value;
-        const ld = parts.find(p => p.type === 'day')?.value;
-        if (lm && ld) lunar = `${parseInt(lm, 10)}-${parseInt(ld, 10)}`;
-      } catch (err) { /* 舊瀏覽器唔支援農曆就跳過農曆節日 */ }
+      /* 農曆月日：用內置農曆表（2020-2049）換算，唔用瀏覽器內置農曆。
+         原因：瀏覽器農曆喺朔接近午夜嘅年份會同香港官方曆差一日，
+         例如 2027 年初一官方係 2 月 6 日，瀏覽器會計做 2 月 7 日，
+         令年初一至初三對白全部遲一日。表外年份先退回瀏覽器換算。 */
+      const lunarOf = (dt) => {
+        const info = [0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+          0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+          0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0];
+        const leapMonth = (yy) => info[yy - 2020] & 0xf;
+        const leapDays = (yy) => leapMonth(yy) ? ((info[yy - 2020] & 0x10000) ? 30 : 29) : 0;
+        const monthDays = (yy, mm) => (info[yy - 2020] & (0x10000 >> mm)) ? 30 : 29;
+        const yearDays = (yy) => {
+          let sum = 348;
+          for (let i = 0x8000; i > 0x8; i >>= 1) if (info[yy - 2020] & i) sum++;
+          return sum + leapDays(yy);
+        };
+        /* 2020 年 1 月 25 日 = 農曆 2020 年正月初一 */
+        let offset = Math.round((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) - Date.UTC(2020, 0, 25)) / 86400000);
+        if (offset < 0) return '';
+        let ly = 2020, temp = 0;
+        while (ly <= 2049) { temp = yearDays(ly); if (offset < temp) break; offset -= temp; ly++; }
+        if (ly > 2049) return '';
+        const leap = leapMonth(ly);
+        let isLeap = false, lm = 1;
+        for (lm = 1; lm <= 12; lm++) {
+          if (leap > 0 && lm === leap + 1 && !isLeap) { lm--; isLeap = true; temp = leapDays(ly); }
+          else temp = monthDays(ly, lm);
+          if (isLeap && lm === leap + 1) isLeap = false;
+          if (offset < temp) break;
+          offset -= temp;
+        }
+        return isLeap ? '' : `${lm}-${offset + 1}`;
+      };
+      let lunar = lunarOf(date);
+      if (!lunar) {
+        try {
+          const parts = new Intl.DateTimeFormat('zh-Hant-u-ca-chinese', { month: 'numeric', day: 'numeric' }).formatToParts(date);
+          const lm = parts.find(p => p.type === 'month')?.value;
+          const ld = parts.find(p => p.type === 'day')?.value;
+          if (lm && ld && !isNaN(parseInt(lm, 10))) lunar = `${parseInt(lm, 10)}-${parseInt(ld, 10)}`;
+        } catch (err) { /* 舊瀏覽器唔支援農曆就跳過農曆節日 */ }
+      }
       const lines = {
         newYear: ['新年快樂呀……今年第一張，慢慢揀。', '今年第一日就講夠啦，留返聽日先再聽啦～'],
-        lunarNewYearEve: ['年三十都嚟聽冷知識呀？團年飯食咗未呀。', '年三十講夠啦，返去食團年飯啦～'],
+        lunarNewYearEve: ['除夕都嚟聽冷知識呀？團年飯食咗未呀。', '除夕講夠啦，返去食團年飯啦～'],
         lunarNewYear: ['恭喜發財……紅包就冇，冷知識就有。', '年初一講夠啦，留返聽日先再拜年啦～'],
         lunarNewYear2: ['年初二，拜年拜到攰未呀？坐低聽張先。', '年初二講夠啦，留返聽日先再聽啦～'],
         lunarNewYear3: ['年初三赤口，唔好嗌交，聽冷知識啦。', '年初三講夠啦，留返聽日先再聽啦～'],
@@ -1646,7 +1680,6 @@
         mothers: ['母親節呀，記得同媽媽講聲多謝。', '母親節講夠啦，去陪下媽媽啦～'],
         dragonBoat: ['端午節快樂，糭食咗未呀？', '端午講夠啦，留返聽日先再聽啦～'],
         fathers: ['父親節呀，記得同爸爸講聲多謝。', '父親節講夠啦，去陪下爸爸啦～'],
-        hksar: ['七一假期，慢慢嚟，唔使急。', '假期講夠啦，留返聽日先再聽啦～'],
         midAutumn: ['中秋節快樂，月餅分我一嚿得唔得呀。', '中秋講夠啦，去賞月啦～'],
         midAutumnNext: ['中秋翌日，月餅食滯咗未呀？', '假期講夠啦，留返聽日先再聽啦～'],
         chungYeung: ['重陽登高，行完山坐低聽張啦。', '重陽講夠啦，留返聽日先再聽啦～'],
@@ -1667,13 +1700,7 @@
       else if (lunar === '9-9') key = 'chungYeung';
       else if (lunar === '12-29' || lunar === '12-30') {
         /* 年三十：聽日係年初一先算，唔係就係普通日子 */
-        try {
-          const t = new Date(y, m - 1, d + 1);
-          const tp = new Intl.DateTimeFormat('zh-Hant-u-ca-chinese', { month: 'numeric', day: 'numeric' }).formatToParts(t);
-          const tm = parseInt(tp.find(p => p.type === 'month')?.value, 10);
-          const td = parseInt(tp.find(p => p.type === 'day')?.value, 10);
-          if (tm === 1 && td === 1) key = 'lunarNewYearEve';
-        } catch (err) {}
+        if (lunarOf(new Date(y, m - 1, d + 1)) === '1-1') key = 'lunarNewYearEve';
       }
       if (!key) {
         if (md === '1-1') key = 'newYear';
@@ -1685,7 +1712,6 @@
         else if (md === '5-1') key = 'labour';
         else if (m === 5 && d === nthWeekday(5, 0, 2)) key = 'mothers';
         else if (m === 6 && d === nthWeekday(6, 0, 3)) key = 'fathers';
-        else if (md === '7-1') key = 'hksar';
         else if (md === '10-31') key = 'halloween';
         else if (md === '12-21' || md === '12-22') key = 'winterSolstice';
         else if (md === '12-25') key = 'christmas';
@@ -1694,13 +1720,18 @@
       }
       return key ? { key, enter: lines[key][0], doneToday: lines[key][1] } : null;
     }
-    (function applyHolidayBossLines() {
+    const DEFAULT_BOSS_ENTER = BOSS_LINES.enter;
+    const DEFAULT_BOSS_DONE = BOSS_LINES.doneToday;
+    function applyHolidayBossLines() {
+      BOSS_LINES.enter = DEFAULT_BOSS_ENTER;
+      BOSS_LINES.doneToday = DEFAULT_BOSS_DONE;
       const holiday = getHolidayBossLines(new Date());
       if (holiday) {
         BOSS_LINES.enter = holiday.enter;
         BOSS_LINES.doneToday = holiday.doneToday;
       }
-    })();
+    }
+    applyHolidayBossLines();
 
     const ACTIVE_CARDS = (typeof TRIVIA_CARDS !== 'undefined' ? TRIVIA_CARDS : []).filter(c => c.active !== false);
     const CATEGORIES = typeof TRIVIA_CATEGORIES !== 'undefined' ? TRIVIA_CATEGORIES : [];
@@ -2084,9 +2115,31 @@
       startBossIdleTimers();
     }
 
-    function updateQuotaUI() {
-      quotaBadge.textContent = `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}`;
+    function resetCountdownText() {
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      let sec = Math.max(0, Math.floor((midnight - now) / 1000));
+      const hh = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      return `${hh}:${mm}:${ss}`;
     }
+
+    function updateQuotaUI() {
+      quotaBadge.textContent = state.drawnTodayCount >= DAILY_LIMIT
+        ? `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT} · 重置 ${resetCountdownText()}`
+        : `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}`;
+    }
+
+    /* 抽滿 5/5 之後，收舖畫面同額度牌每秒更新重置倒數 */
+    function updateResetCountdown() {
+      if (state.drawnTodayCount < DAILY_LIMIT) return;
+      updateQuotaUI();
+      if (donePanel.style.display !== 'none') {
+        doneDesc.textContent = `今日五張額度已經用晒。距離重置仲有 ${resetCountdownText()}，聽日再嚟摸魚啦。`;
+      }
+    }
+    setInterval(updateResetCountdown, 1000);
 
     function getAvailablePool() {
       return ACTIVE_CARDS.filter(card => !state.excludedIds.includes(card.id));
@@ -2113,7 +2166,7 @@
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
         doneTitle.textContent = '今日收舖';
-        doneDesc.textContent = '今日五張額度已經用晒，聽日再嚟摸魚啦。';
+        updateResetCountdown();
         wakeBoss();
         setBossLine(BOSS_LINES.doneToday);
         return;
@@ -2811,6 +2864,40 @@
       if (preview) switchTab('collection');
       return next;
     };
+
+    /* 跨午夜唔使重新載入：PWA 開住過夜（例如除夕夜開到元旦），
+       額度自動重置、節日對白自動換返新一日嗰句。
+       抽緊卡／洗緊牌嗰陣唔打斷畫面，只更新額度同對白。 */
+    function refreshDayIfNeeded() {
+      if (state.todayDate === getTodayStr()) return false;
+      state.todayDate = getTodayStr();
+      state.drawnTodayCount = 0;
+      saveState();
+      applyHolidayBossLines();
+      updateQuotaUI();
+      if (cardModal.classList.contains('open') || isShufflingDeck) return true;
+      if (getAvailablePool().length === 0) {
+        renderCounterState();
+      } else if (!bossDealt) {
+        clearAnimTimers();
+        setShuffleLock(false);
+        deckAnchor.classList.remove('is-riffing');
+        deckAnchor.classList.add('visible');
+        deckToolbar.classList.remove('show');
+        donePanel.style.display = 'none';
+        cardGrid.style.display = 'none';
+        idlePanel.classList.remove('fading-out');
+        idlePanel.style.display = 'block';
+        startBossEnterSequence();
+      }
+      return true;
+    }
+    window.refreshDayIfNeeded = refreshDayIfNeeded;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') refreshDayIfNeeded();
+    });
+    window.addEventListener('focus', refreshDayIfNeeded);
+    setInterval(refreshDayIfNeeded, 30000);
 
     updateQuotaUI();
     renderCollection();
