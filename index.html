@@ -14,6 +14,8 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="preload" as="image" href="./card-front-rubbish.webp" />
   <link rel="preload" as="image" href="./card-back-rubbish.webp" />
+  <link rel="preload" as="image" href="./book-cover.webp" />
+  <link rel="preload" as="image" href="./book-page.webp" />
 
   <!-- Google Fonts: Noto Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -227,7 +229,9 @@
       white-space: nowrap;
       pointer-events: none;
       text-align: center;
+      flex-direction: column;
     }
+    .quota-countdown { font-size: 9.5px; letter-spacing: 0.04em; }
 
     .boss-avatar-wrap {
       position: absolute;
@@ -1292,6 +1296,75 @@
       100% { transform: scale(1); }
     }
 
+    /* 藏書閣打開一本書：封面跟書脊色，內頁總覽 10 張卡 */
+    .book-modal-backdrop {
+      position: fixed; inset: 0; z-index: 125;
+      background: rgba(44, 37, 34, 0.62);
+      backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .book-modal-backdrop.open { display: flex; }
+    .book-spread {
+      position: relative;
+      width: min(94vw, 620px);
+      aspect-ratio: 4 / 3;
+      filter: drop-shadow(0 18px 34px rgba(20, 10, 5, 0.45));
+    }
+    .book-cover-img, .book-cover-tint, .book-page-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; pointer-events: none; user-select: none;
+    }
+    .book-cover-tint { background: var(--book-color, #571E28); mix-blend-mode: multiply; opacity: 0.82; }
+    .book-page-img { inset: 7.5% 6.5%; width: 87%; height: 85%; }
+    .book-content {
+      position: absolute; inset: 11% 10% 10%;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .book-title {
+      font-family: var(--font-serif); font-weight: 700;
+      font-size: clamp(15px, 4.2vw, 22px); color: #4A2B1D;
+      letter-spacing: 0.08em; margin-bottom: 3%;
+    }
+    .book-grid {
+      flex: 1; width: 100%;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 3.5% 3%; align-content: center;
+    }
+    .book-card {
+      position: relative; aspect-ratio: 2 / 3; cursor: pointer;
+      border: none; padding: 0; background: none;
+      transition: transform 0.18s ease;
+    }
+    .book-card:hover { transform: translateY(-3px) rotate(-1deg); }
+    .book-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      border-radius: 4px; box-shadow: 0 3px 8px rgba(60, 35, 15, 0.35);
+    }
+    .book-card.is-unowned img { opacity: 0.42; }
+    .book-card-no {
+      position: absolute; left: 50%; bottom: -1.35em;
+      transform: translateX(-50%);
+      font-size: clamp(8px, 2vw, 11px); font-weight: 700;
+      color: #6B4A2F; white-space: nowrap;
+    }
+    .book-close {
+      margin-top: 4%; padding: 7px 22px; border-radius: 999px;
+      border: 1.5px solid var(--primary); background: #FAF7F2;
+      color: var(--primary); font-weight: 700; cursor: pointer;
+    }
+    /* 收藏／無興趣飛入目標：右下小書本、左下廢紙簍 */
+    .fly-target {
+      position: absolute; bottom: 22px; width: 54px; height: 54px;
+      display: none; align-items: center; justify-content: center;
+      font-size: 38px; z-index: 3; pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+    }
+    .fly-target.show { display: flex; }
+    #flyBookTarget { right: 20px; }
+    #flyTrashTarget { left: 20px; }
+    #flyBookTarget img { width: 100%; height: 100%; object-fit: contain; }
+
     /* 廢紙簍清單 Modal */
     .trash-modal-backdrop {
       position: fixed;
@@ -1508,6 +1581,20 @@
     </div>
   </div>
 
+  <!-- 藏書閣打開一本書：總覽 -->
+  <div class="book-modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-label="書本總覽">
+    <div class="book-spread" id="bookSpread">
+      <img class="book-cover-img" src="./book-cover.webp" alt="" draggable="false" />
+      <div class="book-cover-tint"></div>
+      <img class="book-page-img" src="./book-page.webp" alt="" draggable="false" />
+      <div class="book-content">
+        <div class="book-title" id="bookTitle">分類 0/10</div>
+        <div class="book-grid" id="bookGrid"></div>
+        <button class="book-close" id="btnCloseBook" type="button">合上書本</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 3D 翻牌 / 藏書閣詳情浮層 -->
   <div class="modal-backdrop" id="cardModal">
     <div class="owned-count" id="ownedCount" aria-live="polite"></div>
@@ -1536,6 +1623,8 @@
       </div>
     </div>
 
+    <div class="fly-target" id="flyTrashTarget" aria-hidden="true">🗑️</div>
+    <div class="fly-target" id="flyBookTarget" aria-hidden="true"><img src="./book-cover.webp" alt="" draggable="false" /></div>
     <div class="modal-outer-actions" id="modalActions">
       <button class="btn-save" id="btnSaveCard">收藏</button>
       <button class="btn-skip" id="btnSkipCard">無興趣</button>
@@ -1923,6 +2012,14 @@
     const btnSkipCard = document.getElementById('btnSkipCard');
     const btnCloseInspect = document.getElementById('btnCloseInspect');
     const btnRestoreCard = document.getElementById('btnRestoreCard');
+    const bookModal = document.getElementById('bookModal');
+    const bookSpread = document.getElementById('bookSpread');
+    const bookTitle = document.getElementById('bookTitle');
+    const bookGrid = document.getElementById('bookGrid');
+    const flyBookTarget = document.getElementById('flyBookTarget');
+    const flyTrashTarget = document.getElementById('flyTrashTarget');
+    let inspectReturnToBook = null;
+    let isFlyingCard = false;
     const ownedCount = document.getElementById('ownedCount');
     const btnPrevCard = document.getElementById('btnPrevCard');
     const btnNextCard = document.getElementById('btnNextCard');
@@ -2107,6 +2204,12 @@
 
     /* 用戶有互動就重新計閒置時間；瞓緊俾人篤醒就講醒咗嗰句 */
     function pokeBoss() {
+      if (state.drawnTodayCount >= DAILY_LIMIT) {
+        bossState = 'sleeping';
+        setBossEyes(true);
+        setBossLine(BOSS_LINES.doneToday);
+        return;
+      }
       if (bossState === 'sleepy' || bossState === 'sleeping') {
         wakeBoss(BOSS_LINES.wake);
       } else {
@@ -2126,8 +2229,8 @@
     }
 
     function updateQuotaUI() {
-      quotaBadge.textContent = state.drawnTodayCount >= DAILY_LIMIT
-        ? `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT} · 重置 ${resetCountdownText()}`
+      quotaBadge.innerHTML = state.drawnTodayCount >= DAILY_LIMIT
+        ? `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}<span class="quota-countdown">重置倒數 ${resetCountdownText()}</span>`
         : `今日額度：${state.drawnTodayCount} / ${DAILY_LIMIT}`;
     }
 
@@ -2135,9 +2238,6 @@
     function updateResetCountdown() {
       if (state.drawnTodayCount < DAILY_LIMIT) return;
       updateQuotaUI();
-      if (donePanel.style.display !== 'none') {
-        doneDesc.textContent = `今日五張額度已經用晒。距離重置仲有 ${resetCountdownText()}，聽日再嚟摸魚啦。`;
-      }
     }
     setInterval(updateResetCountdown, 1000);
 
@@ -2166,8 +2266,11 @@
         cardGrid.style.display = 'none';
         donePanel.style.display = 'block';
         doneTitle.textContent = '今日收舖';
+        doneDesc.textContent = '今日五張額度已經用晒，聽日再嚟摸魚啦。';
         updateResetCountdown();
-        wakeBoss();
+        clearBossIdleTimers();
+        bossState = 'sleeping';
+        setBossEyes(true);
         setBossLine(BOSS_LINES.doneToday);
         return;
       }
@@ -2362,7 +2465,10 @@
       modalInspectActions.style.display = 'none';
       postActionBar.classList.remove('show');
       flipScene.style.display = 'block';
+      flipScene.style.visibility = 'visible';
       flipScene.classList.remove('is-trashed');
+      flyBookTarget.classList.add('show');
+      flyTrashTarget.classList.add('show');
       flipCard.classList.remove('is-flipped');
       cardModal.classList.add('open');
       setTimeout(() => flipCard.classList.add('is-flipped'), 120);
@@ -2374,6 +2480,45 @@
       flipCard.style.transition = 'none';
       flipCard.classList.toggle('is-flipped', owned);
       requestAnimationFrame(() => { flipCard.style.transition = ''; });
+    }
+
+    /* 打開一本書：封面跟書脊色，內頁總覽 10 張卡 */
+    function openBookOverview(subCategory, spineColor) {
+      const allCards = ACTIVE_CARDS
+        .filter(card => card.subCategory === subCategory)
+        .slice().sort((a, b) => a.id - b.id);
+      const ownedCards = allCards.filter(card => state.savedCards.some(item => item.id === card.id));
+      bookSpread.style.setProperty('--book-color', spineColor || '#571E28');
+      bookTitle.textContent = `${subCategory} ${ownedCards.length}/${allCards.length}`;
+      bookGrid.innerHTML = '';
+      allCards.forEach(card => {
+        const owned = state.savedCards.some(item => item.id === card.id);
+        const disliked = state.dislikedIds.includes(card.id);
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'book-card' + (owned ? ' is-owned' : disliked ? ' is-disliked' : ' is-unowned');
+        el.setAttribute('aria-label', `${card.cardNo} ${owned ? card.title : disliked ? '無興趣' : '未收藏'}`);
+        const src = owned ? './card-front.webp' : disliked ? './card-front-rubbish.webp' : './card-back.webp';
+        el.innerHTML = `<img src="${src}" alt="" draggable="false" /><span class="book-card-no">${card.cardNo}</span>`;
+        el.addEventListener('click', () => {
+          inspectReturnToBook = { subCategory, spineColor };
+          bookModal.classList.remove('open');
+          if (owned) {
+            /* 卡面頁左右切換只顯示已擁有嘅卡 */
+            openInspectCard(card, '', {
+              cards: ownedCards,
+              index: ownedCards.findIndex(c => c.id === card.id),
+              subCategory
+            });
+          } else {
+            openInspectCard(card, '', null, false);
+            if (disliked) flipScene.classList.add('is-trashed');
+            else setInspectFlip(card, { cards: [card] });
+          }
+        });
+        bookGrid.appendChild(el);
+      });
+      bookModal.classList.add('open');
     }
 
     function openInspectCard(card, extraNotice = '', context = null, trashed = false) {
@@ -2393,6 +2538,9 @@
       modalInspectActions.style.display = 'flex';
       postActionBar.classList.remove('show');
       flipScene.style.display = 'block';
+      flipScene.style.visibility = 'visible';
+      flyBookTarget.classList.remove('show');
+      flyTrashTarget.classList.remove('show');
       flipScene.classList.toggle('is-trashed', trashed);
       btnRestoreCard.style.display = trashed ? 'block' : 'none';
       setInspectFlip(card, context);
@@ -2465,8 +2613,33 @@
       `;
     }
 
+    /* 揀完卡旋轉飛入右下書本／左下廢紙簍 */
+    function flyCardTo(target, onDone) {
+      if (prefersReducedMotion() || typeof flipScene.animate !== 'function' || !target) { onDone(); return; }
+      isFlyingCard = true;
+      modalActions.style.display = 'none';
+      const sceneRect = flipScene.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const dx = (targetRect.left + targetRect.width / 2) - (sceneRect.left + sceneRect.width / 2);
+      const dy = (targetRect.top + targetRect.height / 2) - (sceneRect.top + sceneRect.height / 2);
+      const anim = flipScene.animate([
+        { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', opacity: 1 },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(540deg) scale(0.08)`, opacity: 0.25 }
+      ], { duration: 650, easing: 'cubic-bezier(0.55, 0, 0.85, 0.36)', fill: 'forwards' });
+      const finish = () => {
+        isFlyingCard = false;
+        flipScene.style.visibility = 'hidden';
+        flyBookTarget.classList.remove('show');
+        flyTrashTarget.classList.remove('show');
+        anim.cancel();
+        onDone();
+      };
+      anim.onfinish = finish;
+      anim.oncancel = finish;
+    }
+
     function handleSave() {
-      if (!activeCard) return;
+      if (!activeCard || isFlyingCard) return;
       state.drawnTodayCount += 1;
       const existing = state.savedCards.find(item => item.id === activeCard.id);
       let msg = `已收錄 ${activeCard.cardNo} 進「${activeCard.subCategory}」！`;
@@ -2487,7 +2660,7 @@
       markSlotDrawn(activeSlotIndex, activeCard, slotStatus);
       saveState();
       updateQuotaUI();
-      showPostAction(msg);
+      flyCardTo(flyBookTarget, () => showPostAction(msg));
     }
 
     function bounceTrashBin() {
@@ -2498,7 +2671,7 @@
     }
 
     function handleSkip() {
-      if (!activeCard) return;
+      if (!activeCard || isFlyingCard) return;
       state.drawnTodayCount += 1;
       if (!state.dislikedIds.includes(activeCard.id)) state.dislikedIds.push(activeCard.id);
       if (!state.excludedIds.includes(activeCard.id)) state.excludedIds.push(activeCard.id);
@@ -2508,8 +2681,10 @@
       markSlotDrawn(activeSlotIndex, activeCard, 'dislike');
       saveState();
       updateQuotaUI();
-      bounceTrashBin();
-      showPostAction(`之後唔會再抽到 ${activeCard.cardNo}。`);
+      flyCardTo(flyTrashTarget, () => {
+        bounceTrashBin();
+        showPostAction(`之後唔會再抽到 ${activeCard.cardNo}。`);
+      });
     }
 
     function showPostAction(message) {
@@ -2530,6 +2705,8 @@
     }
 
     function closeModal() {
+      const returnToBook = inspectReturnToBook;
+      inspectReturnToBook = null;
       cardModal.classList.remove('open');
       flipCard.classList.remove('is-flipped');
       activeCard = null;
@@ -2537,6 +2714,7 @@
       inspectContext = null;
       updateInspectChrome();
       if (modalMode === 'draw') renderCounterState();
+      else if (returnToBook) openBookOverview(returnToBook.subCategory, returnToBook.spineColor);
     }
 
     function removeDislike(cardId) {
@@ -2715,18 +2893,8 @@
             <span class="spine-vol-text"><span class="spine-vol-word">VOL</span><span>${toRoman(vol.volume)}</span></span>
           `;
           spine.addEventListener('click', () => {
-            /* 由呢卷第一張已擁有卡開始，左右切換同一細分類全部卡，
-               未獲得嘅都加埋，嗰啲會顯示卡背同「未擁有」 */
-            const allCards = ACTIVE_CARDS
-              .filter(card => card.subCategory === vol.subCategory)
-              .slice()
-              .sort((a, b) => a.id - b.id);
-            const startCard = vol.cards[vol.startIndex];
-            openInspectCard(startCard, '', {
-              cards: allCards,
-              index: Math.max(0, allCards.findIndex(card => card.id === startCard.id)),
-              subCategory: vol.subCategory
-            });
+            /* 撳書脊打開一本書睇總覽，封面跟書脊色 */
+            openBookOverview(vol.subCategory, spine.style.getPropertyValue('--spine'));
           });
           layer.appendChild(spine);
         });
@@ -2744,6 +2912,10 @@
     btnSaveCard.addEventListener('click', handleSave);
     btnSkipCard.addEventListener('click', handleSkip);
     btnCloseInspect.addEventListener('click', closeModal);
+    document.getElementById('btnCloseBook').addEventListener('click', () => bookModal.classList.remove('open'));
+    bookModal.addEventListener('click', (e) => {
+      if (e.target === bookModal) bookModal.classList.remove('open');
+    });
     btnPrevCard.addEventListener('click', () => switchInspectCard(-1));
     btnNextCard.addEventListener('click', () => switchInspectCard(1));
 
