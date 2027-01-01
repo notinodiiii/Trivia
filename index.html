@@ -1393,7 +1393,29 @@
       }
       .book-cover-tint { aspect-ratio: 4 / 3; }
       .book-left-title { display: none; }
-      .book-content { inset: 17% 20% 15% 30%; }
+      .book-content { inset: 14% 6% 15% 5%; }
+    }
+    .bookcase-top-plaque { cursor: pointer; }
+    .summary-content { position: absolute; inset: 12% 9% 10% 54%; display: flex; flex-direction: column; color: #3E2A20; font-family: var(--font-serif); }
+    .summary-title { text-align: center; font-size: clamp(15px, 3.4vw, 24px); font-weight: 700; padding-bottom: 8px; border-bottom: 2px dashed rgba(62,42,32,0.55); }
+    .summary-list { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+    .summary-row { background: none; border: none; border-bottom: 2px dashed rgba(62,42,32,0.4); text-align: left; cursor: pointer; padding: 6px 2px; color: inherit; font-family: inherit; }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row-name { font-size: clamp(14px, 3vw, 21px); font-weight: 700; }
+    .summary-row-meta { font-size: clamp(10px, 2vw, 13px); opacity: 0.85; margin-top: 2px; }
+    .page-flip-overlay {
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+      background: url('./page-flip.webp') center / cover no-repeat;
+      transform-origin: center; opacity: 0;
+    }
+    .page-flip-overlay.flipping { animation: pageFlip 0.55s ease-in-out; }
+    @keyframes pageFlip {
+      0% { opacity: 0; transform: perspective(1200px) rotateY(0deg); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: perspective(1200px) rotateY(-72deg) translateX(-6%); }
+    }
+    @media (max-width: 600px) {
+      .summary-content { inset: 13% 8% 12% 8%; }
     }
     /* 收藏／無興趣目標：撳掣先由右下／左下滑出，卡收入去之後一齊消失 */
     .fly-target {
@@ -1405,7 +1427,7 @@
       filter: drop-shadow(0 8px 14px rgba(0,0,0,0.4));
     }
     #flyBookTarget { right: 22px; transform: translate(130%, 35%) rotate(10deg); }
-    #flyTrashTarget { left: 22px; width: 56px; height: 56px; bottom: 64px; transform: translate(-130%, 35%) rotate(-10deg); }
+    #flyTrashTarget { left: 22px; width: 70px; height: 70px; bottom: 64px; transform: translate(-130%, 35%) rotate(-10deg); }
     #flyBookTarget.show, #flyTrashTarget.show { opacity: 1; transform: translate(0, 0) rotate(0deg); }
     .fly-target img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -1638,6 +1660,22 @@
       </div>
     </div>
     <button class="book-close" id="btnCloseBook" type="button">合上書本</button>
+  </div>
+
+  <!-- 收藏總覽：撳已收錄打開，翻頁去大分類／細分類 -->
+  <div class="book-modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-label="收藏總覽">
+    <div class="book-spread" id="summarySpread">
+      <img class="book-cover-img" src="./book-cover.webp" alt="" draggable="false" />
+      <div class="book-cover-tint" style="--book-color:#571E28"></div>
+      <img class="book-page-img" src="./book-page.webp" alt="" draggable="false" />
+      <div class="book-left-title" id="summaryLeftTitle">收藏總覽</div>
+      <div class="summary-content">
+        <div class="summary-title" id="summaryTitle">收藏總覽（0 / 200）</div>
+        <div class="summary-list" id="summaryList"></div>
+      </div>
+      <div class="page-flip-overlay" id="pageFlipOverlay" aria-hidden="true"></div>
+    </div>
+    <button class="book-close" id="btnCloseSummary" type="button">合上書本</button>
   </div>
 
   <!-- 3D 翻牌 / 藏書閣詳情浮層 -->
@@ -2670,7 +2708,7 @@
       const sceneRect = flipScene.getBoundingClientRect();
       /* 目標同步滑入，要瞄準佢滑完之後嘅最終位置，先精準投入 */
       const isBook = target === flyBookTarget;
-      const targetSize = isBook ? 112 : 56;
+      const targetSize = isBook ? 112 : 70;
       const targetCx = isBook ? window.innerWidth - 22 - targetSize / 2 : 22 + targetSize / 2;
       const targetCy = window.innerHeight - 64 - targetSize / 2;
       const dx = targetCx - (sceneRect.left + sceneRect.width / 2);
@@ -2965,6 +3003,69 @@
     btnSaveCard.addEventListener('click', handleSave);
     btnSkipCard.addEventListener('click', handleSkip);
     btnCloseInspect.addEventListener('click', closeModal);
+    const summaryModal = document.getElementById('summaryModal');
+    const summaryTitle = document.getElementById('summaryTitle');
+    const summaryList = document.getElementById('summaryList');
+    const summaryLeftTitle = document.getElementById('summaryLeftTitle');
+    const pageFlipOverlay = document.getElementById('pageFlipOverlay');
+    function flipPageThen(fn) {
+      pageFlipOverlay.classList.remove('flipping');
+      void pageFlipOverlay.offsetWidth;
+      pageFlipOverlay.classList.add('flipping');
+      setTimeout(fn, 260);
+    }
+    function summaryCounts(cards) {
+      const owned = cards.filter(c => state.savedCards.some(sv => sv.id === c.id)).length;
+      const disliked = cards.filter(c => state.dislikedCardIds.includes(c.id)).length;
+      return { owned, disliked, total: cards.length };
+    }
+    function renderSummaryMain() {
+      summaryLeftTitle.textContent = '收藏總覽';
+      summaryTitle.textContent = `收藏總覽（${state.savedCards.length} / ${TOTAL_SLOTS}）`;
+      summaryList.innerHTML = '';
+      CATEGORY_KEYS.forEach(key => {
+        const label = CATEGORY_ICON_MAP[key].label;
+        const cards = ACTIVE_CARDS.filter(c => c.mainCategory === label);
+        const { owned, disliked, total } = summaryCounts(cards);
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'summary-row';
+        btn.innerHTML = `<div class="summary-row-name">${label}：</div><div class="summary-row-meta">收藏：${owned}/${total}　無興趣：${disliked}/${total}</div>`;
+        btn.addEventListener('click', () => flipPageThen(() => renderSummarySubs(key)));
+        summaryList.appendChild(btn);
+      });
+    }
+    function renderSummarySubs(mainKey) {
+      const label = CATEGORY_ICON_MAP[mainKey].label;
+      summaryLeftTitle.textContent = label;
+      summaryTitle.textContent = label;
+      summaryList.innerHTML = '';
+      CATEGORIES.filter(c => c.mainCategory === label).forEach(cat => {
+        const cards = ACTIVE_CARDS.filter(c => c.subCategory === cat.subCategory);
+        const { owned, disliked, total } = summaryCounts(cards);
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'summary-row';
+        btn.innerHTML = `<div class="summary-row-name">${cat.subCategory}：</div><div class="summary-row-meta">收藏：${owned}/${total}　無興趣：${disliked}/${total}</div>`;
+        btn.addEventListener('click', () => flipPageThen(() => {
+          summaryModal.classList.remove('open');
+          const colors = getSpineColors(mainKey, 2, 8);
+          openBookOverview(cat.subCategory, colors.base);
+        }));
+        summaryList.appendChild(btn);
+      });
+      const back = document.createElement('button');
+      back.type = 'button'; back.className = 'summary-row';
+      back.innerHTML = '<div class="summary-row-name">← 返回收藏總覽</div>';
+      back.addEventListener('click', () => flipPageThen(renderSummaryMain));
+      summaryList.appendChild(back);
+    }
+    document.getElementById('albumProgressText').addEventListener('click', () => {
+      renderSummaryMain();
+      summaryModal.classList.add('open');
+    });
+    document.getElementById('btnCloseSummary').addEventListener('click', () => summaryModal.classList.remove('open'));
+    summaryModal.addEventListener('click', (e) => {
+      if (e.target === summaryModal) summaryModal.classList.remove('open');
+    });
     document.getElementById('btnCloseBook').addEventListener('click', () => bookModal.classList.remove('open'));
     bookModal.addEventListener('click', (e) => {
       if (e.target === bookModal) bookModal.classList.remove('open');
