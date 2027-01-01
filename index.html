@@ -531,7 +531,7 @@
       position: absolute; left: 50%; top: 50%;
       width: 300%; height: 300%; max-width: none; flex: none;
       object-fit: contain; transform: translate(-50%, -50%) scale(calc(1 / 3)); transform-origin: center center;
-      filter: brightness(0.7) sepia(0.55) saturate(1.7) contrast(1.15); mix-blend-mode: multiply;
+      filter: brightness(0.7)  sepia(0.55)  saturate(1.7)  contrast(1.15)  drop-shadow(0 0 1.65px #9A6B3F); mix-blend-mode: multiply;
     }
     .grid-mini-no { position: relative; z-index: 1; margin-top: -6px; font-family: var(--font-serif); font-size: 6.5px; color: #855A44; }
 
@@ -1301,7 +1301,8 @@
       position: fixed; inset: 0; z-index: 125;
       background: rgba(44, 37, 34, 0.62);
       backdrop-filter: blur(3px);
-      display: none; align-items: center; justify-content: center;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px;
       padding: 16px;
     }
     .book-modal-backdrop.open { display: flex; }
@@ -1336,7 +1337,7 @@
       letter-spacing: 0.35em; color: #4A2B1D;
     }
     .book-content {
-      position: absolute; inset: 13% 8% 11% 54%;
+      position: absolute; inset: 16% 11% 14% 56%;
       display: flex; flex-direction: column; align-items: center;
     }
     .book-title {
@@ -1346,9 +1347,10 @@
     }
     .book-grid {
       flex: 1; width: 100%;
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      gap: 6% 3.5%; align-content: center;
+      display: flex; flex-wrap: wrap;
+      gap: 7% 4%; align-content: center; justify-content: center;
     }
+    .book-card { flex: 0 0 21%; }
     .book-card {
       position: relative; aspect-ratio: 2 / 3; cursor: pointer;
       border: none; padding: 0; background: none;
@@ -1367,9 +1369,10 @@
       color: #6B4A2F; white-space: nowrap;
     }
     .book-close {
-      margin-top: 5%; padding: 7px 22px; border-radius: 999px;
-      border: 1.5px solid var(--primary); background: #FAF7F2;
-      color: var(--primary); font-weight: 700; cursor: pointer;
+      padding: 10px 34px; border-radius: 999px;
+      border: none; background: var(--primary); color: #FAF7F2;
+      font-weight: 700; font-size: 15px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(20, 10, 5, 0.35);
     }
     @media (max-width: 600px) {
       .book-modal-backdrop { padding: 0; }
@@ -1379,7 +1382,7 @@
       }
       .book-cover-tint { aspect-ratio: 4 / 3; }
       .book-left-title { display: none; }
-      .book-content { inset: 15% 18% 13% 27%; }
+      .book-content { inset: 17% 20% 15% 30%; }
     }
     /* 收藏／無興趣目標：撳掣先由右下／左下滑出，卡收入去之後一齊消失 */
     .fly-target {
@@ -1391,7 +1394,7 @@
       filter: drop-shadow(0 8px 14px rgba(0,0,0,0.4));
     }
     #flyBookTarget { right: 22px; transform: translate(130%, 35%) rotate(10deg); }
-    #flyTrashTarget { left: 22px; transform: translate(-130%, 35%) rotate(-10deg); }
+    #flyTrashTarget { left: 22px; width: 56px; height: 56px; bottom: 64px; transform: translate(-130%, 35%) rotate(-10deg); }
     #flyBookTarget.show, #flyTrashTarget.show { opacity: 1; transform: translate(0, 0) rotate(0deg); }
     .fly-target img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -1621,9 +1624,9 @@
       <div class="book-content">
         <div class="book-title" id="bookTitle">分類 0/10</div>
         <div class="book-grid" id="bookGrid"></div>
-        <button class="book-close" id="btnCloseBook" type="button">合上書本</button>
       </div>
     </div>
+    <button class="book-close" id="btnCloseBook" type="button">合上書本</button>
   </div>
 
   <!-- 3D 翻牌 / 藏書閣詳情浮層 -->
@@ -2653,12 +2656,18 @@
       modalActions.style.display = 'none';
       target.classList.add('show');
       const sceneRect = flipScene.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const dx = (targetRect.left + targetRect.width / 2) - (sceneRect.left + sceneRect.width / 2);
-      const dy = (targetRect.top + targetRect.height / 2) - (sceneRect.top + sceneRect.height / 2);
+      /* 目標同步滑入，要瞄準佢滑完之後嘅最終位置，先精準投入 */
+      const isBook = target === flyBookTarget;
+      const targetSize = isBook ? 112 : 56;
+      const targetCx = isBook ? window.innerWidth - 22 - targetSize / 2 : 22 + targetSize / 2;
+      const targetCy = window.innerHeight - 64 - targetSize / 2;
+      const dx = targetCx - (sceneRect.left + sceneRect.width / 2);
+      const dy = targetCy - (sceneRect.top + sceneRect.height / 2);
+      const endScale = Math.max(0.05, (targetSize * 0.72) / sceneRect.width);
       const anim = flipScene.animate([
-        { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', opacity: 1 },
-        { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(540deg) scale(0.08)`, opacity: 0.25 }
+        { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', opacity: 1, offset: 0 },
+        { transform: `translate3d(${dx * 0.55}px, ${dy * 0.45}px, 0) rotate(270deg) scale(${Math.sqrt(endScale)})`, opacity: 0.9, offset: 0.55 },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) rotate(540deg) scale(${endScale})`, opacity: 0.3, offset: 1 }
       ], { duration: 700, delay: 0, easing: 'cubic-bezier(0.55, 0, 0.85, 0.36)', fill: 'forwards' });
       const finish = () => {
         flipScene.style.visibility = 'hidden';
