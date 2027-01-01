@@ -12,10 +12,6 @@
   <meta name="apple-mobile-web-app-title" content="冷知識抽卡" />
   <meta name="theme-color" content="#FAF7F2" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="preload" as="image" href="./card-front-rubbish.webp" />
-  <link rel="preload" as="image" href="./card-back-rubbish.webp" />
-  <link rel="preload" as="image" href="./book-cover.webp" />
-  <link rel="preload" as="image" href="./book-page.webp" />
 
   <!-- Google Fonts: Noto Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1362,6 +1358,21 @@
       border-radius: 4px; box-shadow: 0 3px 8px rgba(60, 35, 15, 0.35);
     }
     .book-card.is-unowned img { opacity: 0.42; }
+    .book-card-badge {
+      position: absolute; left: 50%; top: 30%;
+      width: 52%; aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      display: grid; place-items: center; overflow: hidden;
+      pointer-events: none;
+    }
+    .book-card-badge img {
+      width: 300%; height: 300%; max-width: none;
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%) scale(0.3333);
+      object-fit: contain; box-shadow: none; border-radius: 0;
+      filter: brightness(0.7) sepia(0.55) saturate(1.7) contrast(1.15);
+      mix-blend-mode: multiply;
+    }
     .book-card-no {
       position: absolute; left: 50%; bottom: -1.35em;
       transform: translateX(-50%);
@@ -1378,11 +1389,11 @@
       .book-modal-backdrop { padding: 0; }
       .book-spread { width: 100vw; aspect-ratio: 0.78; }
       .book-cover-img, .book-cover-tint, .book-page-img {
-        width: 178%; height: auto; left: -75%; top: -3%; right: auto; bottom: auto;
+        width: 198%; height: auto; left: -92%; top: -6%; right: auto; bottom: auto;
       }
       .book-cover-tint { aspect-ratio: 4 / 3; }
       .book-left-title { display: none; }
-      .book-content { inset: 17% 22% 20% 15%; }
+      .book-content { inset: 17% 10% 20% 9%; }
     }
     /* 收藏／無興趣目標：撳掣先由右下／左下滑出，卡收入去之後一齊消失 */
     .fly-target {
@@ -2535,7 +2546,8 @@
         el.className = 'book-card' + (owned ? ' is-owned' : disliked ? ' is-disliked' : ' is-unowned');
         el.setAttribute('aria-label', `${card.cardNo} ${owned ? card.title : disliked ? '無興趣' : '未收藏'}`);
         const src = owned ? './card-front.webp' : disliked ? './card-front-rubbish.webp' : './card-back.webp';
-        el.innerHTML = `<img src="${src}" alt="" draggable="false" /><span class="book-card-no">${card.cardNo}</span>`;
+        const iconCfg = CATEGORY_ICON_MAP[resolveCategoryKey(card)] || CATEGORY_ICON_MAP.history;
+        el.innerHTML = `<img src="${src}" alt="" draggable="false" />${owned ? `<span class="book-card-badge"><img src="${iconCfg.src}" alt="" draggable="false" /></span>` : ''}<span class="book-card-no">${card.cardNo}</span>`;
         el.addEventListener('click', () => {
           inspectReturnToBook = { subCategory, spineColor };
           bookModal.classList.remove('open');
