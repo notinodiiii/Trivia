@@ -1389,11 +1389,11 @@
       .book-modal-backdrop { padding: 0; }
       .book-spread { width: 100vw; aspect-ratio: 0.78; }
       .book-cover-img, .book-cover-tint, .book-page-img {
-        width: 198%; height: auto; left: -92%; top: -6%; right: auto; bottom: auto;
+        width: 242%; height: auto; left: -120%; top: -14%; right: auto; bottom: auto;
       }
       .book-cover-tint { aspect-ratio: 4 / 3; }
       .book-left-title { display: none; }
-      .book-content { inset: 14% 6% 15% 5%; }
+      .book-content { inset: 12% 4% 13% 3%; }
     }
     .bookcase-top-plaque { cursor: pointer; }
     .summary-content { position: absolute; inset: 12% 9% 10% 54%; display: flex; flex-direction: column; color: #3E2A20; font-family: var(--font-serif); }
@@ -1415,7 +1415,7 @@
       100% { opacity: 0; transform: perspective(1200px) rotateY(-72deg) translateX(-6%); }
     }
     @media (max-width: 600px) {
-      .summary-content { inset: 13% 8% 12% 8%; }
+      .summary-content { inset: 12% 5% 12% 4%; }
     }
     /* 收藏／無興趣目標：撳掣先由右下／左下滑出，卡收入去之後一齊消失 */
     .fly-target {
@@ -3016,7 +3016,7 @@
     }
     function summaryCounts(cards) {
       const owned = cards.filter(c => state.savedCards.some(sv => sv.id === c.id)).length;
-      const disliked = cards.filter(c => state.dislikedCardIds.includes(c.id)).length;
+      const disliked = cards.filter(c => state.dislikedIds.includes(c.id)).length;
       return { owned, disliked, total: cards.length };
     }
     function renderSummaryMain() {
