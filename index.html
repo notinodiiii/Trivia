@@ -1396,13 +1396,29 @@
       .book-content { inset: 12% 4% 13% 3%; }
     }
     .bookcase-top-plaque { cursor: pointer; pointer-events: auto; z-index: 20; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-    .summary-content { position: absolute; inset: 12% 9% 10% 54%; display: flex; flex-direction: column; color: #3E2A20; font-family: var(--font-serif); }
-    .summary-title { text-align: center; font-size: clamp(15px, 3.4vw, 24px); font-weight: 700; padding-bottom: 8px; border-bottom: 2px dashed rgba(62,42,32,0.55); }
+    /* ===== 收藏總覽自己調呢度 =====
+       --summary-inset：成版文字位置（上 右 下 左，闊屏）
+       --summary-inset-mobile：手機版文字位置
+       --summary-title-size：標題字大小
+       --summary-name-size：分類名字大小
+       --summary-meta-size：收藏／無興趣字大小
+       --summary-dash：虛線粗幼、樣式、顏色
+       --summary-row-pad：每行上下留白 */
+    :root {
+      --summary-inset: 12% 9% 10% 54%;
+      --summary-inset-mobile: 12% 5% 12% 4%;
+      --summary-title-size: clamp(15px, 3.4vw, 24px);
+      --summary-name-size: clamp(14px, 3vw, 21px);
+      --summary-meta-size: clamp(10px, 2vw, 13px);
+      --summary-dash: 2px dashed rgba(62,42,32,0.45);
+      --summary-row-pad: 6px 2px;
+    }
+    .summary-content { position: absolute; inset: var(--summary-inset); display: flex; flex-direction: column; color: #3E2A20; font-family: var(--font-serif); }
+    .summary-title { text-align: center; font-size: var(--summary-title-size); font-weight: 700; padding-bottom: 8px; border-bottom: var(--summary-dash); }
     .summary-list { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
-    .summary-row { background: none; border: none; border-bottom: 2px dashed rgba(62,42,32,0.4); text-align: left; cursor: pointer; padding: 6px 2px; color: inherit; font-family: inherit; }
-    .summary-row:last-child { border-bottom: none; }
-    .summary-row-name { font-size: clamp(14px, 3vw, 21px); font-weight: 700; }
-    .summary-row-meta { font-size: clamp(10px, 2vw, 13px); opacity: 0.85; margin-top: 2px; }
+    .summary-row { background: none; border: none; border-bottom: var(--summary-dash); text-align: left; cursor: pointer; padding: var(--summary-row-pad); color: inherit; font-family: inherit; }
+    .summary-row-name { font-size: var(--summary-name-size); font-weight: 700; }
+    .summary-row-meta { font-size: var(--summary-meta-size); opacity: 0.85; margin-top: 2px; }
     .page-flip-overlay {
       position: absolute; inset: 0; z-index: 5; pointer-events: none;
       background: url('./page-flip.webp') center / cover no-repeat;
@@ -1415,7 +1431,7 @@
       100% { opacity: 0; transform: perspective(1200px) rotateY(-72deg) translateX(-6%); }
     }
     @media (max-width: 600px) {
-      .summary-content { inset: 12% 5% 12% 4%; }
+      .summary-content { inset: var(--summary-inset-mobile); }
     }
     /* 收藏／無興趣目標：撳掣先由右下／左下滑出，卡收入去之後一齊消失 */
     .fly-target {
